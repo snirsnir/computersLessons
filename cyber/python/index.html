@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מעבדת הפייתון</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/pyodide/v0.28.3/full/pyodide.js"></script>
+<style>
+:root{--bg:#06120c;--card:#0c2218;--line:#1d4a34;--ink:#e6fff1;--muted:#8fc4a8;--g:#39ff8a;--y:#ffd43b;--b:#4dabf7;--bad:#ff6b6b}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Rubik",Arial,sans-serif;color:var(--ink);min-height:100vh;background:radial-gradient(circle at 10% 0,#0f4a2c 0,transparent 45%),radial-gradient(circle at 90% 100%,#0b3550 0,transparent 45%),var(--bg);background-attachment:fixed}
+button{font-family:inherit;cursor:pointer}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:rgba(0,0,0,.4);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo-chip{background:#fff;border-radius:10px;padding:5px 9px;display:inline-flex}.logo-chip img{height:22px;display:block}
+.brand{font-weight:900;font-size:1.2rem;color:var(--g)}
+.stars{color:var(--y);font-weight:900}
+.wrap{max-width:1250px;margin:0 auto;padding:14px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.card{background:rgba(12,34,24,.9);border:1px solid var(--line);border-radius:16px;padding:14px}
+.lesson{font-weight:900;color:var(--y);margin:10px 0 4px;font-size:.95rem}
+.m{display:block;width:100%;text-align:right;background:transparent;border:1px solid transparent;color:var(--ink);border-radius:10px;padding:7px 10px;margin:2px 0;font-size:.95rem}
+.m:hover{border-color:var(--line)}
+.m.on{background:rgba(57,255,138,.12);border-color:var(--g)}
+.m.done::before{content:"✅ "}
+h2{margin:.1em 0 .3em;font-size:1.3rem}
+.lead{line-height:1.65;color:#d5f5e3;margin:.3em 0}
+code,.snip{direction:ltr;unicode-bidi:isolate;font-family:Consolas,monospace}
+code{background:#04140b;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:#b6ffd6}
+textarea{width:100%;height:250px;background:#020a06;color:#d8ffe8;border:1px solid var(--line);border-radius:12px;padding:12px;font-family:Consolas,monospace;font-size:1rem;direction:ltr;text-align:left;resize:vertical;tab-size:4}
+.out{background:#000;border:1px solid #0d5;border-radius:12px;min-height:140px;max-height:300px;overflow:auto;padding:10px 12px;font-family:Consolas,monospace;direction:ltr;text-align:left;white-space:pre-wrap;color:var(--g)}
+.out .err{color:var(--bad)}.out .in{color:var(--y)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.btn{background:linear-gradient(135deg,#2b8a3e,#39ff8a);border:0;color:#02140a;border-radius:12px;padding:10px 20px;font-weight:900;font-size:1rem}
+.btn:disabled{filter:grayscale(1) brightness(.6)}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:9px 14px;font-weight:700}
+.msg{font-weight:700;min-height:1.4em}
+.msg.good{color:var(--g)}.msg.bad{color:var(--bad)}
+.blocks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.snip{background:#04140b;border:1px dashed var(--line);color:#b6ffd6;border-radius:8px;padding:5px 9px;font-size:.85rem;cursor:pointer}
+.snip:hover{border-color:var(--g)}
+.hint{color:var(--muted);font-size:.9rem;line-height:1.5}
+details summary{cursor:pointer;color:var(--y);font-weight:700}
+.loading{color:var(--y)}
+</style>
+</head>
+<body>
+<div class="topbar">
+ <div style="display:flex;align-items:center;gap:10px"><span class="logo-chip"><img src="technoda.png" alt="טכנודע"></span><span class="brand">🐍 מעבדת הפייתון</span></div>
+ <span class="stars" id="stars"></span>
+</div>
+<div class="wrap">
+ <aside class="card" id="side"></aside>
+ <main class="card">
+  <h2 id="title"></h2>
+  <div class="lead" id="text"></div>
+  <textarea id="code" spellcheck="false"></textarea>
+  <div class="row">
+   <button class="btn" id="run" disabled>▶ הרצה</button>
+   <button class="ghost" id="reset">↩️ התחלה מחדש</button>
+   <span class="loading" id="loading">⏳ טוען את פייתון…</span>
+  </div>
+  <div class="out" id="out"></div>
+  <div class="msg" id="msg"></div>
+  <details style="margin-top:8px"><summary>🧱 בלוקי קוד – לחצו כדי להוסיף לקוד</summary><div class="blocks" id="blocks"></div></details>
+  <details style="margin-top:8px" id="solBox"><summary>🔑 פתרון (למדריך/ה)</summary><pre class="out" id="sol" style="min-height:0"></pre></details>
+ </main>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+// expect: function(outputText, codeText) -> true/false
+const M=[
+ {g:"שיעור 1 – הדפסה ומשתנים"},
+ {t:"משימה 1: שלום עולם",x:"הפקודה <code>print()</code> מדפיסה על המסך את מה שבין המרכאות. <b>הדפיסו את המשפט my name is ואחריו השם שלכם.</b>",c:'print("my name is ")',s:'print("my name is Dana")',ok:(o,c)=>/my name is\s+\S+/i.test(o)},
+ {t:"משימה 2: משתנים",x:"<b>משתנה</b> הוא \"קופסה\" עם שם ששומרת ערך. <code>a = 7</code> יוצר קופסה בשם a ושם בה 7. <b>צרו a=7 ו-b=10 והדפיסו את הסכום שלהם.</b>",c:'a = 7\nb = 10\n',s:'a = 7\nb = 10\nx = a + b\nprint(x)',ok:o=>/(^|\D)17(\D|$)/.test(o)},
+ {t:"משימה 3: מחשבון",x:"הדפיסו את התוצאה של a ו-b ב<b>חיבור, חיסור, כפל וחילוק</b>. הסימנים: <code>+ - * /</code>",c:'a = 7\nb = 10\nprint(a + b)\n',s:'a = 7\nb = 10\nprint(a + b)\nprint(a - b)\nprint(a * b)\nprint(a / b)',ok:o=>/17/.test(o)&&/-3/.test(o)&&/70/.test(o)&&/0\.7/.test(o)},
+ {t:"משימה 4: נקניק 8",x:"אפשר להדפיס טקסט ומספר יחד: <code>print(\"naknik\", a + b)</code>. <b>שנו את המילה ואת המספרים, והדפיסו משפט מצחיק עם תוצאה של חשבון.</b>",c:'a = 5\nb = 3\nprint("naknik", a + b)',s:'a = 5\nb = 3\nprint("pizza", a * b)',ok:(o,c)=>!/naknik 8/.test(o)&&/\d/.test(o)},
+ {g:"שיעור 2 – תנאים"},
+ {t:"משימה 5: התפוחים של יותם",x:"<code>if</code> = אם, <code>else</code> = אחרת. יותם קיבל 40 תפוחים. <b>אם יש לו יותר מ-39 תפוחים הדפיסו MAAAMAAA, אחרת BAAABAAA.</b> שימו לב לנקודתיים ולרווחים בתחילת השורה!",c:'apples = 40\nif apples > 39:\n    print("...")\nelse:\n    print("...")',s:'apples = 40\nif apples > 39:\n    print("MAAAMAAA")\nelse:\n    print("BAAABAAA")',ok:o=>/MAAAMAAA/.test(o)&&!/BAAABAAA/.test(o)},
+ {t:"משימה 6: קלטתם בול?",x:"<code>input()</code> שואל את המשתמש שאלה. <code>int()</code> הופך את התשובה למספר. <b>כתבו משחק: המספר הסודי הוא 22. אם המשתמש מקליד 22 – הדפיסו \"בול!\", אחרת \"לא הצלחת\".</b>",c:'secret = 22\nguess = int(input("נחשו מספר: "))\n',s:'secret = 22\nguess = int(input("נחשו מספר: "))\nif guess == secret:\n    print("בול!")\nelse:\n    print("לא הצלחת")',ok:(o,c)=>/input\(/.test(c)&&/if/.test(c)&&/(בול|לא הצלחת)/.test(o)},
+ {t:"משימה 7: יום ההולדת של איציק",x:"איציק נולד ב-<b>14</b> לחודש. <b>בקשו מהמשתמש לנחש את היום, והדפיסו אם צדק. אתגר: אם הניחוש גדול מדי – הדפיסו \"פחות\", אם קטן מדי – \"יותר\".</b>",c:'day = 14\nguess = int(input("באיזה יום נולד איציק? "))\n',s:'day = 14\nguess = int(input("באיזה יום נולד איציק? "))\nif guess == day:\n    print("צדקת!")\nelif guess > day:\n    print("פחות")\nelse:\n    print("יותר")',ok:(o,c)=>/input\(/.test(c)&&/if/.test(c)&&o.trim().length>0},
+ {g:"שיעור 3 – לולאות ואקראיות"},
+ {t:"משימה 8: ספירה עד 10",x:"<code>for i in range(1, 11):</code> חוזר על השורות שמתחתיו – i מקבל 1, 2, 3 … עד 10 (המספר האחרון לא נכלל!). <b>הדפיסו את המספרים 1 עד 10.</b>",c:'for i in range(1, 11):\n    ',s:'for i in range(1, 11):\n    print(i)',ok:o=>{const n=o.trim().split(/\s+/);return n.length>=10&&n[0]==="1"&&n.includes("10")}},
+ {t:"משימה 9: לוח הכפל",x:"<b>הדפיסו את לוח הכפל של 7: 7, 14, 21 … 70.</b> רמז: <code>print(i * 7)</code>",c:'for i in range(1, 11):\n    ',s:'for i in range(1, 11):\n    print(i * 7)',ok:o=>/(^|\D)70(\D|$)/.test(o)&&/49/.test(o)},
+ {t:"משימה 10: משפט מ-3 מילים",x:"<b>בקשו מהמשתמש 3 מילים והדפיסו אותן יחד כמשפט.</b>",c:'word1 = input("מילה ראשונה: ")\n',s:'word1 = input("מילה ראשונה: ")\nword2 = input("מילה שנייה: ")\nword3 = input("מילה שלישית: ")\nprint(word1, word2, word3)',ok:(o,c)=>(c.match(/input\(/g)||[]).length>=3},
+ {t:"משימה 11: המשחק הגדול – נחשו את המספר",x:"המחשב בוחר מספר אקראי בין 1 ל-100: <code>secret = random.randint(1, 100)</code>. <b>כתבו לולאה שמבקשת ניחוש עד שהמשתמש צודק, ומדפיסה \"גבוה מדי\" / \"נמוך מדי\". בסוף: \"כל הכבוד!\"</b> אתגר: ספרו כמה ניסיונות היו.",c:'import random\nsecret = random.randint(1, 100)\nguess = 0\nwhile guess != secret:\n    ',s:'import random\nsecret = random.randint(1, 100)\nguess = 0\ntries = 0\nwhile guess != secret:\n    guess = int(input("נחשו מספר בין 1 ל-100: "))\n    tries = tries + 1\n    if guess > secret:\n        print("גבוה מדי")\n    elif guess < secret:\n        print("נמוך מדי")\nprint("כל הכבוד! הצלחתם אחרי", tries, "ניסיונות")',ok:(o,c)=>/random/.test(c)&&/while/.test(c)&&/כל הכבוד/.test(o)},
+];
+const BLOCKS=['print("")','x = 5','x = a + b','input("שאלה: ")','int(input("מספר: "))','if x > 5:\n    ','elif x == 5:\n    ','else:\n    ','for i in range(1, 11):\n    ','while x != 10:\n    ','import random','random.randint(1, 100)','x = x + 1'];
+let cur=1;const done=new Set(JSON.parse(localStorage.getItem("pyDone")||"[]"));
+function side(){
+ $("#side").innerHTML=M.map((m,i)=>m.g?`<div class="lesson">${m.g}</div>`:`<button class="m ${i===cur?"on":""} ${done.has(i)?"done":""}" data-i="${i}">${m.t}</button>`).join("");
+ document.querySelectorAll(".m").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;load()});
+ const total=M.filter(m=>!m.g).length;$("#stars").textContent=`⭐ ${done.size} מתוך ${total}`;
+}
+function load(){const m=M[cur];$("#title").textContent=m.t;$("#text").innerHTML=m.x;$("#code").value=m.c;$("#sol").textContent=m.s;$("#out").innerHTML="";$("#msg").textContent="";side()}
+$("#blocks").innerHTML=BLOCKS.map(b=>`<span class="snip">${b.replace(/</g,"&lt;").replace(/\n.*/s," …")}</span>`).join("");
+document.querySelectorAll(".snip").forEach((s,i)=>s.onclick=()=>{const t=$("#code"),p=t.selectionStart;t.value=t.value.slice(0,p)+BLOCKS[i]+t.value.slice(t.selectionEnd);t.focus();t.selectionStart=t.selectionEnd=p+BLOCKS[i].length});
+$("#code").addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();const t=e.target,p=t.selectionStart;t.value=t.value.slice(0,p)+"    "+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=p+4}});
+$("#reset").onclick=load;
+
+let py=null,outBuf=[];
+function write(text,cls){const s=document.createElement("span");if(cls)s.className=cls;s.textContent=text;$("#out").appendChild(s);$("#out").scrollTop=1e9}
+(async()=>{
+ try{
+  py=await loadPyodide({indexURL:"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/"});
+  py.setStdout({batched:t=>{outBuf.push(t);write(t+"\n")}});
+  py.setStderr({batched:t=>write(t+"\n","err")});
+  py.globals.set("js_prompt",q=>{const v=window.prompt(q||"הקלידו תשובה:");const a=v===null?"":v;write((q||"")+a+"\n","in");return a});
+  await py.runPythonAsync(`
+import builtins, sys
+def _inp(q=""):
+    return js_prompt(str(q))
+builtins.input = _inp
+`);
+  $("#loading").textContent="✅ פייתון מוכן!";$("#run").disabled=false;
+ }catch(e){$("#loading").textContent="⚠️ לא הצלחנו לטעון את פייתון – בדקו את האינטרנט ורעננו את הדף"}
+})();
+$("#run").onclick=async()=>{
+ const code=$("#code").value;$("#out").innerHTML="";$("#msg").textContent="";outBuf=[];
+ $("#run").disabled=true;
+ try{
+  py.globals.set("USER_CODE",code);
+  await py.runPythonAsync(`
+import sys
+_steps = [0]
+def _guard(frame, event, arg):
+    _steps[0] += 1
+    if _steps[0] > 300000:
+        raise RuntimeError("הקוד רץ יותר מדי זמן – אולי יש לולאה אינסופית? 🔁")
+    return _guard
+sys.settrace(_guard)
+try:
+    exec(compile(USER_CODE, "הקוד שלי", "exec"), {"__name__": "__main__"})
+finally:
+    sys.settrace(None)
+`);
+  const o=outBuf.join("\n"),m=M[cur];
+  if(m.ok(o,code)){done.add(cur);localStorage.setItem("pyDone",JSON.stringify([...done]));$("#msg").textContent="🎉 מעולה! המשימה הושלמה";$("#msg").className="msg good";side()}
+  else{$("#msg").textContent="🤔 הקוד רץ – אבל עוד לא עושה בדיוק מה שהמשימה מבקשת. נסו שוב!";$("#msg").className="msg bad"}
+ }catch(e){
+  const lines=String(e.message||e).trim().split("\n");write(lines[lines.length-1]+"\n","err");
+  $("#msg").textContent=hint(String(e));$("#msg").className="msg bad";
+ }
+ $("#run").disabled=false;
+};
+function hint(e){
+ if(/IndentationError|expected an indented/.test(e))return"💡 חסרים רווחים בתחילת השורה אחרי if / for / while (4 רווחים או Tab)";
+ if(/SyntaxError/.test(e))return"💡 שגיאת כתיב בקוד – בדקו מרכאות, סוגריים ונקודתיים (:)";
+ if(/NameError/.test(e))return"💡 השתמשתם בשם שלא הוגדר – אולי טעות כתיב בשם המשתנה?";
+ if(/ValueError/.test(e))return"💡 int() צריך לקבל מספר – הקלידו ספרות בלבד";
+ if(/לולאה אינסופית/.test(e))return"🔁 הלולאה לא נעצרת – מה גורם לתנאי להפסיק להתקיים?";
+ return"💡 יש שגיאה – קראו את ההודעה בשחור ונסו לתקן";
+}
+// teacher-only solution
+const TEACHER_CODE="4242";let solOpen=false;
+$("#solBox").addEventListener("toggle",e=>{const d=e.target;if(d.open&&!solOpen){const c=prompt("קוד מדריך/ה:");if(c===TEACHER_CODE){solOpen=true}else{d.open=false}}});
+load();
+</script>
+</body>
+</html>

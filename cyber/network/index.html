@@ -45,7 +45,7 @@ h1{margin:.1em 0;font-size:clamp(1.4rem,4vw,2rem)}
 <body>
 <div class="topbar">
  <div style="display:flex;align-items:center;gap:10px"><span class="logo-chip"><img src="technoda.png" alt="טכנודע"></span><span class="brand">🌐 מעבדת הרשת – טכנו־סיטי</span></div>
- <span class="flags" id="flags">🚩 0 / 6</span>
+ <span class="flags" id="flags">🚩 0 מתוך 6</span>
 </div>
 
 <div class="overlay on" id="intro">
@@ -119,7 +119,7 @@ function renderMissions(){
  $("#missions").innerHTML=MISSIONS.map((m,i)=>`<div class="mission ${done.has(i)?"done":""}"><h4>${done.has(i)?"✅":"🚩"} ${m.t}</h4><p>${m.d}</p>${m.a&&!done.has(i)?`<div class="ans"><input id="a${i}" placeholder="התשובה"><button data-i="${i}">בדיקה</button></div>`:""}</div>`).join("");
  document.querySelectorAll(".ans button").forEach(b=>b.onclick=()=>check(+b.dataset.i));
  document.querySelectorAll(".ans input").forEach(inp=>inp.addEventListener("keydown",e=>{if(e.key==="Enter")check(+inp.id.slice(1))}));
- $("#flags").textContent=`🚩 ${flags} / 6`;
+ $("#flags").textContent=`🚩 ${flags} מתוך 6`;
 }
 function win(i){if(done.has(i))return;done.add(i);flags++;renderMissions();out(`[+] FLAG ${i+1} captured! 🚩`,"hi");if(flags===6)setTimeout(()=>$("#winOv").classList.add("on"),600)}
 function check(i){const v=($("#a"+i).value||"").trim().toLowerCase().replace(/\s|-/g,"");

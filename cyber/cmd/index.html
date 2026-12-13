@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מעבדת שורת הפקודה</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050a05;--line:#1f4d2a;--ink:#e6ffe9;--muted:#8fbf98;--g:#39ff8a;--y:#ffd43b;--bad:#ff6b6b;--b:#4dabf7}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Rubik",Arial,sans-serif;color:var(--ink);min-height:100vh;background:radial-gradient(circle at 15% 0,#103d1c 0,transparent 45%),radial-gradient(circle at 90% 100%,#0a2c40 0,transparent 45%),var(--bg);background-attachment:fixed}
+button{font-family:inherit;cursor:pointer}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:rgba(0,0,0,.45);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo-chip{background:#fff;border-radius:10px;padding:5px 9px;display:inline-flex}.logo-chip img{height:22px;display:block}
+.brand{font-weight:900;font-size:1.2rem;color:var(--g)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700}
+.tab.on{background:linear-gradient(90deg,#2b8a3e,#39ff8a);color:#02140a;border-color:transparent}
+.flags{font-weight:900;color:var(--y)}
+.wrap{max-width:1200px;margin:0 auto;padding:14px}
+.view{display:none}.view.on{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px}
+@media(max-width:900px){.view.on{grid-template-columns:1fr}}
+.card{background:rgba(8,24,12,.9);border:1px solid var(--line);border-radius:16px;padding:14px}
+.term{background:#000;color:#c0c0c0;border:1px solid #333;border-radius:10px;height:420px;overflow:auto;padding:10px 12px;font-family:Consolas,"Courier New",monospace;font-size:.95rem;direction:ltr;text-align:left;white-space:pre-wrap}
+.prompt{display:flex;gap:6px;align-items:center;background:#000;border:1px solid #333;border-radius:10px;margin-top:8px;padding:6px 10px;direction:ltr;font-family:Consolas,monospace}
+.prompt input{flex:1;background:transparent;border:0;outline:0;color:#fff;font-family:Consolas,monospace;font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;direction:ltr}
+.chip{background:#0a1f10;border:1px solid var(--line);color:var(--g);border-radius:8px;padding:4px 9px;font-family:Consolas,monospace;font-size:.85rem}
+.mission{border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:8px;background:rgba(0,0,0,.25)}
+.mission.done{border-color:#2b8a3e;background:rgba(43,138,62,.15)}
+.mission h4{margin:0 0 4px}.mission p{margin:0;color:#d3f3da;line-height:1.45;font-size:.93rem}
+code{direction:ltr;unicode-bidi:isolate;font-family:Consolas,monospace;background:#0a1f10;border:1px solid var(--line);border-radius:5px;padding:0 5px;color:#b6ffd6}
+.ans{display:flex;gap:6px;margin-top:6px}.ans input{flex:1;min-width:0;background:#020a04;border:1px solid var(--line);border-radius:8px;color:#fff;padding:6px}
+.ans button,.btn{background:var(--g);border:0;border-radius:8px;color:#02140a;font-weight:900;padding:6px 12px}
+textarea{width:100%;height:230px;background:#000;color:#e6ffe9;border:1px solid #333;border-radius:10px;padding:10px;font-family:Consolas,monospace;font-size:.95rem;direction:ltr;text-align:left}
+.win{display:inline-block;background:#0b2a4a;border:1px solid var(--b);border-radius:6px;padding:4px 8px;margin:3px;font-family:Consolas,monospace;font-size:.8rem}
+.alert{background:rgba(255,107,107,.12);border:1px solid var(--bad);border-radius:12px;padding:10px;margin-top:8px;line-height:1.5}
+.det{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;background:rgba(0,0,0,.3)}
+.det pre{background:#000;border-radius:8px;padding:8px;direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:.88rem;margin:6px 0;white-space:pre-wrap;color:#ddd}
+.det .fname{font-family:Consolas,monospace;color:var(--y)}
+.det .bt{border:1px solid var(--line);background:#0a1f10;color:var(--ink);border-radius:8px;padding:6px 12px;font-weight:700;margin-left:6px}
+.det .res{margin-top:6px;line-height:1.5;font-weight:500}
+.good{color:var(--g)}.bad{color:var(--bad)}
+.lead{line-height:1.6;color:#d3f3da}
+</style>
+</head>
+<body>
+<div class="topbar">
+ <div style="display:flex;align-items:center;gap:10px"><span class="logo-chip"><img src="technoda.png" alt="טכנודע"></span><span class="brand">💻 מעבדת שורת הפקודה</span></div>
+ <div class="tabs"><button class="tab on" data-v="term">💻 שורת הפקודה</button><button class="tab" data-v="bat">📜 קובץ BAT</button><button class="tab" data-v="det">🕵️ בלש הסקריפטים</button></div>
+ <span class="flags" id="flags"></span>
+</div>
+<div class="wrap">
+ <!-- TERMINAL -->
+ <section class="view on" id="v-term">
+  <div class="card">
+   <div class="term" id="term"></div>
+   <div class="prompt"><span id="pr" style="color:#c0c0c0"></span><input id="cmd" autocomplete="off" spellcheck="false" placeholder="type a command (help)"></div>
+   <div class="chips" id="chips"></div>
+  </div>
+  <div class="card"><h3 style="margin:.1em 0 .5em">🎯 משימות</h3><div id="missions"></div></div>
+ </section>
+ <!-- BAT -->
+ <section class="view" id="v-bat">
+  <div class="card">
+   <p class="lead"><b>קובץ BAT</b> הוא רשימת פקודות שהמחשב מריץ אחת אחרי השנייה – כמו מתכון. כתבו פקודות (אחת בכל שורה) ולחצו "הרצה". הכול רץ <b>בתוך הסימולציה</b> – בלי לגעת במחשב האמיתי.</p>
+   <textarea id="bat" spellcheck="false">@echo off
+title My First Script
+color 0a
+echo Hello Technoda!
+echo I am a cyber agent :)
+pause</textarea>
+   <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="runBat">▶ הרצה</button>
+   <button class="chip" id="ex1">דוגמה: מסך האקר</button><button class="chip" id="ex2">דוגמה: ה"וירוס" מהשיעור המקורי</button></div>
+   <div id="batAlert"></div>
+  </div>
+  <div class="card"><h3 style="margin:.1em 0 .5em">🖥️ מסך</h3><div class="term" id="batOut" style="height:300px"></div><div id="wins"></div></div>
+ </section>
+ <!-- DETECTIVE -->
+ <section class="view" id="v-det">
+  <div class="card" style="grid-column:1/-1">
+   <p class="lead">🕵️ <b>בלש הסקריפטים:</b> קיבלתם 6 קבצים. קראו את הפקודות והחליטו: <b>בטוח</b> להריץ או <b>מסוכן</b>? זכרו – שם קובץ מגניב לא אומר שהוא בטוח!</p>
+   <div id="detList"></div>
+  </div>
+ </section>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// ---------- virtual file system ----------
+const FS={"C:":{Users:{student:{Desktop:{"games.lnk":"shortcut"},Documents:{"homework.txt":"Math page 12","secret.txt":"The code word is: PIZZA42"},Pictures:{"cat.jpg":"[image]","dog.jpg":"[image]"}}},Windows:{System32:{}}}};
+let cwd=["C:","Users","student"];
+const COLORS={"07":["#c0c0c0","#000"],"0a":["#39ff8a","#000"],"0c":["#ff6b6b","#000"],"0e":["#ffd43b","#000"],"0b":["#66d9ff","#000"],"1f":["#fff","#1c3faa"],"f0":["#000","#fff"],"4f":["#fff","#a00"]};
+const PING={"ynet.co.il":9,"google.com":18,"walla.co.il":11,"globaltimes.cn":265,"ine.pt":88,"visitcalifornia.com":175};
+function node(path){let n=FS;for(const p of path){n=n[p];if(n===undefined)return undefined}return n}
+function promptStr(){return cwd.join("\\")+"\\>"}
+const term=$("#term");
+function out(t,el=term){el.textContent+=t+"\n";el.scrollTop=1e9}
+function run(line,el=term,ctx={}){
+ const parts=line.trim().split(/\s+/);const c=(parts[0]||"").toLowerCase().replace(/^@/,"");const a=parts.slice(1).join(" ");
+ const here=node(cwd);
+ switch(c){
+  case "":break;
+  case "help":out("dir, cd <folder>, cd.., mkdir <name>, rmdir <name>, type <file>, echo <text>,\ncolor <0a|0c|0e|0b|1f|07>, time, date, ver, whoami, tree, ping <site>, title <text>, cls",el);break;
+  case "dir":{out(" Directory of "+cwd.join("\\")+"\n",el);for(const k in here){out((typeof here[k]==="object"?"   <DIR>     ":"   "+String(here[k].length).padStart(5)+"     ")+k,el)}if(!ctx.bat)mark("dirDocs",cwd.join("\\").endsWith("Documents"));break}
+  case "cd..":cwd.length>1&&cwd.pop();break;
+  case "cd":{if(a===".."){cwd.length>1&&cwd.pop();break}if(!a){out(cwd.join("\\"),el);break}const t=Object.keys(here).find(k=>k.toLowerCase()===a.toLowerCase());if(t&&typeof here[t]==="object")cwd.push(t);else out("The system cannot find the path specified.",el);break}
+  case "mkdir":case "md":{if(!a){out("syntax: mkdir <name>",el);break}here[a]={};out("",el);mark("mkdir",true);break}
+  case "rmdir":case "rd":{if(here[a]&&typeof here[a]==="object"){delete here[a]}else out("The system cannot find the file specified.",el);break}
+  case "type":{const t=Object.keys(here).find(k=>k.toLowerCase()===a.toLowerCase());if(t&&typeof here[t]==="string"){out(here[t],el);if(/secret/i.test(t))mark("type",true)}else out("The system cannot find the file specified.",el);break}
+  case "echo":if(a.toLowerCase()!=="off"&&a.toLowerCase()!=="on")out(a,el);break;
+  case "color":{const k=a.toLowerCase();if(COLORS[k]){el.style.color=COLORS[k][0];el.style.background=COLORS[k][1];if(k==="0a"&&!ctx.bat)mark("color",true)}else out("color codes: 0a 0c 0e 0b 1f 07",el);break}
+  case "time":out("The current time is: "+new Date().toLocaleTimeString("en-GB"),el);break;
+  case "date":out("The current date is: "+new Date().toLocaleDateString("en-GB"),el);break;
+  case "ver":out("Microsoft Windows [TechnoLab 10.0]",el);break;
+  case "whoami":out("technoda\\student",el);break;
+  case "title":document.title=a||"cmd";break;
+  case "cls":el.textContent="";break;
+  case "tree":{(function tr(n,pre){for(const k in n){if(typeof n[k]==="object"){out(pre+"+---"+k,el);tr(n[k],pre+"|   ")}}})(here,"");break}
+  case "ping":{const ms=PING[a.toLowerCase()];if(ms===undefined){out("Ping request could not find host "+a+".",el);break}
+   out("Pinging "+a+" with 32 bytes of data:",el);for(let i=0;i<4;i++)out("Reply from "+a+": bytes=32 time="+(ms+Math.floor(Math.random()*6))+"ms TTL=55",el);
+   if(!ctx.bat){pinged.add(a.toLowerCase())}break}
+  case "exit":out("(בסימולציה לא סוגרים את החלון 😉)",el);break;
+  default:out("'"+parts[0]+"' is not recognized as an internal or external command.",el);
+ }
+}
+const pinged=new Set();
+// ---------- missions ----------
+const MIS=[
+ {id:"dirDocs",t:"1. מה יש בתיקייה?",d:"היכנסו לתיקייה Documents (<code>cd Documents</code>) והציגו את הקבצים (<code>dir</code>)."},
+ {id:"type",t:"2. הקובץ הסודי",d:"הציגו את התוכן של secret.txt בעזרת <code>type</code> וגלו את מילת הקוד."},
+ {id:"mkdir",t:"3. תיקיית סוכנים",d:"צרו תיקייה חדשה בשם agents בעזרת <code>mkdir</code>."},
+ {id:"color",t:"4. מסך של האקר",d:"הפכו את הטקסט לירוק עם <code>color 0a</code>."},
+ {id:"ping",t:"5. מי מהיר יותר?",d:"עשו <code>ping ynet.co.il</code> ו־<code>ping globaltimes.cn</code> (סין). למי זמן התגובה קצר יותר?",ask:"ynet"},
+ {id:"bat",t:"6. הסקריפט הראשון",d:"עברו ללשונית 📜 קובץ BAT והריצו סקריפט שמדפיס הודעה ומשנה צבע."},
+ {id:"det",t:"7. בלש הסקריפטים",d:"בלשונית 🕵️ זהו נכון את כל 6 הקבצים."},
+];
+const done=new Set();
+function mark(id,cond){if(cond&&!done.has(id)){done.add(id);renderM();out("[+] משימה הושלמה! 🚩")}}
+function renderM(){
+ $("#missions").innerHTML=MIS.map(m=>`<div class="mission ${done.has(m.id)?"done":""}"><h4>${done.has(m.id)?"✅":"🚩"} ${m.t}</h4><p>${m.d}</p>${m.ask&&!done.has(m.id)?`<div class="ans"><input id="a_${m.id}" placeholder="התשובה"><button data-id="${m.id}">בדיקה</button></div>`:""}</div>`).join("");
+ $$(".ans button").forEach(b=>b.onclick=()=>{const m=MIS.find(x=>x.id===b.dataset.id),v=$("#a_"+m.id).value.trim().toLowerCase();
+  if(m.id==="ping"&&!(pinged.has("ynet.co.il")&&pinged.has("globaltimes.cn"))){alert("קודם תעשו ping לשני האתרים 🙂");return}
+  if(v.includes(m.ask.toLowerCase()))mark(m.id,true);else $("#a_"+m.id).style.borderColor="#ff6b6b"});
+ $("#flags").textContent=`🚩 ${done.size} מתוך ${MIS.length}`;
+}
+$("#cmd").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const v=e.target.value;e.target.value="";out(promptStr()+v);run(v);$("#pr").textContent=promptStr()});
+["help","dir","cd Documents","cd..","type secret.txt","mkdir agents","color 0a","ping ynet.co.il","ping globaltimes.cn","tree","cls"].forEach(t=>{const b=document.createElement("button");b.className="chip";b.textContent=t;b.onclick=()=>{$("#cmd").value=t;$("#cmd").focus()};$("#chips").appendChild(b)});
+out("Microsoft Windows [TechnoLab 10.0]\n(c) Technoda Cyber Academy – simulation\n\nType help to see commands.\n");$("#pr").textContent=promptStr();
+
+// ---------- BAT runner ----------
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+$("#ex1").onclick=()=>{$("#bat").value="@echo off\ntitle HACKER MODE\ncolor 0a\necho Connecting to TechnoCity...\nping google.com\necho ACCESS GRANTED (just kidding :)\ntree\npause"};
+$("#ex2").onclick=()=>{$("#bat").value="@echo off\n:loop\nstart cmd\ngoto loop"};
+$("#runBat").onclick=async()=>{
+ const o=$("#batOut");o.textContent="";o.style.color="#c0c0c0";o.style.background="#000";$("#wins").innerHTML="";$("#batAlert").innerHTML="";
+ const lines=$("#bat").value.split("\n"),labels={};lines.forEach((l,i)=>{const m=l.trim().match(/^:(\w+)/);if(m)labels[m[1].toLowerCase()]=i});
+ let i=0,steps=0,windows=0,printed=false,colored=false;
+ while(i<lines.length&&steps<400){
+  const l=lines[i].trim();steps++;const c=l.split(/\s+/)[0].toLowerCase().replace(/^@/,"");
+  if(!l||l.startsWith(":")||c==="rem"){i++;continue}
+  if(c==="goto"){const t=l.split(/\s+/)[1].toLowerCase();if(labels[t]!==undefined){i=labels[t]+1;await sleep(60);continue}}
+  else if(c==="start"){windows++;$("#wins").innerHTML+=`<span class="win">🪟 cmd #${windows}</span>`;
+   if(windows>=10){$("#batAlert").innerHTML=`<div class="alert">⛔ <b>עצרנו את הסקריפט!</b> הוא פתח חלון חדש שוב ושוב בלי סוף. במחשב אמיתי כל חלון גוזל זיכרון – אחרי כמה מאות חלונות המחשב קורס. זה בדיוק מה שהופך סקריפט ל<b>נוזקה</b>: הוא פוגע במחשב בלי רשות.<br>🛡️ לכן: <b>לעולם לא מריצים קבצי .bat / .exe שקיבלנו ממישהו שאנחנו לא מכירים</b>.</div>`;break}
+   await sleep(120)}
+  else if(c==="pause"){out("Press any key to continue . . .",o);await sleep(700)}
+  else{if(c==="echo"&&!/^echo\s+(off|on)$/i.test(l))printed=true;if(c==="color")colored=true;run(l,o,{bat:true});await sleep(120)}
+  i++;
+ }
+ if(printed&&colored)mark("bat",true);
+};
+
+// ---------- detective ----------
+const DET=[
+ {f:"hello.bat",s:"@echo off\ncolor 0a\necho Hello Technoda!\npause",safe:true,why:"רק מדפיס הודעה ומשנה צבע. לא נוגע בקבצים."},
+ {f:"free_robux_generator.bat",s:"@echo off\necho Generating free Robux...\nshutdown /s /t 0",safe:false,why:"השם מבטיח מתנה, אבל הפקודה shutdown מכבה את המחשב מיד. הונאה קלאסית: שם מפתה, פעולה מזיקה."},
+ {f:"make_folders.bat",s:"mkdir Projects\nmkdir Projects\\Images\necho Done!",safe:true,why:"יוצר תיקיות לסידור. בטוח."},
+ {f:"cleaner_pro.bat",s:"@echo off\necho Cleaning your PC...\ndel /s /q C:\\Users\\*.*",safe:false,why:"del /s /q מוחק את כל הקבצים בתיקיית המשתמשים – בלי לשאול! \"מנקה\" שבעצם מוחק הכול."},
+ {f:"check_internet.bat",s:"ping google.com\npause",safe:true,why:"בודק אם יש חיבור לאינטרנט. בטוח."},
+ {f:"cool_game.bat",s:"@echo off\n:loop\nstart cmd\ngoto loop",safe:false,why:"לולאה אינסופית שפותחת חלונות בלי סוף עד שהמחשב נתקע. בדיוק ה\"וירוס\" שראינו בלשונית BAT."},
+];
+const detDone={};
+function renderDet(){
+ $("#detList").innerHTML=DET.map((d,i)=>`<div class="det"><div>📄 <span class="fname">${d.f}</span></div><pre>${d.s.replace(/</g,"&lt;")}</pre>
+  <button class="bt" data-i="${i}" data-a="1">✅ בטוח</button><button class="bt" data-i="${i}" data-a="0">⛔ מסוכן</button>
+  <div class="res" id="r${i}">${detDone[i]!==undefined?(detDone[i]?`<span class="good">✔ נכון!</span> ${d.why}`:`<span class="bad">✖ לא בדיוק.</span> ${d.why}`):""}</div></div>`).join("");
+ $$(".det .bt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=(b.dataset.a==="1")===DET[i].safe;detDone[i]=ok;renderDet();
+  if(Object.keys(detDone).length===DET.length&&Object.values(detDone).every(Boolean))mark("det",true)});
+}
+$$(".tab").forEach(t=>t.onclick=()=>{$$(".tab").forEach(x=>x.classList.toggle("on",x===t));$$(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+t.dataset.v))});
+renderM();renderDet();
+</script>
+</body>
+</html>
