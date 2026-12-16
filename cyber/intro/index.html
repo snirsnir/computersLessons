@@ -127,6 +127,8 @@ input.txt:focus,textarea.txt:focus,select.txt:focus{border-color:var(--p);backgr
 .opt:hover{border-color:var(--p);transform:translateX(-3px)}
 .ring{font-size:3.4rem;animation:ring 1s infinite}
 @keyframes ring{0%,100%{transform:rotate(0)}25%{transform:rotate(-15deg)}75%{transform:rotate(15deg)}}
+.vid{max-width:560px;margin:0 auto 18px;text-align:center}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:18px;background:#000;box-shadow:0 8px 24px rgba(0,0,0,.15)}
 .rules{background:#fff8db;border-radius:18px;padding:14px 16px;line-height:1.75;text-align:right}
 /* station 3 */
 .anim{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-weight:900;font-size:1.1rem;margin:12px 0 4px}
@@ -242,7 +244,8 @@ input.txt:focus,textarea.txt:focus,select.txt:focus{border-color:var(--p);backgr
  </div>
  <div class="card" id="vishCard">
   <h2>📞 וישינג – פישינג בשיחת טלפון</h2>
-  <p class="lead">וישינג (Voice Phishing) = מתחזה שמתקשר ומנסה לשכנע אתכם בטלפון למסור פרטים, קודים או כסף. אחרי הסרטון: עכשיו התור שלכם לקבל שיחה. בכל שלב בחרו מה עונים.</p>
+  <p class="lead">וישינג (Voice Phishing) = מתחזה שמתקשר ומנסה לשכנע אתכם בטלפון למסור פרטים, קודים או כסף. קודם צופים בסרטון על הונאת כביש 6, ורק אחר כך מקבלים שיחה בעצמכם. בכל שלב בחרו מה עונים.</p>
+  <div id="vidBox"></div>
   <div class="call" id="call"></div>
  </div>
 </section>
@@ -569,8 +572,25 @@ const CALL=[
      ["מנתק/ת 📵 ומספר/ת להורים מה קרה.",1,"🏆 בדיוק ככה! מנתקים, מספרים למבוגר, ואם צריך מתקשרים בעצמנו למספר הרשמי."]]}
 ];
 let cs=0,cScore=0;
+const FBV="https://www.facebook.com/esetisrael/videos/2169532673110674/";
+let vidT=null;
+function renderVid(){
+ const b=document.getElementById("vidBox");
+ if(S.video){b.innerHTML="";return}
+ b.innerHTML=`<div class="vid"><button class="btn" style="font-size:1.15rem;padding:13px 24px" onclick="openVid()">▶️ צפייה בסרטון: הונאת כביש 6</button></div>`;
+}
+function openVid(){
+ const b=document.getElementById("vidBox");
+ b.innerHTML=`<div class="vid"><iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(FBV)}&show_text=false&width=560" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+ <div class="muted" style="margin:8px 0">הסרטון לא נפתח? <a href="${FBV}" target="_blank" rel="noopener">צפו בו בפייסבוק</a></div>
+ <button class="btn" id="vidDone" disabled onclick="vidDone()">⏳ צופים...</button></div>`;
+ let t=25;clearInterval(vidT);
+ vidT=setInterval(()=>{const d=document.getElementById("vidDone");if(!d){clearInterval(vidT);return}t--;if(t<=0){clearInterval(vidT);d.disabled=false;d.textContent="✅ צפינו בסרטון – לשיחה!"}else d.textContent="⏳ צופים... ("+t+")"},1000);
+}
+function vidDone(){S.video=true;save();renderVid();renderCall();toast("📞 טלפון מצלצל...")}
 function renderCall(){
  const el=document.getElementById("call");
+ if(!S.video&&!S.teacher){el.innerHTML=`<div style="font-size:3rem">🔒📞</div><div class="who">השיחה תיפתח אחרי הסרטון</div><div class="muted">לחצו למעלה על "צפייה בסרטון"</div>`;return}
  if(S.vish&&cs===0&&!renderCall.started){el.innerHTML=rulesHTML("✅ השלמתם את שיחת הוישינג.")+`<button class="btn ghost sm" style="margin-top:10px" onclick="renderCall.started=1;cs=0;cScore=0;startCall()">↺ לשחק שוב</button>`;return}
  if(!renderCall.started){el.innerHTML=`<div class="ring">📞</div><div class="who">מספר לא מזוהה</div><div class="muted">שיחה נכנסת...</div><button class="btn" style="margin-top:12px" onclick="renderCall.started=1;startCall()">✅ לענות</button>`;return}
 }
@@ -630,10 +650,10 @@ setInterval(()=>{const g=document.getElementById("gib");g.textContent="🤯 "+[.
 const SYM=["★","♦","☀","☂","♣","♥","☁","⚑","✿","☾","♪","⚡","✈","☎","⌛","✂","♞","⚓","☘","✉","⚙","☯"];
 const symE=s=>unfin(s).replace(/[א-ת]/g,c=>SYM[AB.indexOf(c)]).replace(/ /g,"   ");
 const PZ=[
- {name:"צופן הסימנים",c:"sym",plain:"כל הכבוד עכשיו ממשיכים למספרים",hint:"מחפשים כל סימן בטבלה ורושמים את האות שמעליו."},
- {name:"צופן המספרים",c:"num",plain:"הצופן הבא הוא אלף בית הפוך",hint:"כל מספר = מקום האות באלף־בית. בין מילים יש /."},
- {name:"א״ת ב״ש",c:"atbash",plain:"עכשיו מזיזים כל אות שלוש קדימה",hint:"בטבלה: האות המוצפנת למטה, המקורית מעליה. א↔ת, ב↔ש..."},
- {name:"צופן קיסר",c:"caesar",k:3,plain:"בשלב הבא כותבים למעלה ולמטה",hint:"כל אות הוזזה 3 קדימה. כדי לפענח, זזים 3 אחורה (או מחפשים בטבלה)."},
+ {name:"צופן הסימנים",c:"sym",plain:"עכשיו ממשיכים למספרים",hint:"מחפשים כל סימן בטבלה ורושמים את האות שמעליו."},
+ {name:"צופן המספרים",c:"num",plain:"הצופן הבא אלפבית הפוך",hint:"כל מספר = מקום האות באלף־בית. בין מילים יש /."},
+ {name:"א״ת ב״ש",c:"atbash",plain:"מזיזים שלוש אותיות קדימה",hint:"בטבלה: האות המוצפנת למטה, המקורית מעליה. א↔ת, ב↔ש..."},
+ {name:"צופן קיסר",c:"caesar",k:3,plain:"עכשיו למעלה ולמטה",hint:"כל אות הוזזה 3 קדימה. כדי לפענח, זזים 3 אחורה (או מחפשים בטבלה)."},
  {name:"למעלה־למטה",c:"rail",plain:"הטבלה הבאה נגנבה",hint:"חלק א׳ = השורה העליונה, חלק ב׳ = השורה התחתונה. קוראים בזיגזג: אות מחלק א׳, אות מחלק ב׳, אות מחלק א׳..."},
  {name:"קיסר בלי מפתח",c:"caesar",k:7,bf:true,plain:"כל הכבוד צוות סייבר",hint:"זה צופן קיסר, אבל לא יודעים בכמה הזיזו. יש רק 21 אפשרויות, אז נסו את כולן! זה כוח גס (Brute Force)."}
 ];
@@ -720,7 +740,7 @@ function resetAll(){if(confirm("לאפס את כל ההתקדמות במחשב �
 
 /* init */
 openLvl(Math.max(0,PH.findIndex((_,j)=>!S.phone.includes(j))));
-showMsg();renderCall();runC();renderPZ();newKey();render();
+showMsg();renderVid();renderCall();runC();renderPZ();newKey();render();
 if(/^#(s1|s2|s3|vault|quiz|home)$/.test(location.hash))go(location.hash.slice(1));
 if(S.vaultOpen){document.getElementById("vaultIc").textContent="🔓";document.getElementById("cert").style.display="block"}
 </script>
