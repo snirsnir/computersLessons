@@ -120,6 +120,32 @@ input.txt:focus,textarea.txt:focus,select.txt:focus{border-color:var(--p);backgr
 .expl{display:none;border-radius:16px;padding:12px 15px;line-height:1.65;margin-top:10px}
 .expl.ok{display:block;background:#e6f9ea}
 .expl.no{display:block;background:#ffecec}
+body.wide .wrap{max-width:1500px}
+.board{user-select:none;-webkit-user-select:none;background:#fff8e7;border-radius:28px;padding:14px;box-shadow:0 8px 28px rgba(80,90,160,.14);margin-bottom:22px;background-image:linear-gradient(#fff3 1px,transparent 1px),linear-gradient(90deg,#f6e2b8 1px,transparent 1px);background-size:28px 28px}
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#e8e6ff;border-radius:18px;padding:8px 16px;font-size:1rem;line-height:1.6;font-weight:500}
+.timer{font-family:Consolas,monospace;font-size:1.7rem;font-weight:900;color:#e03131;background:#fff;border-radius:14px;padding:4px 14px}
+.zones{display:grid;grid-template-columns:1fr 160px 1fr;gap:12px;margin:10px 0}
+@media(max-width:900px){.zones{grid-template-columns:1fr}}
+.zone{border-radius:22px;padding:10px;display:flex;flex-direction:column}
+.zp{background:#ffe3e3;border:4px dashed #ff8787}.zs{background:#d3f9d8;border:4px dashed #69db7c}
+.zt{text-align:center;font-size:1.5rem;font-weight:900;margin-bottom:4px}
+.zp .zt{color:#c92a2a}.zs .zt{color:#2b8a3e}
+.drop{min-height:190px;flex:1;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;justify-content:center;border-radius:16px;padding:6px;transition:background .15s}
+.drop.over{background:rgba(255,255,255,.7)}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.mid .pill{font-size:.85rem}
+.chk{font-size:1.3rem;padding:14px 22px;background:#1c3faa;box-shadow:0 5px 0 #0b2470}
+.tray{min-height:140px;background:rgba(255,255,255,.55);border:3px dashed #e3c98d}
+.mc{width:128px;height:128px;border-radius:14px;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.15);overflow:hidden;cursor:grab;position:relative;touch-action:none;user-select:none;transition:transform .12s;border:3px solid transparent}
+.mc:hover{transform:scale(1.05) rotate(-1deg)}
+.mc .mb{padding:4px 7px;font-size:.68rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+.mc .mb.sms{background:#1c7ed6}.mc .mb.wa{background:#128c7e}.mc .mb.mail{background:#5c677d}.mc .mb.ig{background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af)}
+.mc .mt{padding:5px 7px;font-size:.66rem;line-height:1.4;color:#222}
+.mc .zoom{position:absolute;bottom:5px;left:5px;background:#7c5cff;color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:.8rem}
+.mc.ok{border-color:#2fb344}.mc.bad{border-color:#f03e3e;animation:sh .4s}
+.mc .badge{position:absolute;top:4px;left:4px;font-size:1.1rem}
+.dragghost{position:fixed;pointer-events:none;z-index:40;opacity:.9;transform:rotate(-4deg) scale(1.05)}
+.xbtn{position:absolute;top:10px;left:10px;border:0;background:#eef1fa;border-radius:50%;width:34px;height:34px;font-weight:900}
 .call{max-width:460px;margin:0 auto;background:linear-gradient(160deg,#eef2ff,#fdf0ff);border-radius:28px;padding:20px;text-align:center}
 .call .who{font-size:1.25rem;font-weight:900}
 .call .line{background:#fff;border-radius:18px;padding:14px;margin:14px 0;text-align:right;line-height:1.65;box-shadow:0 4px 14px rgba(80,90,160,.1)}
@@ -231,16 +257,17 @@ input.txt:focus,textarea.txt:focus,select.txt:focus{border-color:var(--p);backgr
 
 <!-- STATION 2 -->
 <section class="view" id="v-s2">
- <div class="card">
-  <h2>🎣 תחנה 2 – פישינג או אמיתי?</h2>
-  <p class="lead"><b>פישינג</b> (דיוג) = הודעה שמתחפשת למשהו אמין כדי שתלחצו על קישור, תמסרו סיסמה או קוד, או תשלמו. לפני שאתם מחליטים, <b>לחצו על החלק החשוד בהודעה</b> (אם יש). כל סימן שתמצאו שווה 🔍.</p>
-  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span class="pill" id="msgCount"></span><span class="pill" id="clueCount"></span></div>
- </div>
- <div class="card">
-  <div id="msgBox"></div>
-  <div class="verdict" id="verdict"><button class="vp" onclick="judge(true)">🎣 פישינג</button><button class="vs" onclick="judge(false)">✅ בטוח</button></div>
-  <div class="expl" id="expl"></div>
-  <div style="text-align:center;margin-top:10px"><button class="btn" id="nextMsg" style="display:none" onclick="nextMsg()">להודעה הבאה ←</button></div>
+ <div class="board" id="board">
+  <div class="bhead">
+   <div>1. לחצו על הודעה כדי להגדיל ולקרוא אותה. מצאתם חלק חשוד? לחצו עליו 🔍<br>2. גררו כל הודעה לריבוע המתאים, ובסוף לחצו <b>בדיקה</b>.</div>
+   <div class="timer" id="timer">08:00</div>
+  </div>
+  <div class="zones">
+   <div class="zone zp"><div class="zt">🎣 פישינג</div><div class="drop" data-z="1"></div></div>
+   <div class="mid"><button class="btn chk" onclick="checkBoard()">✔ בדיקה</button><div class="pill" id="msgCount"></div><div class="pill" id="clueCount"></div></div>
+   <div class="zone zs"><div class="zt">✅ לא פישינג</div><div class="drop" data-z="0"></div></div>
+  </div>
+  <div class="tray drop" id="tray" data-z="t"></div>
  </div>
  <div class="card" id="vishCard">
   <h2>📞 וישינג – פישינג בשיחת טלפון</h2>
@@ -326,6 +353,7 @@ input.txt:focus,textarea.txt:focus,select.txt:focus{border-color:var(--p);backgr
 </section>
 </div>
 <div class="toast" id="toast"></div>
+<div class="modal" id="bigM" onclick="if(event.target===this)closeBig()"><div class="box" style="width:min(560px,94vw);text-align:right;position:relative"><button class="xbtn" onclick="closeBig()">✕</button><div id="bigBody"></div><div id="bigExpl"></div><div class="verdict"><button class="vp" onclick="placeBig(1)">🎣 לפישינג</button><button class="vs" onclick="placeBig(0)">✅ ללא פישינג</button></div></div></div>
 <div class="modal" id="modal"><div class="box"><div style="font-size:2.4rem">🔒</div><h3 id="mTitle"></h3><p class="muted">הקלידו את קוד הכניסה שקיבלתם מהמדריך/ה</p><input class="txt" id="mIn" inputmode="numeric" maxlength="4" autocomplete="off"><div style="display:flex;gap:8px;justify-content:center;margin-top:12px"><button class="btn" id="mOk">כניסה</button><button class="btn ghost" onclick="closeModal()">ביטול</button></div></div></div>
 
 <script>
@@ -344,7 +372,7 @@ function askCode(v){
  const ok=()=>{if(inp.value===LOCK[v]){S.open=S.open||{};S.open[v]=1;save();closeModal();go(v);toast("🔓 התחנה נפתחה!")}else if(inp.value==="4242"){S.teacher=true;save();closeModal();go(v);toast("🧑‍🏫 מצב מדריך/ה: כל התחנות פתוחות")}else{inp.value="";inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");toast("❌ קוד שגוי")}};
  document.getElementById("mOk").onclick=ok;inp.onkeydown=e=>{if(e.key==="Enter")ok()};
 }
-function go(v){if(v==="quiz"&&!isOpen(v)){toast("🏁 החידון המסכם ייפתח אחרי שתפתחו את הכספת (או כשהמדריך/ה יפתח/תפתח אותו)",3500);return}if(!isOpen(v)){askCode(v);return}history.replaceState(null,"","#"+v);document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.v===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));window.scrollTo(0,0)}
+function go(v){if(v==="quiz"&&!isOpen(v)){toast("🏁 החידון המסכם ייפתח אחרי שתפתחו את הכספת (או כשהמדריך/ה יפתח/תפתח אותו)",3500);return}if(!isOpen(v)){askCode(v);return}history.replaceState(null,"","#"+v);document.body.classList.toggle("wide",v==="s2");if(v==="s2")startTimer();document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.v===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));window.scrollTo(0,0)}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>go(b.dataset.v));
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 
@@ -509,51 +537,78 @@ const MSGS=[
  {k:"mail",from:"המורה למתמטיקה <michal@school.edu>",ph:false,t:"היי כיתה ז׳2, העליתי את דף העבודה לקראת המבחן למערכת הבית ספרית. מי שמתקשה – מוזמן לשאול אותי מחר בשיעור. בהצלחה!",why:"מורה מוכרת, כתובת של בית הספר, בלי קישור חשוד ובלי בקשה לסיסמה."},
  {k:"sms",from:"Toll-Road",ph:true,t:"[[נותר חוב על נסיעה בכביש אגרה|חוב שאתם לא זוכרים]]. [[הסדר/י את התשלום היום למניעת קנס כפול|לחץ זמן + איום בקנס]]: [[toll-pay-now.xyz|כתובת לא רשמית]]",why:"בדיוק כמו בסרטון של כביש 6! אם יש חוב אמיתי, בודקים רק באתר הרשמי ולא דרך קישור בהודעה."}
 ];
-let mi=0,answered=false;
-function msgHTML(m,idx){
- const icon={sms:"💬 SMS",wa:"🟢 WhatsApp",mail:"📧 מייל",ig:"📸 Instagram DM"}[m.k];
- let c=0;
- const conv=s=>esc(s).replace(/\[\[(.+?)\|(.+?)\]\]/g,(a,txt,why)=>`<span class="clue" data-c="${idx}-${c++}" title="">${/^(https?:|[a-z0-9.-]+\.[a-z]{2,}|bit\.ly)/i.test(txt)?`<span class="lnk">${txt}</span>`:txt}</span>`);
- const from=conv(m.from),body=conv(m.t);
- return `<div class="msg" id="msgEl"><div class="bar ${m.k}">${icon} · <span>${from}</span></div><div class="body"><div class="bubble">${body}</div></div></div>`;
-}
+const BAR={sms:"💬 SMS",wa:"🟢 WhatsApp",mail:"📧 מייל",ig:"📸 Instagram"};
+const isLink=t=>/^(https?:|[a-z0-9.-]+\.[a-z]{2,}|bit\.ly)/i.test(t);
+function conv(s,idx,st){return esc(s).replace(/\[\[(.+?)\|(.+?)\]\]/g,(a,txt)=>`<span class="clue" data-c="${idx}-${st.c++}">${isLink(txt)?`<span class="lnk">${txt}</span>`:txt}</span>`)}
+const plain=s=>s.replace(/\[\[(.+?)\|(.+?)\]\]/g,"$1");
+function msgHTML(m,idx){const st={c:0};return `<div class="msg" id="msgEl"><div class="bar ${m.k}">${BAR[m.k]} · <span>${conv(m.from,idx,st)}</span></div><div class="body"><div class="bubble">${conv(m.t,idx,st)}</div></div></div>`}
 function clueWhys(m){const out=[];(m.from+" "+m.t).replace(/\[\[(.+?)\|(.+?)\]\]/g,(a,t,w)=>out.push(w));return out}
-function showMsg(){
- const m=MSGS[mi];answered=S.msgs[mi]!==undefined;
- document.getElementById("msgBox").innerHTML=msgHTML(m,mi);
- document.querySelectorAll("#msgEl .clue").forEach(sp=>{
-  if(S.clues[sp.dataset.c])sp.classList.add("found");
-  sp.onclick=()=>{if(!S.clues[sp.dataset.c]){S.clues[sp.dataset.c]=1;sp.classList.add("found");save();toast("🔍 סימן חשוד נמצא!")}};
- });
- document.getElementById("verdict").style.display=answered?"none":"flex";
- document.getElementById("nextMsg").style.display=answered?"inline-block":"none";
- const ex=document.getElementById("expl");ex.className="expl";
- if(answered)explain();
- counts();
-}
-function judge(ph){
- const m=MSGS[mi];S.msgs[mi]=(ph===m.ph);save();explain();counts();
- document.getElementById("verdict").style.display="none";document.getElementById("nextMsg").style.display="inline-block";
- if(Object.keys(S.msgs).length===MSGS.length&&S.vish)toast("🔑 קיבלתם את מפתח 2: <b>לפני</b>!",4500);
-}
-function explain(){
- const m=MSGS[mi],ok=S.msgs[mi];
- document.getElementById("msgEl").classList.add("reveal");
- const ws=clueWhys(m);
- const ex=document.getElementById("expl");ex.className="expl "+(ok?"ok":"no");
- ex.innerHTML=(ok?"✅ נכון! ":"❌ לא בדיוק. ")+`זו הודעה <b>${m.ph?"פישינג 🎣":"בטוחה ✅"}</b>.<br>${m.why}`+(ws.length?`<br><b>הסימנים:</b> ${ws.map(w=>"🚩 "+w).join(" · ")}`:"");
-}
-function nextMsg(){
- const left=MSGS.map((_,i)=>i).filter(i=>S.msgs[i]===undefined);
- if(left.length){mi=left.find(i=>i>mi)??left[0];showMsg()}
- else{toast(S.vish?"סיימתם את כל ההודעות!":"סיימתם את ההודעות! עכשיו גללו למטה לשיחת הוישינג 📞",3500);document.getElementById("vishCard").scrollIntoView({behavior:"smooth"})}
-}
 function totalClues(){return MSGS.reduce((a,m)=>a+clueWhys(m).length,0)}
-function counts(){
- const done=Object.keys(S.msgs).length,right=Object.values(S.msgs).filter(Boolean).length;
- document.getElementById("msgCount").textContent=`הודעה ${mi+1} · ענינו על ${done} מתוך ${MSGS.length} · צדקנו ב־${right}`;
- document.getElementById("clueCount").textContent=`🔍 סימנים שמצאתם: ${Object.keys(S.clues).length} מתוך ${totalClues()}`;
+S.place=S.place||{};
+const ORDER=[3,0,8,5,10,1,6,11,4,9,2,7];
+function cardHTML(i){const m=MSGS[i],r=S.msgs[i];return `<div class="mc ${r===true?"ok":r===false?"bad":""}" data-i="${i}"><div class="mb bar ${m.k}" style="padding:4px 7px">${BAR[m.k]} · ${esc(plain(m.from)).slice(0,22)}</div><div class="mt">${esc(plain(m.t))}</div><span class="zoom">🔍</span>${r===true?'<span class="badge">✅</span>':r===false?'<span class="badge">❌</span>':""}</div>`}
+function renderBoard(){
+ const zones={"1":[],"0":[],"t":[]};
+ ORDER.forEach(i=>zones[S.place[i]??"t"].push(cardHTML(i)));
+ document.querySelector('.drop[data-z="1"]').innerHTML=zones["1"].join("");
+ document.querySelector('.drop[data-z="0"]').innerHTML=zones["0"].join("");
+ document.getElementById("tray").innerHTML=zones["t"].join("")||'<div class="muted" style="align-self:center;padding:20px">כל ההודעות מוינו! לחצו בדיקה ✔</div>';
+ document.querySelectorAll(".mc").forEach(bindCard);counts();
 }
+let drag=null;
+function bindCard(el){
+ el.addEventListener("pointerdown",e=>{
+  const r=el.getBoundingClientRect();drag={el,i:+el.dataset.i,x0:e.clientX,y0:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,moved:false,g:null};
+  el.setPointerCapture(e.pointerId);
+ });
+ el.addEventListener("pointermove",e=>{
+  if(!drag||drag.el!==el)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>8){drag.moved=true;drag.g=el.cloneNode(true);drag.g.classList.add("dragghost");drag.g.style.width=el.offsetWidth+"px";document.body.appendChild(drag.g);el.style.opacity=.3}
+  if(drag.moved){drag.g.style.left=(e.clientX-drag.dx)+"px";drag.g.style.top=(e.clientY-drag.dy)+"px";
+   if(e.clientY<110)window.scrollBy(0,-18);else if(e.clientY>innerHeight-50)window.scrollBy(0,18);
+   document.querySelectorAll(".drop").forEach(d=>d.classList.remove("over"));const t=dropAt(e);if(t)t.classList.add("over")}
+ });
+ el.addEventListener("pointerup",e=>{
+  if(!drag||drag.el!==el)return;
+  const d=drag;drag=null;document.querySelectorAll(".drop").forEach(x=>x.classList.remove("over"));
+  if(!d.moved){openBig(d.i);return}
+  d.g.remove();el.style.opacity="";
+  const t=dropAt(e);if(t)place(d.i,t.dataset.z);else renderBoard();
+ });
+}
+function dropAt(e){const els=document.elementsFromPoint(e.clientX,e.clientY);return els.map(x=>x.closest&&x.closest(".drop")).find(Boolean)}
+function place(i,z){if(z==="t")delete S.place[i];else S.place[i]=z;delete S.msgs[i];save();renderBoard()}
+let bigI=null;
+function openBig(i){
+ bigI=i;const m=MSGS[i];
+ document.getElementById("bigBody").innerHTML=msgHTML(m,i);
+ document.querySelectorAll("#bigBody .clue").forEach(sp=>{
+  if(S.clues[sp.dataset.c])sp.classList.add("found");
+  sp.onclick=()=>{if(!S.clues[sp.dataset.c]){S.clues[sp.dataset.c]=1;sp.classList.add("found");save();counts();toast("🔍 סימן חשוד נמצא!")}};
+ });
+ const ex=document.getElementById("bigExpl"),r=S.msgs[i];
+ if(r!==undefined){document.getElementById("msgEl").classList.add("reveal");const ws=clueWhys(m);
+  ex.innerHTML=`<div class="expl ${r?"ok":"no"}" style="display:block">${r?"✅ נכון!":"❌ לא בדיוק."} זו הודעה <b>${m.ph?"פישינג 🎣":"בטוחה ✅"}</b>.<br>${m.why}${ws.length?`<br><b>הסימנים:</b> ${ws.map(w=>"🚩 "+w).join(" · ")}`:""}</div>`}
+ else ex.innerHTML="";
+ document.getElementById("bigM").classList.add("on");
+}
+function closeBig(){document.getElementById("bigM").classList.remove("on")}
+function placeBig(z){place(bigI,String(z));closeBig()}
+function checkBoard(){
+ let ok=0,bad=0,left=0;
+ MSGS.forEach((m,i)=>{const z=S.place[i];if(z===undefined){left++;return}const r=(z==="1")===m.ph;S.msgs[i]=r;r?ok++:bad++});
+ save();renderBoard();
+ if(ok===MSGS.length){toast(S.vish?"🔑 קיבלתם את מפתח 2: <b>לפני</b>!":"🎉 כל 12 ההודעות נכונות! עכשיו גללו לשיחת הוישינג 📞",4500);if(!S.vish)setTimeout(()=>document.getElementById("vishCard").scrollIntoView({behavior:"smooth"}),1200)}
+ else toast(`✅ ${ok} נכונות · ❌ ${bad} שגויות${left?` · עוד ${left} לא מוינו`:""}<br>לחצו על הודעה עם ❌ כדי לקרוא למה, הזיזו אותה ובדקו שוב`,5000);
+}
+function counts(){
+ const right=MSGS.filter((_,i)=>S.msgs[i]===true).length;
+ document.getElementById("msgCount").textContent=`✅ ${right} מתוך ${MSGS.length}`;
+ document.getElementById("clueCount").textContent=`🔍 ${Object.keys(S.clues).length} מתוך ${totalClues()} סימנים`;
+}
+let tLeft=480,tRun=null;
+function startTimer(){if(tRun)return;tRun=setInterval(()=>{tLeft--;const e=document.getElementById("timer");e.textContent=String(Math.floor(tLeft/60)).padStart(2,"0")+":"+String(tLeft%60).padStart(2,"0");if(tLeft<=0){clearInterval(tRun);e.textContent="⏰ 00:00";toast("⏰ הזמן נגמר! לחצו בדיקה",4000)}},1000)}
+
 /* vishing */
 const CALL=[
  {say:"שלום, מדבר דני ממוקד השירות של כביש האגרה. רשום אצלנו חוב של 49 ש״ח על נסיעה. אם לא תשלם היום, החוב יקפוץ ל־500 ש״ח. אפשר לסגור את זה עכשיו בטלפון, לוקח דקה.",
@@ -610,7 +665,7 @@ function nextCall(){
  S.vish=true;save();
  document.getElementById("call").innerHTML=rulesHTML(`📵 השיחה הסתיימה. עניתם נכון ב־${cScore} מתוך ${CALL.length} שלבים.`)+`<button class="btn ghost sm" style="margin-top:10px" onclick="cs=0;cScore=0;startCall()">↺ לשחק שוב</button>`;
  cs=0;cScore=0;
- if(Object.keys(S.msgs).length===MSGS.length)toast("🔑 קיבלתם את מפתח 2: <b>לפני</b>!",4500);else toast("עכשיו סיימו את כל ההודעות למעלה כדי לקבל את מפתח 2");
+ if(MSGS.every((_,i)=>S.msgs[i]===true))toast("🔑 קיבלתם את מפתח 2: <b>לפני</b>!",4500);else toast("עכשיו מיינו נכון את כל 12 ההודעות למעלה כדי לקבל את מפתח 2");
 }
 function rulesHTML(top){return `<div class="lead">${top}</div><div class="rules"><b>📋 3 כללי ברזל נגד וישינג</b><br>1️⃣ קודים, סיסמאות ופרטי אשראי <b>לא מוסרים בטלפון</b>, לאף אחד.<br>2️⃣ לחץ, איום או "רק היום" = 🚩 נורה אדומה. <b>מנתקים</b>.<br>3️⃣ רוצים לבדוק? <b>מתקשרים בעצמנו</b> למספר הרשמי, ותמיד מספרים להורים.<br>💡 בונוס: קבעו עם המשפחה <b>מילת קוד סודית</b>. אם מישהו מתקשר בשם בן משפחה ולא יודע אותה, זה מתחזה (גם אם הקול נשמע אמיתי!).</div>`}
 
@@ -705,7 +760,7 @@ function myRun(){
 document.getElementById("myIn").addEventListener("input",myRun);
 
 /* ---------- keys, stars, vault ---------- */
-function keys(){return[S.phone.length===PH.length,Object.keys(S.msgs).length===MSGS.length&&S.vish,S.pz.length===PZ.length]}
+function keys(){return[S.phone.length===PH.length,MSGS.every((_,i)=>S.msgs[i]===true)&&S.vish,S.pz.length===PZ.length]}
 const KW=["חושבים","לפני","שלוחצים"];
 function render(){
  const k=keys();
@@ -740,7 +795,7 @@ function resetAll(){if(confirm("לאפס את כל ההתקדמות במחשב �
 
 /* init */
 openLvl(Math.max(0,PH.findIndex((_,j)=>!S.phone.includes(j))));
-showMsg();renderVid();renderCall();runC();renderPZ();newKey();render();
+renderBoard();renderVid();renderCall();runC();renderPZ();newKey();render();
 if(/^#(s1|s2|s3|vault|quiz|home)$/.test(location.hash))go(location.hash.slice(1));
 if(S.vaultOpen){document.getElementById("vaultIc").textContent="🔓";document.getElementById("cert").style.display="block"}
 </script>
