@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מבצע חשיפה – יום בחיי האקר</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b1a;--card:rgba(14,20,45,.92);--line:#2a3566;--ink:#eef1ff;--muted:#a9b3e0;--c:#22d3ee;--p:#a78bfa;--y:#ffd43b;--g:#51cf66;--bad:#ff6b6b}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Rubik",Arial,sans-serif;color:var(--ink);min-height:100vh;background:radial-gradient(circle at 10% 0,#1d1550 0,transparent 45%),radial-gradient(circle at 95% 100%,#06304a 0,transparent 45%),var(--bg)}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:rgba(0,0,0,.45);border-bottom:1px solid var(--line);flex-wrap:wrap;position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}
+.logo-chip{background:#fff;border-radius:10px;padding:5px 9px;display:inline-flex}.logo-chip img{height:22px;display:block}
+.brand{font-weight:900;font-size:1.15rem;background:linear-gradient(90deg,var(--c),var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700}
+.tab.on{background:linear-gradient(90deg,#7c3aed,#22d3ee);border-color:transparent;color:#fff}
+.tab .k{margin-inline-start:4px}
+.stars{font-weight:900;color:var(--y);white-space:nowrap}
+.wrap{max-width:1150px;margin:0 auto;padding:16px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+h1,h2,h3{margin:.2em 0 .5em}
+.lead{line-height:1.65;color:#dbe1ff}
+.muted{color:var(--muted)}
+.btn{background:linear-gradient(90deg,#7c3aed,#22d3ee);border:0;border-radius:10px;color:#fff;font-weight:900;padding:9px 16px}
+.btn.ghost{background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.btn.sm{padding:5px 10px;font-size:.9rem}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.85rem;margin:2px;background:rgba(255,255,255,.05)}
+.keybox{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.key{flex:1;min-width:150px;border:2px dashed var(--line);border-radius:14px;padding:12px;text-align:center;font-weight:900;font-size:1.1rem;color:var(--muted)}
+.key.got{border-style:solid;border-color:var(--y);color:var(--y);background:rgba(255,212,59,.08)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#111a3a;border:1px solid var(--c);color:#fff;border-radius:12px;padding:10px 18px;font-weight:700;display:none;z-index:20;max-width:90vw;text-align:center}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:10px}
+.st{background:rgba(255,255,255,.04);border:2px solid var(--line);border-radius:18px;padding:16px;text-align:center;cursor:pointer;transition:transform .15s,border-color .15s}
+.st:hover{transform:translateY(-3px);border-color:var(--c)}
+.st .ic{font-size:2.6rem}.st h3{margin:.3em 0}.st p{color:var(--muted);font-size:.92rem;line-height:1.5;margin:.3em 0 .7em}
+.st .stt{display:inline-block;border-radius:999px;padding:4px 12px;font-weight:900;font-size:.9rem}
+.st.lk .stt{background:#3a1d24;color:#ffb3b3}.st.op .stt{background:#13304a;color:#9be7ff}.st.got{border-color:var(--y)}.st.got .stt{background:#3d3410;color:var(--y)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;z-index:30}
+.modal.on{display:grid}
+.modal .box{background:#0e1430;border:1px solid var(--c);border-radius:20px;padding:22px;width:min(360px,92vw);text-align:center}
+.modal input{font-size:1.8rem;text-align:center;letter-spacing:8px;direction:ltr}
+/* station 1 */
+.profile{background:#fff;color:#1b1b1b;border-radius:16px;overflow:hidden}
+.profile .head{display:flex;gap:12px;align-items:center;padding:14px;background:linear-gradient(90deg,#fdf2f8,#eef2ff)}
+.profile .av{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:2rem;background:#fff;border:3px solid #c084fc}
+.profile .nm{font-weight:900;font-size:1.15rem}.profile .bio{font-size:.9rem;color:#555}
+.post{border-top:1px solid #eee;padding:10px 14px;line-height:1.5}
+.post .pic{font-size:1.7rem}
+.post .meta{font-size:.78rem;color:#888}
+.wish{background:#fff7d6;border:1px solid #f5d565;border-radius:12px;padding:10px 12px;color:#5a4500;margin:10px 14px 14px;font-weight:500}
+.phone{width:270px;margin:0 auto;background:#0b0f1f;border:3px solid #3b4680;border-radius:34px;padding:18px 16px 22px;box-shadow:0 0 30px rgba(124,58,237,.35)}
+.screen{background:#111836;border-radius:14px;padding:12px;text-align:center;margin-bottom:12px}
+.screen .lock{font-size:1.6rem}
+.dots{display:flex;justify-content:center;gap:10px;margin:8px 0 2px;direction:ltr}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--c)}
+.dot.f{background:var(--c)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;direction:ltr}
+.kp{height:56px;border-radius:50%;border:1px solid #3b4680;background:#182148;color:#fff;font-size:1.4rem;font-weight:700}
+.kp:active{background:#2b3a7a}
+.kp.fn{font-size:.85rem;border-radius:14px}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.lvlbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.lv{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-weight:900}
+.lv.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+.lv.done{background:#1f6f3a;border-color:var(--g)}
+.lv:disabled{opacity:.35;cursor:not-allowed}
+.hint{background:rgba(255,212,59,.1);border:1px solid var(--y);border-radius:12px;padding:9px 12px;margin-top:10px;display:none;line-height:1.5}
+.lesson{background:rgba(81,207,102,.1);border:1px solid var(--g);border-radius:12px;padding:10px 12px;margin-top:10px;display:none;line-height:1.55}
+.meter{height:16px;border-radius:999px;background:#1a2147;overflow:hidden;margin:8px 0}
+.meter>div{height:100%;width:0;transition:width .3s,background .3s}
+.bf{font-family:Consolas,monospace;font-size:2.2rem;letter-spacing:6px;text-align:center;direction:ltr;margin:8px 0;color:var(--c)}
+input.txt,textarea.txt,select.txt{width:100%;background:#0b1130;border:1px solid var(--line);border-radius:10px;color:#fff;padding:9px 11px;font-size:1rem}
+/* station 2 */
+.msg{max-width:430px;margin:0 auto;border-radius:16px;overflow:hidden;background:#fff;color:#111}
+.msg .bar{padding:9px 12px;font-weight:700;display:flex;align-items:center;gap:8px;color:#fff}
+.msg .bar.sms{background:#1c7ed6}.msg .bar.wa{background:#128c7e}.msg .bar.mail{background:#495057}.msg .bar.ig{background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af)}
+.msg .body{padding:14px;line-height:1.65;font-size:1.02rem;min-height:120px}
+.msg .bubble{background:#e7f5ff;border-radius:12px;padding:10px 12px}
+.msg .bar.wa+.body .bubble{background:#dcf8c6}
+.clue{cursor:pointer;border-radius:4px;transition:background .2s}
+.clue.found,.reveal .clue{background:#ffe066;box-shadow:0 0 0 2px #f59f00}
+.lnk{color:#1c7ed6;text-decoration:underline;direction:ltr;unicode-bidi:isolate}
+.verdict{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.verdict button{font-size:1.1rem;font-weight:900;border:0;border-radius:12px;padding:12px 20px;color:#fff}
+.vp{background:#e03131}.vs{background:#2f9e44}
+.expl{display:none;border-radius:12px;padding:10px 12px;line-height:1.6;margin-top:6px}
+.expl.ok{display:block;background:rgba(81,207,102,.12);border:1px solid var(--g)}
+.expl.no{display:block;background:rgba(255,107,107,.12);border:1px solid var(--bad)}
+.call{max-width:430px;margin:0 auto;background:#0b1130;border:1px solid var(--line);border-radius:22px;padding:16px;text-align:center}
+.call .who{font-size:1.2rem;font-weight:900}
+.call .line{background:#16204a;border-radius:14px;padding:12px;margin:12px 0;text-align:right;line-height:1.6}
+.opt{display:block;width:100%;text-align:right;background:#121a40;border:1px solid var(--line);color:#fff;border-radius:12px;padding:10px 12px;margin:7px 0;font-size:1rem;line-height:1.45}
+.opt:hover{border-color:var(--c)}
+.ring{font-size:3rem;animation:ring 1s infinite}
+@keyframes ring{0%,100%{transform:rotate(0)}25%{transform:rotate(-15deg)}75%{transform:rotate(15deg)}}
+.rules{background:rgba(255,212,59,.08);border:1px solid var(--y);border-radius:14px;padding:12px 14px;line-height:1.7;text-align:right}
+/* station 3 */
+.anim{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-weight:900;font-size:1.1rem;margin:8px 0}
+.anim .bx{background:#121a40;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.out{background:#050816;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:56px;font-size:1.3rem;font-weight:700;letter-spacing:1px;word-break:break-all;color:var(--c)}
+.rail{font-family:Consolas,"Courier New",monospace;font-size:1.25rem;line-height:1.9;background:#050816;border:1px solid var(--line);border-radius:12px;padding:10px;overflow-x:auto;white-space:pre}
+.pz{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:rgba(0,0,0,.2)}
+.pz.done{border-color:var(--g);background:rgba(81,207,102,.08)}
+.pz .ct{font-size:1.35rem;font-weight:900;color:var(--y);margin:6px 0;word-break:break-all;line-height:1.6}
+.ans{display:flex;gap:6px;margin-top:6px}.ans input{flex:1;min-width:0}
+.abc{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin-top:8px;font-size:.85rem;text-align:center}
+.abc div{background:#121a40;border-radius:6px;padding:3px 0}
+.abc b{display:block;color:var(--c)}
+.bflist{max-height:220px;overflow:auto;background:#050816;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin-top:8px;line-height:1.7;display:none}
+/* vault */
+.vault{text-align:center}
+.vault .big{font-size:4rem}
+.cert{display:none;background:linear-gradient(135deg,#fff,#f3f0ff);color:#1b1b3a;border-radius:18px;padding:22px;text-align:center;border:6px double #7c3aed;margin-top:14px}
+.cert h2{color:#5b21b6}
+.teacher{display:none}
+.teacher table{width:100%;border-collapse:collapse;font-size:.92rem}
+.teacher td,.teacher th{border:1px solid var(--line);padding:5px 7px;text-align:right}
+</style>
+</head>
+<body>
+<div class="topbar">
+ <div style="display:flex;align-items:center;gap:10px"><span class="logo-chip"><img src="technoda.png" alt="טכנודע"></span><span class="brand">🕵️ מבצע חשיפה – יום בחיי האקר</span></div>
+ <div class="tabs">
+  <button class="tab on" data-v="home">🏠 אזור ראשי</button>
+  <button class="tab" data-v="s1">🔓 תחנה 1<span class="k" id="k1"></span></button>
+  <button class="tab" data-v="s2">🎣 תחנה 2<span class="k" id="k2"></span></button>
+  <button class="tab" data-v="s3">🔐 תחנה 3<span class="k" id="k3"></span></button>
+  <button class="tab" data-v="vault">🏆 הכספת</button>
+  <button class="tab" data-v="quiz">🏁 חידון מסכם</button>
+ </div>
+ <span class="stars" id="stars"></span>
+</div>
+
+<div class="wrap">
+<!-- HOME -->
+<section class="view on" id="v-home">
+ <div class="card">
+  <h1>🚨 התראה ממטה הסייבר</h1>
+  <p class="lead">צוות סייבר יקר, ההאקרים של <b>"כנופיית הצל"</b> תוקפים את תושבי העיר. הם מנחשים קודים של טלפונים, שולחים הודעות פישינג, מתקשרים בשיחות מזויפות ומצפינים הודעות סודיות.</p>
+  <p class="lead">כדי לעצור אותם צריך <b>לחשוב כמו האקר</b>: להבין איך הם עובדים, וכך ללמוד להתגונן. בכל תחנה שתסיימו תקבלו <b>מפתח</b>. עם שלושת המפתחות פותחים את הכספת ומקבלים את תעודת סוכן/ת הסייבר.</p>
+  <h3>🗺️ האזור הראשי – בחרו תחנה</h3>
+  <div class="hub" id="hub"></div>
+  </div>
+ <div class="card">
+  <h3>📜 חוקי הסוכנים</h3>
+  <p class="lead">✅ כל הדמויות, ההודעות והאתרים כאן <b>בדויים</b>. אין כאן פריצה אמיתית לשום דבר.<br>
+  🚫 לא מקלידים כאן סיסמאות אמיתיות, קודים של טלפונים או פרטים אישיים.<br>
+  🧠 האקר אמיתי (האקר "כובע לבן") משתמש בידע שלו כדי <b>להגן</b>, לא כדי לפגוע.</p>
+  <p class="muted">🔒 כל תחנה נפתחת בקוד כניסה שתקבלו מהמדריך/ה. אפשר לעבור בין תחנות פתוחות בכל זמן ובכל סדר.</p>
+ </div>
+ <div class="card">
+  <button class="btn ghost sm" onclick="teacher()">🔒 מדריך/ה</button>
+  <button class="btn ghost sm" onclick="resetAll()">↺ איפוס התקדמות</button>
+  <div class="teacher" id="teacher"></div>
+ </div>
+</section>
+
+<!-- STATION 1 -->
+<section class="view" id="v-s1">
+ <div class="card">
+  <h2>🔓 תחנה 1 – פרצו לטלפון</h2>
+  <p class="lead">האנשים האלה שכחו את קוד הטלפון שלהם. רובם בחרו קוד שקשור <b>לחיים שלהם</b>, ואת החיים שלהם הם פרסמו ברשת. קראו את הפרופיל, מצאו את הרמז והקישו את הקוד. בכל שלב יש 4 ספרות.</p>
+  <div class="lvlbar" id="lvlbar"></div>
+ </div>
+ <div class="grid2">
+  <div id="profileBox"></div>
+  <div class="card" style="margin:0">
+   <div class="phone" id="phone">
+    <div class="screen"><div class="lock" id="lockIc">🔒</div><div class="muted" id="phName" style="font-size:.9rem"></div><div class="dots" id="dots"></div></div>
+    <div class="keys" id="keys"></div>
+   </div>
+   <div class="hint" id="hint"></div>
+   <div class="lesson" id="lesson"></div>
+  </div>
+ </div>
+ <div class="grid2" style="margin-top:14px">
+  <div class="card">
+   <h3>🤖 שלב בונוס – כוח גס (Brute Force)</h3>
+   <p class="lead">לגבי ניצן אין שום מידע ברשת. הקוד שלה <b>אקראי</b>, ואי אפשר לנחש אותו. אבל להאקר יש מחשב שיכול פשוט <b>לנסות את כל האפשרויות</b>: 0000, 0001, 0002... עד 9999.</p>
+   <div class="bf" id="bfNum">????</div>
+   <div class="muted" id="bfInfo" style="text-align:center;min-height:1.5em"></div>
+   <div style="text-align:center;margin-top:8px"><button class="btn" id="bfBtn" onclick="bruteForce()">▶ תנו למחשב לנסות</button></div>
+  </div>
+  <div class="card">
+   <h3>💪 מד חוזק סיסמה</h3>
+   <p class="lead">⚠️ <b>לא מקלידים כאן סיסמה אמיתית!</b> המציאו סיסמה ותראו כמה זמן ייקח למחשב חזק לפרוץ אותה בכוח גס.</p>
+   <input class="txt" id="pw" placeholder="למשל: Dog2013 או Pizza!Moon#Tree7" autocomplete="off" spellcheck="false" style="direction:ltr;text-align:left">
+   <div class="meter"><div id="pwBar"></div></div>
+   <div id="pwOut" class="lead"></div>
+   <p class="muted" style="font-size:.9rem">💡 הטריק: סיסמה <b>ארוכה</b> (משפט קצר שרק אתם מכירים), עם אותיות, מספרים וסימנים, ושלא קשורה למידע שמפורסם עליכם.</p>
+  </div>
+ </div>
+</section>
+
+<!-- STATION 2 -->
+<section class="view" id="v-s2">
+ <div class="card">
+  <h2>🎣 תחנה 2 – פישינג או אמיתי?</h2>
+  <p class="lead"><b>פישינג</b> (דיוג) = הודעה שמתחפשת למשהו אמין כדי שתלחצו על קישור, תמסרו סיסמה או קוד, או תשלמו. לפני שאתם מחליטים, <b>לחצו על החלק החשוד בהודעה</b> (אם יש). כל סימן שתמצאו שווה 🔍.</p>
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span class="pill" id="msgCount"></span><span class="pill" id="clueCount"></span></div>
+ </div>
+ <div class="card">
+  <div id="msgBox"></div>
+  <div class="verdict" id="verdict"><button class="vp" onclick="judge(true)">🎣 פישינג</button><button class="vs" onclick="judge(false)">✅ בטוח</button></div>
+  <div class="expl" id="expl"></div>
+  <div style="text-align:center;margin-top:10px"><button class="btn" id="nextMsg" style="display:none" onclick="nextMsg()">להודעה הבאה ←</button></div>
+ </div>
+ <div class="card" id="vishCard">
+  <h2>📞 וישינג – פישינג בשיחת טלפון</h2>
+  <p class="lead">וישינג (Voice Phishing) = מתחזה שמתקשר ומנסה לשכנע אתכם בטלפון למסור פרטים, קודים או כסף. אחרי הסרטון: עכשיו התור שלכם לקבל שיחה. בכל שלב בחרו מה עונים.</p>
+  <div class="call" id="call"></div>
+ </div>
+</section>
+
+<!-- STATION 3 -->
+<section class="view" id="v-s3">
+ <div class="card">
+  <h2>🔐 תחנה 3 – מעבדת ההצפנות</h2>
+  <p class="lead"><b>הצפנה</b> = הופכים הודעה ברורה לג'יבריש בעזרת <b>מפתח</b> (חוק סודי). מי שיש לו את המפתח יכול להחזיר אותה לקדמותה. מי שאין לו יראה רק בלגן. כך מוגנות ההודעות בוואטסאפ, הסיסמאות שלכם ואתרים עם 🔒.</p>
+  <div class="anim"><span class="bx">💬 הודעה</span>→<span class="bx">🔑 מפתח</span>→<span class="bx" id="gib">🤯 ג'יבריש</span>→<span class="bx">🔑 מפתח</span>→<span class="bx">💬 הודעה</span></div>
+ </div>
+ <div class="card">
+  <h3>🧩 מסלול הפענוח – 6 שלבים, 6 סוגי הצפנה</h3>
+  <p class="muted">למעלה טבלת המפתח, למטה משפט מוצפן. פענחו וכתבו את המשפט. כל משפט רומז מה מחכה בשלב הבא. אפשר להתחיל מכל שלב!</p>
+  <div class="lvlbar" id="pzbar"></div>
+  <div id="puzzle"></div>
+ </div>
+ <div class="grid2">
+  <div class="card">
+   <h3>⚙️ מכונת ההצפנה</h3>
+   <label class="muted">שיטת הצפנה</label>
+   <select class="txt" id="cSel"></select>
+   <div id="shiftRow" style="margin-top:8px"><label class="muted">כמה אותיות להזיז? <b id="shV">1</b></label><input type="range" id="shift" min="1" max="21" value="1" style="width:100%"></div>
+   <div style="margin-top:8px;display:flex;gap:6px"><button class="btn sm" id="modeE">🔒 הצפנה</button><button class="btn ghost sm" id="modeD">🔓 פענוח</button></div>
+   <textarea class="txt" id="cIn" rows="3" style="margin-top:8px" placeholder="כתבו כאן הודעה...">נפגשים בהפסקה ליד הספרייה</textarea>
+   <div class="muted" style="margin-top:8px">תוצאה:</div>
+   <div class="out" id="cOut"></div>
+   <div id="cHelp" class="muted" style="margin-top:8px;line-height:1.55"></div>
+   <div class="abc" id="abc"></div>
+  </div>
+  <div class="card">
+   <h3>🎨 בונים צופן סימנים משלכם</h3>
+   <p class="muted">לחצו "ערבוב" כדי לקבל טבלת מפתח חדשה וסודית, כתבו הודעה, ותנו לזוג השכן לפענח. בלי הטבלה אין להם סיכוי, ועם הטבלה זה קל. בדיוק כמו מפתח הצפנה אמיתי!</p>
+   <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" onclick="newKey()">🔀 ערבוב טבלה חדשה</button><button class="btn ghost sm" onclick="window.print()">🖨️ הדפסה</button></div>
+   <div class="abc" id="myKey" style="display:grid"></div>
+   <textarea class="txt" id="myIn" rows="2" style="margin-top:8px" placeholder="ההודעה הסודית שלכם...">ניפגש מחר בהפסקה</textarea>
+   <div class="muted" style="margin-top:6px">ההודעה המוצפנת לשכנים:</div>
+   <div class="out" id="myOut" style="font-size:1.6rem"></div>
+  </div>
+ </div>
+ <div class="card">
+  <h3>✉️ מסר לשכנים</h3>
+  <p class="lead">גרסה 1: שלחו לשכנים את ההודעה המוצפנת <b>עם</b> הטבלה, וזה קל. גרסה 2 (לאלופים): הצפינו במכונה בצופן קיסר ותנו להם <b>רק</b> את הג'יבריש. הם יצטרכו לנסות את כל המפתחות, כמו האקרים (Brute Force)!</p>
+ </div>
+</section>
+
+<!-- QUIZ -->
+<section class="view" id="v-quiz">
+ <div class="card vault">
+  <div class="big">🏁</div>
+  <h2>החידון המסכם</h2>
+  <p class="lead">הגיע הזמן לבדוק מה למדתם: סיסמאות, כוח גס, פישינג, וישינג והצפנות. 12 שאלות, שעון מתקתק, ומי שעונה הכי מהר ונכון מנצח!</p>
+  <div class="rules" style="max-width:520px;margin:12px auto">1️⃣ לחצו על הכפתור, ייפתח אתר קהוט.<br>2️⃣ הקלידו את <b>קוד המשחק (Game PIN)</b> שמופיע על המקרן.<br>3️⃣ כתבו <b>שם פרטי בלבד</b> (בלי שם משפחה), ומחכים להתחלה.</div>
+  <a class="btn" style="display:inline-block;text-decoration:none;font-size:1.3rem;padding:14px 28px;margin-top:8px" href="https://kahoot.it/" target="_blank" rel="noopener">🎮 כניסה לקהוט</a>
+ </div>
+</section>
+
+<!-- VAULT -->
+<section class="view" id="v-vault">
+ <div class="card vault">
+  <div class="big" id="vaultIc">🔐</div>
+  <h2>הכספת של מטה הסייבר</h2>
+  <p class="lead">שלושת המפתחות יוצרים יחד משפט אחד, הכלל הכי חשוב בסייבר. כתבו אותו לפי הסדר: מפתח 1, מפתח 2, מפתח 3.</p>
+  <div class="keybox" style="max-width:700px;margin:0 auto">
+   <div class="key" id="vk1">🔑 1</div><div class="key" id="vk2">🔑 2</div><div class="key" id="vk3">🔑 3</div>
+  </div>
+  <div class="ans" style="max-width:500px;margin:14px auto 0"><input class="txt" id="vaultIn" placeholder="המשפט הסודי..."><button class="btn" onclick="openVault()">פתיחה</button></div>
+  <div class="cert" id="cert">
+   <div style="font-size:3rem">🛡️</div>
+   <h2>תעודת סוכן/ת סייבר</h2>
+   <p>מוענקת לצוות:</p>
+   <input id="certName" placeholder="הקלידו את השמות הפרטיים בלבד" style="font-size:1.4rem;font-weight:900;text-align:center;border:0;border-bottom:2px solid #7c3aed;background:transparent;width:80%;color:#1b1b3a">
+   <p style="line-height:1.7">על זיהוי סיסמאות חלשות 🔓, חשיפת הודעות פישינג ושיחות וישינג 🎣 ופענוח צפנים סודיים 🔐<br><b>"חושבים לפני שלוחצים"</b></p>
+   <p id="certStars" style="font-weight:900;color:#b08900"></p>
+   <p style="font-size:.85rem;color:#666">טכנודע · סייבר חט״ב · שיעור 1</p>
+  </div>
+ </div>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="box"><div style="font-size:2.4rem">🔒</div><h3 id="mTitle"></h3><p class="muted">הקלידו את קוד הכניסה שקיבלתם מהמדריך/ה</p><input class="txt" id="mIn" inputmode="numeric" maxlength="4" autocomplete="off"><div style="display:flex;gap:8px;justify-content:center;margin-top:12px"><button class="btn" id="mOk">כניסה</button><button class="btn ghost" onclick="closeModal()">ביטול</button></div></div></div>
+
+<script>
+/* ---------- state ---------- */
+const SKEY="intro7v1";
+let S=JSON.parse(localStorage.getItem(SKEY)||"null")||{phone:[],msgs:{},clues:{},vish:false,pz:[],teacher:false,open:{}};S.open=S.open||{};
+function save(){localStorage.setItem(SKEY,JSON.stringify(S));render()}
+function toast(t,ms){const e=document.getElementById("toast");e.innerHTML=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",ms||2600)}
+const LOCK={s1:"7310",s2:"4826",s3:"5937",vault:"1903"};
+const STN=[["s1","🔓","תחנה 1 – פרצו לטלפון","קודים שנחשפים מתוך הרשתות החברתיות, כוח גס ומד חוזק סיסמה"],["s2","🎣","תחנה 2 – פישינג או אמיתי?","12 הודעות לזיהוי, ציד סימנים חשודים ושיחת וישינג"],["s3","🔐","תחנה 3 – מעבדת ההצפנות","6 שלבי פענוח עם טבלאות מפתח, מכונת הצפנה וצופן משלכם"],["vault","🏆","הכספת","אספתם 3 מפתחות? פותחים את הכספת ומקבלים תעודה"],["quiz","🏁","חידון מסכם","נפתח אחרי שהכספת נפתחת. קהוט של 12 שאלות לכל הכיתה"]];
+function isOpen(v){if(v==="quiz")return S.teacher||S.vaultOpen;return !LOCK[v]||S.teacher||(S.open&&S.open[v])}
+function closeModal(){document.getElementById("modal").classList.remove("on")}
+function askCode(v){
+ const m=document.getElementById("modal"),inp=document.getElementById("mIn");
+ document.getElementById("mTitle").textContent=STN.find(x=>x[0]===v)[2];inp.value="";m.classList.add("on");setTimeout(()=>inp.focus(),50);
+ const ok=()=>{if(inp.value===LOCK[v]){S.open=S.open||{};S.open[v]=1;save();closeModal();go(v);toast("🔓 התחנה נפתחה!")}else if(inp.value==="4242"){S.teacher=true;save();closeModal();go(v);toast("🧑‍🏫 מצב מדריך/ה: כל התחנות פתוחות")}else{inp.value="";inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");toast("❌ קוד שגוי")}};
+ document.getElementById("mOk").onclick=ok;inp.onkeydown=e=>{if(e.key==="Enter")ok()};
+}
+function go(v){if(v==="quiz"&&!isOpen(v)){toast("🏁 החידון המסכם ייפתח אחרי שתפתחו את הכספת (או כשהמדריך/ה יפתח/תפתח אותו)",3500);return}if(!isOpen(v)){askCode(v);return}history.replaceState(null,"","#"+v);document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.v===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));window.scrollTo(0,0)}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>go(b.dataset.v));
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+/* ---------- Hebrew helpers ---------- */
+const AB="אבגדהוזחטיכלמנסעפצקרשת";
+const FIN={"ך":"כ","ם":"מ","ן":"נ","ף":"פ","ץ":"צ"};
+const unfin=s=>s.replace(/[ךםןףץ]/g,c=>FIN[c]);
+const norm=s=>unfin(s).replace(/[^א-ת0-9a-z]/gi,"").toLowerCase();
+const TOFIN={"כ":"ך","מ":"ם","נ":"ן","פ":"ף","צ":"ץ"};
+function refin(s){return s.replace(/([כמנפצ])(?=$|[^א-ת])/g,c=>TOFIN[c])}
+
+/* ---------- STATION 1: phones ---------- */
+const PH=[
+ {name:"נועה",av:"👧",bio:"כיתה ז׳ · אוהבת ריקוד וחתולים 🐱",posts:[
+   {pic:"🎂🎈",t:"איזה יום מושלם!!! תודה לכל מי שבירך 💜 בת 13 היום – 14 באוגוסט הכי שמח שיש",m:"לפני שנה · 87 לייקים"},
+   {pic:"🐱",t:"החתולה שלי מיצי ישנה עליי כבר שעתיים ואני לא יכולה לזוז 😂",m:"לפני חודש"}],
+  wish:"שכחתי את הקוד! בחרתי משהו שקל לי לזכור: היום והחודש שבהם נולדתי.",code:"1408",
+  hint:"יום ההולדת כתוב בפוסט. יום = 14, חודש אוגוסט = 08.",
+  lesson:"יום הולדת הוא הקוד הכי מנוחש בעולם, כי כמעט כולם מפרסמים אותו."},
+ {name:"איתי",av:"🧑",bio:"גאה באח שלי 🇮🇱 · גיימר",posts:[
+   {pic:"🎖️",t:"אח שלי עומר התגייס היום! נולד ב־2007 ופתאום הוא חייל 🥹 אוהב אותך אחי",m:"לפני שבוע · 140 לייקים"},
+   {pic:"🎮",t:"מי בא לשחק הערב? ניצחתי 5 משחקים ברצף 🔥",m:"לפני יומיים"}],
+  wish:"הקוד שלי הוא שנת הלידה של האדם שאני הכי מעריץ במשפחה.",code:"2007",
+  hint:"על מי הוא כתב 'אוהב אותך אחי'? ובאיזו שנה הוא נולד?",
+  lesson:"גם מידע על <b>בני משפחה</b> (שנים, שמות) עוזר להאקרים לנחש."},
+ {name:"דניאל",av:"⚽",bio:"כדורגל זה החיים ⚽ · שחקן שוער",posts:[
+   {pic:"👕",t:"קיבלתי ליום הולדת את החולצה של השחקן האהוב עליי – מספר 10 של ארגנטינה 🐐🇦🇷",m:"לפני 3 חודשים"},
+   {pic:"🧤",t:"עצרתי פנדל באימון היום!!",m:"לפני חודש"}],
+  wish:"הקוד שלי: המספר על החולצה של השחקן האהוב עליי, פעמיים ברצף.",code:"1010",
+  hint:"מספר החולצה כתוב בפוסט הראשון. עכשיו כתבו אותו פעמיים.",
+  lesson:"תחביבים, קבוצות ושחקנים אהובים הם מידע ציבורי. קוד שמבוסס עליהם קל לניחוש."},
+ {name:"רוני",av:"😎",bio:"הכי חכם בשכונה 😎",posts:[
+   {pic:"🧠",t:"בחרתי את הקוד הכי נפוץ בעולם. אף אחד לא יחשוד שמישהו חכם כמוני בחר בו 😏",m:"לפני שבוע"}],
+  wish:"קוד בן 4 ספרות, הכי נפוץ בעולם. ניחוש אחד וגמרנו.",code:"1234",
+  hint:"מה האדם הכי עצלן היה מקיש? ספרות ברצף מההתחלה...",
+  lesson:"רשימות של <b>הקודים הנפוצים</b> קיימות ברשת, והאקרים מנסים אותן ראשונות. 1234, 0000, 1111 בראש הרשימה."},
+ {name:"יונתן",av:"🦥",bio:"עצלן מקצועי 🛋️",posts:[
+   {pic:"📱",t:"טיפ שלי: בחרתי קוד שמצייר קו ישר ויפה באמצע המקלדת, מלמעלה עד למטה. לא צריך לזכור כלום!",m:"לפני חודשיים"}],
+  wish:"קו ישר באמצע מקלדת הטלפון – מלמעלה למטה.",code:"2580",
+  hint:"הסתכלו על המקלדת בטלפון: איזו עמודה באמצע? 2, ואז...",
+  lesson:"<b>תבניות</b> על המקלדת (קו, ריבוע, אלכסון) נראות חכמות, אבל האקרים מכירים את כולן."},
+ {name:"סבא משה",av:"👴",bio:"גאה להיות ישראלי 🇮🇱 · נכדים זה הכי",posts:[
+   {pic:"🇮🇱",t:"כל שנה ביום העצמאות אני מספר לנכדים: נולדתי באותה שנה שבה קמה המדינה!",m:"לפני חצי שנה"},
+   {pic:"🌳",t:"שתלתי עץ זית בחצר עם הנכדה",m:"לפני 3 שבועות"}],
+  wish:"הקוד שלי: שנת הלידה שלי. נולדתי באותה שנה שבה קמה המדינה.",code:"1948",
+  hint:"באיזו שנה הוכרזה מדינת ישראל?",
+  lesson:"לפעמים צריך גם <b>ידע כללי</b> כדי לחבר את הרמזים, והאקרים פשוט מחפשים בגוגל."},
+ {name:"מאיה",av:"👩",bio:"אמא של בונבון 🐶 · אוהבת לטייל",posts:[
+   {pic:"🐶🎂",t:"יום הולדת שמח לבונבון שלי! הוא בן 3 היום, 05 ביוני 🎉",m:"לפני חצי שנה"},
+   {pic:"🏠📦",t:"עברנו דירה!!! סוף סוף בית משלנו – רחוב הדקל 4, דירה 19 🏡",m:"לפני 4 חודשים"},
+   {pic:"🍕",t:"ארוחת ערב עם החברות 💕",m:"לפני שבוע"}],
+  wish:"שילבתי שני דברים שאני אוהבת: קודם היום שבו נולד הכלב שלי (2 ספרות), אחר כך מספר הדירה החדשה.",code:"0519",
+  hint:"בונבון נולד ב־05 ביוני (היום = 05). מספר הדירה כתוב בפוסט על המעבר.",
+  lesson:"גם כשמשלבים כמה פרטים, אם כולם מפורסמים ברשת, האקר רק צריך לאסוף אותם. לכן לא מפרסמים <b>כתובת</b>!"},
+ {name:"עידו",av:"🏀",bio:"כדורסל 🏀 · כיתה ח׳ · גר ברמת הגולן",posts:[
+   {pic:"🏀",t:"משחק ראשון בעונה! לבשתי את המספר שלי, 23, כמו מייקל ג׳ורדן 🐐",m:"לפני חודשיים"},
+   {pic:"🎂",t:"תודה על כל הברכות! בן 14 היום 🥳",m:"לפני 3 חודשים"},
+   {pic:"🏡",t:"הבית שלנו ברחוב הגפן 7, הכי יפה במושב 😍",m:"לפני שנה"},
+   {pic:"🐕",t:"הכלבה שלנו לונה בת 6 ועדיין רצה כמו גור",m:"לפני חודש"}],
+  wish:"הקוד שלי: מספר החולצה שלי ואחריו הגיל שלי. יש בפרופיל הרבה מספרים, תמצאו את הנכונים 😉",code:"2314",
+  hint:"מספר החולצה כתוב בפוסט על הכדורסל, והגיל בפוסט יום ההולדת. לא 7 ולא 6!",
+  lesson:"🏆 כל הכבוד! ככה עובדים האקרים: אוספים <b>הרבה מידע קטן</b> ומסננים את הרלוונטי. זה נקרא <b>הנדסה חברתית</b>."}
+];
+let cur=0,typed="",fails=0;
+function lvlbar(){
+  document.getElementById("lvlbar").innerHTML=PH.map((p,i)=>`<button class="lv ${S.phone.includes(i)?"done":""} ${i===cur?"on":""}" onclick="openLvl(${i})">${i+1}</button>`).join("");
+}
+function openLvl(i){
+ cur=i;typed="";fails=0;
+ const p=PH[i];
+ document.getElementById("profileBox").innerHTML=`<div class="profile"><div class="head"><div class="av">${p.av}</div><div><div class="nm">${p.name}</div><div class="bio">${p.bio}</div></div></div>`+
+  p.posts.map(x=>`<div class="post"><div class="pic">${x.pic}</div>${x.t}<div class="meta">${x.m}</div></div>`).join("")+
+  `<div class="wish">📱 ${p.name}: "${p.wish}"</div></div>`;
+ document.getElementById("phName").textContent="הטלפון של "+p.name;
+ document.getElementById("lockIc").textContent=S.phone.includes(i)?"🔓":"🔒";
+ const h=document.getElementById("hint");h.style.display="none";h.innerHTML="💡 "+p.hint;
+ const l=document.getElementById("lesson");l.style.display=S.phone.includes(i)?"block":"none";l.innerHTML="🧠 "+p.lesson;
+ dots();lvlbar();
+}
+function dots(){document.getElementById("dots").innerHTML=[0,1,2,3].map(k=>`<span class="dot ${k<typed.length?"f":""}"></span>`).join("")}
+document.getElementById("keys").innerHTML=["1","2","3","4","5","6","7","8","9","C","0","OK"].map(k=>`<button class="kp ${k.length>1||k==="C"?"fn":""}" data-k="${k}">${k==="C"?"מחיקה":k==="OK"?"אישור":k}</button>`).join("");
+document.querySelectorAll(".kp").forEach(b=>b.onclick=()=>key(b.dataset.k));
+document.addEventListener("keydown",e=>{if(!document.getElementById("v-s1").classList.contains("on")||document.activeElement.tagName==="INPUT")return;if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==="Backspace")key("C");else if(e.key==="Enter")key("OK")});
+function key(k){
+ if(k==="C"){typed="";dots();return}
+ if(k==="OK"){check();return}
+ if(typed.length<4){typed+=k;dots()}
+ if(typed.length===4)setTimeout(check,150);
+}
+function check(){
+ const p=PH[cur];
+ if(typed.length<4)return;
+ if(typed===p.code){
+  if(!S.phone.includes(cur))S.phone.push(cur);
+  document.getElementById("lockIc").textContent="🔓";
+  document.getElementById("lesson").style.display="block";
+  typed="";dots();save();
+  if(S.phone.length===PH.length){toast("🔑 קיבלתם את מפתח 1: <b>חושבים</b>! נסו עכשיו את שלב הבונוס למטה",4500)}
+  else{const nx=PH.findIndex((_,j)=>!S.phone.includes(j));toast("🔓 נפרץ! עכשיו נסו את שלב "+(nx+1));}
+  lvlbar();
+ }else{
+  fails++;typed="";dots();
+  const ph=document.getElementById("phone");ph.classList.remove("shake");void ph.offsetWidth;ph.classList.add("shake");
+  if(fails>=2)document.getElementById("hint").style.display="block";
+  toast("❌ קוד שגוי"+(fails>=2?" – הנה רמז":""));
+ }
+}
+/* brute force demo */
+let bfRun=false;
+function bruteForce(){
+ if(bfRun)return;bfRun=true;
+ const target=String(Math.floor(Math.random()*10000)).padStart(4,"0");
+ let n=0;const el=document.getElementById("bfNum"),info=document.getElementById("bfInfo");
+ const step=Math.max(7,Math.floor(Number(target)/120));
+ const t0=performance.now();
+ (function tick(){
+  for(let k=0;k<step;k++){if(n===Number(target))break;n++}
+  el.textContent=String(n).padStart(4,"0");info.textContent="ניסיונות: "+(n+1).toLocaleString();
+  if(n<Number(target)){requestAnimationFrame(tick)}else{
+   el.style.color="var(--g)";
+   info.innerHTML=`🔓 נפרץ! הקוד של ניצן היה <b>${target}</b> אחרי ${(n+1).toLocaleString()} ניסיונות.<br>כאן זה לקח ${((performance.now()-t0)/1000).toFixed(1)} שניות כי האטנו כדי שתראו. מחשב אמיתי בודק את כל 10,000 האפשרויות בפחות מאלפית שנייה.<br>🛡️ לכן טלפונים <b>ננעלים</b> אחרי כמה ניסיונות שגויים, ולכן כדאי קוד ארוך יותר מ־4 ספרות.`;
+   document.getElementById("bfBtn").textContent="↺ שוב";bfRun=false;setTimeout(()=>el.style.color="",1500);
+  }
+ })();
+}
+/* password meter */
+const COMMON=["123456","password","123456789","12345678","qwerty","111111","1234567","abc123","000000","iloveyou","1234","12345","password1","qwerty123","aa123456","football","messi10","123123"];
+function human(sec){
+ if(sec<1)return"פחות משנייה ⚡";
+ const u=[[60,"שניות"],[60,"דקות"],[24,"שעות"],[365,"ימים"],[1000,"שנים"],[1000,"אלפי שנים"],[1000,"מיליוני שנים"]];
+ let v=sec,i=0;while(i<u.length-1&&v>=u[i][0]){v/=u[i][0];i++}
+ if(i===u.length-1&&v>=1000)return"מיליארדי שנים ויותר 🦖";
+ return Math.round(v).toLocaleString()+" "+u[i][1];
+}
+document.getElementById("pw").oninput=e=>{
+ const s=e.target.value,bar=document.getElementById("pwBar"),out=document.getElementById("pwOut");
+ if(!s){bar.style.width="0";out.textContent="";return}
+ let pool=0;if(/[0-9]/.test(s))pool+=10;if(/[a-z]/.test(s))pool+=26;if(/[A-Z]/.test(s))pool+=26;if(/[א-ת]/.test(s))pool+=27;if(/[^0-9a-zA-Zא-ת]/.test(s))pool+=33;
+ let sec=Math.pow(pool,s.length)/2/1e10;
+ let note="";
+ if(COMMON.includes(s.toLowerCase())){sec=0;note="<br>⚠️ זו אחת הסיסמאות הנפוצות בעולם, והאקרים מנסים אותה ראשונה!"}
+ else if(/^(19|20)\d\d$|\d{6,8}$/.test(s)&&/^[^0-9]*\d+$/.test(s)){note="<br>⚠️ מספרים בסוף (שנה, תאריך) הם הדבר הראשון שהאקרים מנסים."}
+ const score=Math.min(100,Math.log10(sec+1)*7);
+ bar.style.width=Math.max(4,score)+"%";
+ bar.style.background=score<30?"#ff6b6b":score<60?"#ffd43b":"#51cf66";
+ out.innerHTML=`⏱️ זמן פריצה משוער בכוח גס: <b>${human(sec)}</b><br><span class="muted">אורך: ${s.length} תווים · סוגי תווים: ${pool}</span>${note}`;
+};
+
+/* ---------- STATION 2: phishing ---------- */
+// [[text|why]] = clue
+const MSGS=[
+ {k:"sms",from:"PKG-Delivery",ph:true,t:"החבילה שלך מעוכבת במחסן 📦 [[לשחרור יש לשלם 3.90₪ דמי משלוח|סכום קטן ומשונה, כדי שלא תחשדו]] [[עוד היום|לחץ זמן]] בקישור: [[http://pkg-delivry-il.co/pay|כתובת מוזרה עם שגיאת כתיב (delivry)]]",why:"חברת משלוחים אמיתית לא מבקשת תשלום בקישור ב־SMS. הכתובת מזויפת (שגיאת כתיב) ויש לחץ זמן."},
+ {k:"wa",from:"+44 7700 900123",ph:true,t:"היי זה אני 😅 [[החלפתי מספר|מספר לא מוכר שטוען שהוא חבר]]. [[תשלח לי בבקשה את הקוד בן 6 הספרות שקיבלת עכשיו ב־SMS|מבקש קוד אימות – ככה גונבים חשבון וואטסאפ!]], נשלח אליך בטעות",why:"זה התרגיל הכי נפוץ לגניבת חשבון וואטסאפ! קוד אימות לא מעבירים לאף אחד, גם לא ל\"חבר\"."},
+ {k:"sms",from:"בית הספר",ph:false,t:"תזכורת: מחר יום ספורט. להגיע בבגדי ספורט ועם בקבוק מים. אין צורך להשיב להודעה זו.",why:"הודעה רגילה: אין קישור, אין בקשה לפרטים, אין לחץ ואין פרס."},
+ {k:"mail",from:"BlockCraft Team <prize@blockcraft-gifts.win>",ph:true,t:"🎉 [[זכית ב־10,000 מטבעות חינם!|פרס שלא השתתפתם בשבילו]] כדי לקבל את הפרס [[היכנס עם שם המשתמש והסיסמה שלך|מבקשים סיסמה]] [[תוך 24 שעות, אחרת הפרס יימחק|לחץ זמן]]",why:"\"זכיתם בפרס\" + בקשת סיסמה + לחץ זמן = פישינג קלאסי. ככה גונבים חשבונות משחק."},
+ {k:"sms",from:"Bank-Info",ph:true,t:"[[חשבונך ננעל עקב פעילות חשודה!|מפחידים כדי שתפעלו מהר]] לפתיחה מיידית [[הקלד/י את פרטי כרטיס האשראי|בנק אף פעם לא מבקש פרטי כרטיס בהודעה]] כאן: [[bit.ly/3xYz9k|קישור מקוצר שמסתיר לאן הוא מוביל]]",why:"בנקים לא מבקשים פרטי אשראי בהודעה. קישור מקוצר מסתיר את הכתובת האמיתית."},
+ {k:"wa",from:"אמא ❤️",ph:false,t:"אני מאחרת קצת מהעבודה, יש אוכל במקרר. תאכל ותתחיל שיעורים 😘",why:"איש קשר שמור, בלי קישור ובלי בקשה מיוחדת. הודעה רגילה."},
+ {k:"mail",from:"GameStore <noreply@gamestore.com>",ph:false,t:"קוד האימות שלך הוא 482913. אם לא ביקשת קוד – התעלם מההודעה ואל תשתף את הקוד עם אף אחד.",why:"הודעה אמיתית ששולח אתר כשאתם מתחברים בעצמכם. היא אפילו מזהירה לא לשתף. (אם לא ביקשתם קוד? מישהו מנסה להיכנס לחשבון שלכם, אז החליפו סיסמה!)"},
+ {k:"ig",from:"[[instagram.help.team_official|שם משתמש מזויף – אינסטגרם לא שולחת הודעות פרטיות]]",ph:true,t:"⚠️ [[החשבון שלך הפר זכויות יוצרים וייסגר תוך שעה!|מפחידים + לחץ זמן]] לערעור [[לחץ כאן והתחבר עם הסיסמה שלך|דף התחברות מזויף שגונב סיסמאות]]",why:"רשתות חברתיות לא שולחות איומים בהודעה פרטית. זה דף מזויף שגונב סיסמאות."},
+ {k:"sms",from:"מתנ״ס העיר",ph:false,t:"שלום הורים, החוג ביום שלישי יתקיים כרגיל בשעה 16:00. לפרטים אפשר לפנות למזכירות המתנ״ס.",why:"מידע רגיל, בלי קישור ובלי בקשה לפרטים. מפנים לפנייה רשמית."},
+ {k:"wa",from:"🔥 מבצעים לנוער 🔥",ph:true,t:"[[מותג הנעליים SPORTY מחלק 500 זוגות בחינם|מתנה גדולה מדי מכדי להיות אמיתית]] לכבוד יום ההולדת ה־50! [[שלחו את ההודעה ל־10 חברים|הודעה שמבקשת להפיץ אותה]] ולחצו: [[sporty-free-shoes.top|כתובת לא רשמית]]",why:"\"בחינם\" + \"שלחו לחברים\" + אתר לא רשמי = שרשרת פישינג שאוספת פרטים."},
+ {k:"mail",from:"המורה למתמטיקה <michal@school.edu>",ph:false,t:"היי כיתה ז׳2, העליתי את דף העבודה לקראת המבחן למערכת הבית ספרית. מי שמתקשה – מוזמן לשאול אותי מחר בשיעור. בהצלחה!",why:"מורה מוכרת, כתובת של בית הספר, בלי קישור חשוד ובלי בקשה לסיסמה."},
+ {k:"sms",from:"Toll-Road",ph:true,t:"[[נותר חוב על נסיעה בכביש אגרה|חוב שאתם לא זוכרים]]. [[הסדר/י את התשלום היום למניעת קנס כפול|לחץ זמן + איום בקנס]]: [[toll-pay-now.xyz|כתובת לא רשמית]]",why:"בדיוק כמו בסרטון של כביש 6! אם יש חוב אמיתי, בודקים רק באתר הרשמי ולא דרך קישור בהודעה."}
+];
+let mi=0,answered=false;
+function msgHTML(m,idx){
+ const icon={sms:"💬 SMS",wa:"🟢 WhatsApp",mail:"📧 מייל",ig:"📸 Instagram DM"}[m.k];
+ let c=0;
+ const conv=s=>esc(s).replace(/\[\[(.+?)\|(.+?)\]\]/g,(a,txt,why)=>`<span class="clue" data-c="${idx}-${c++}" title="">${/^(https?:|[a-z0-9.-]+\.[a-z]{2,}|bit\.ly)/i.test(txt)?`<span class="lnk">${txt}</span>`:txt}</span>`);
+ const from=conv(m.from),body=conv(m.t);
+ return `<div class="msg" id="msgEl"><div class="bar ${m.k}">${icon} · <span>${from}</span></div><div class="body"><div class="bubble">${body}</div></div></div>`;
+}
+function clueWhys(m){const out=[];(m.from+" "+m.t).replace(/\[\[(.+?)\|(.+?)\]\]/g,(a,t,w)=>out.push(w));return out}
+function showMsg(){
+ const m=MSGS[mi];answered=S.msgs[mi]!==undefined;
+ document.getElementById("msgBox").innerHTML=msgHTML(m,mi);
+ document.querySelectorAll("#msgEl .clue").forEach(sp=>{
+  if(S.clues[sp.dataset.c])sp.classList.add("found");
+  sp.onclick=()=>{if(!S.clues[sp.dataset.c]){S.clues[sp.dataset.c]=1;sp.classList.add("found");save();toast("🔍 סימן חשוד נמצא!")}};
+ });
+ document.getElementById("verdict").style.display=answered?"none":"flex";
+ document.getElementById("nextMsg").style.display=answered?"inline-block":"none";
+ const ex=document.getElementById("expl");ex.className="expl";
+ if(answered)explain();
+ counts();
+}
+function judge(ph){
+ const m=MSGS[mi];S.msgs[mi]=(ph===m.ph);save();explain();counts();
+ document.getElementById("verdict").style.display="none";document.getElementById("nextMsg").style.display="inline-block";
+ if(Object.keys(S.msgs).length===MSGS.length&&S.vish)toast("🔑 קיבלתם את מפתח 2: <b>לפני</b>!",4500);
+}
+function explain(){
+ const m=MSGS[mi],ok=S.msgs[mi];
+ document.getElementById("msgEl").classList.add("reveal");
+ const ws=clueWhys(m);
+ const ex=document.getElementById("expl");ex.className="expl "+(ok?"ok":"no");
+ ex.innerHTML=(ok?"✅ נכון! ":"❌ לא בדיוק. ")+`זו הודעה <b>${m.ph?"פישינג 🎣":"בטוחה ✅"}</b>.<br>${m.why}`+(ws.length?`<br><b>הסימנים:</b> ${ws.map(w=>"🚩 "+w).join(" · ")}`:"");
+}
+function nextMsg(){
+ const left=MSGS.map((_,i)=>i).filter(i=>S.msgs[i]===undefined);
+ if(left.length){mi=left.find(i=>i>mi)??left[0];showMsg()}
+ else{toast(S.vish?"סיימתם את כל ההודעות!":"סיימתם את ההודעות! עכשיו גללו למטה לשיחת הוישינג 📞",3500);document.getElementById("vishCard").scrollIntoView({behavior:"smooth"})}
+}
+function totalClues(){return MSGS.reduce((a,m)=>a+clueWhys(m).length,0)}
+function counts(){
+ const done=Object.keys(S.msgs).length,right=Object.values(S.msgs).filter(Boolean).length;
+ document.getElementById("msgCount").textContent=`הודעה ${mi+1} · ענינו על ${done} מתוך ${MSGS.length} · צדקנו ב־${right}`;
+ document.getElementById("clueCount").textContent=`🔍 סימנים שמצאתם: ${Object.keys(S.clues).length} מתוך ${totalClues()}`;
+}
+/* vishing */
+const CALL=[
+ {say:"שלום, מדבר דני ממוקד השירות של כביש האגרה. רשום אצלנו חוב של 49 ש״ח על נסיעה. אם לא תשלם היום, החוב יקפוץ ל־500 ש״ח. אפשר לסגור את זה עכשיו בטלפון, לוקח דקה.",
+  o:[["בסדר, בוא נסגור את זה מהר. איך משלמים?",0,"הלחץ עבד עליכם 😬 \"היום\" ו\"הקנס יקפוץ\" נועדו לגרום לכם לפעול בלי לחשוב."],
+     ["אני לא סוגר כלום בטלפון. אני אבדוק בעצמי באתר הרשמי.",1,"מעולה! בודקים רק בערוץ רשמי שאתם מחפשים בעצמכם."],
+     ["רגע, אני רק ילד/ה. אני אקרא להורים.",1,"יפה! מערבים מבוגר, ולא נלחצים."]]},
+ {say:"אין צורך לבדוק, אני כבר מחובר למערכת ורואה את הפרטים שלך. רק תקריא לי את 16 הספרות של כרטיס האשראי של ההורים ואת 3 הספרות מאחור.",
+  o:[["אוקיי, רגע אני מביא את הארנק של אמא...",0,"🚨 אף גוף רשמי לא מבקש פרטי אשראי בשיחה שהוא יזם!"],
+     ["לא מוסרים פרטי אשראי בטלפון. להתראות.",1,"בדיוק! פרטי כרטיס = כסף אמיתי שנגנב."],
+     ["אם אתה רואה את הפרטים, למה אתה צריך אותם ממני?",1,"שאלה מצוינת. זה בדיוק הסימן שזה מתחזה!"]]},
+ {say:"אוקיי, אז בוא נעשה את זה פשוט: שלחתי לך עכשיו קוד ב־SMS. רק תקריא לי אותו כדי שאאמת שזה אתה.",
+  o:[["הקוד הוא... 5-8-2-...",0,"😱 קוד SMS = המפתח לחשבון שלכם. עם הקוד הזה הוא נכנס לחשבון!"],
+     ["קוד שקיבלתי לא מעבירים לאף אחד.",1,"נכון! הקוד הוא כמו מפתח הבית, לא נותנים אותו לזרים."]]},
+ {say:"אם תנתק עכשיו, תקבל קנס כפול ותיכנס לרשימה שחורה! אתה רוצה שההורים שלך יסתבכו בגללך?!",
+  o:[["אוי לא... טוב, מה צריך לעשות?",0,"זו הפחדה ורגשות אשם, הכלי הכי חזק של נוכלים. מותר וצריך לנתק!"],
+     ["מנתק/ת 📵 ומספר/ת להורים מה קרה.",1,"🏆 בדיוק ככה! מנתקים, מספרים למבוגר, ואם צריך מתקשרים בעצמנו למספר הרשמי."]]}
+];
+let cs=0,cScore=0;
+function renderCall(){
+ const el=document.getElementById("call");
+ if(S.vish&&cs===0&&!renderCall.started){el.innerHTML=rulesHTML("✅ השלמתם את שיחת הוישינג.")+`<button class="btn ghost sm" style="margin-top:10px" onclick="renderCall.started=1;cs=0;cScore=0;startCall()">↺ לשחק שוב</button>`;return}
+ if(!renderCall.started){el.innerHTML=`<div class="ring">📞</div><div class="who">מספר לא מזוהה</div><div class="muted">שיחה נכנסת...</div><button class="btn" style="margin-top:12px" onclick="renderCall.started=1;startCall()">✅ לענות</button>`;return}
+}
+function startCall(){
+ const el=document.getElementById("call"),st=CALL[cs];
+ el.innerHTML=`<div class="who">📞 "דני – מוקד שירות"</div><div class="muted">שלב ${cs+1} מתוך ${CALL.length}</div><div class="line">🗣️ ${st.say}</div>`+
+  st.o.map((o,i)=>`<button class="opt" onclick="pick(${i})">${o[0]}</button>`).join("")+`<div id="fb"></div>`;
+}
+function pick(i){
+ const st=CALL[cs],o=st.o[i];if(o[1])cScore++;
+ document.querySelectorAll("#call .opt").forEach(b=>b.disabled=true);
+ document.getElementById("fb").innerHTML=`<div class="expl ${o[1]?"ok":"no"}" style="display:block;text-align:right">${o[1]?"✅":"❌"} ${o[2]}</div><button class="btn" style="margin-top:8px" onclick="nextCall()">${cs<CALL.length-1?"המשך השיחה ←":"סיום השיחה"}</button>`;
+}
+function nextCall(){
+ cs++;
+ if(cs<CALL.length){startCall();return}
+ S.vish=true;save();
+ document.getElementById("call").innerHTML=rulesHTML(`📵 השיחה הסתיימה. עניתם נכון ב־${cScore} מתוך ${CALL.length} שלבים.`)+`<button class="btn ghost sm" style="margin-top:10px" onclick="cs=0;cScore=0;startCall()">↺ לשחק שוב</button>`;
+ cs=0;cScore=0;
+ if(Object.keys(S.msgs).length===MSGS.length)toast("🔑 קיבלתם את מפתח 2: <b>לפני</b>!",4500);else toast("עכשיו סיימו את כל ההודעות למעלה כדי לקבל את מפתח 2");
+}
+function rulesHTML(top){return `<div class="lead">${top}</div><div class="rules"><b>📋 3 כללי ברזל נגד וישינג</b><br>1️⃣ קודים, סיסמאות ופרטי אשראי <b>לא מוסרים בטלפון</b>, לאף אחד.<br>2️⃣ לחץ, איום או "רק היום" = 🚩 נורה אדומה. <b>מנתקים</b>.<br>3️⃣ רוצים לבדוק? <b>מתקשרים בעצמנו</b> למספר הרשמי, ותמיד מספרים להורים.<br>💡 בונוס: קבעו עם המשפחה <b>מילת קוד סודית</b>. אם מישהו מתקשר בשם בן משפחה ולא יודע אותה, זה מתחזה (גם אם הקול נשמע אמיתי!).</div>`}
+
+/* ---------- STATION 3: ciphers ---------- */
+const C={
+ caesar:{n:"אות קדימה (צופן קיסר)",shift:true,help:"כל אות זזה קדימה באלף־בית לפי המפתח. מפתח 1: א→ב, ב→ג... ת→א.",
+  e:(s,k)=>unfin(s).replace(/[א-ת]/g,c=>AB[(AB.indexOf(c)+k)%22]),d:(s,k)=>unfin(s).replace(/[א-ת]/g,c=>AB[(AB.indexOf(c)-k+44)%22])},
+ atbash:{n:"א״ת ב״ש (אלף־בית הפוך)",help:"האלף־בית מתהפך: א↔ת, ב↔ש, ג↔ר... זה צופן עתיק שמופיע כבר בתנ״ך!",
+  e:s=>unfin(s).replace(/[א-ת]/g,c=>AB[21-AB.indexOf(c)]),d:s=>unfin(s).replace(/[א-ת]/g,c=>AB[21-AB.indexOf(c)])},
+ num:{n:"אות = מספר",help:"כל אות הופכת למספר המקום שלה: א=1, ב=2... ת=22. בין אותיות יש מקף, ובין מילים יש /.",
+  e:s=>unfin(s).trim().split(/\s+/).map(w=>w.split("").filter(c=>AB.includes(c)).map(c=>AB.indexOf(c)+1).join("-")).filter(Boolean).join(" / "),
+  d:s=>s.split("/").map(w=>(w.match(/\d+/g)||[]).map(n=>AB[(+n-1)]||"?").join("")).join(" ")},
+ mirror:{n:"כתב מראה (הפוך)",help:"קוראים את ההודעה מהסוף להתחלה, כמו במראה.",
+  e:s=>[...s].reverse().join(""),d:s=>[...s].reverse().join("")},
+ rail:{n:"למעלה־למטה (צופן גדר)",help:"כותבים את האותיות לסירוגין: אחת למעלה, אחת למטה, בזיגזג. ההודעה המוצפנת = כל השורה העליונה ואחריה כל השורה התחתונה. לפענוח: חוצים את הג׳יבריש לשניים וקוראים בזיגזג.",
+  e:s=>{const t=unfin(s).replace(/\s+/g,"");let a="",b="";[...t].forEach((c,i)=>i%2?b+=c:a+=c);return a+b},
+  d:s=>{const t=unfin(s).replace(/[\s|]+/g,"");const h=Math.ceil(t.length/2),a=t.slice(0,h),b=t.slice(h);let o="";for(let i=0;i<h;i++){o+=a[i]||"";o+=b[i]||""}return o}}
+};
+function railRows(s){const t=unfin(s).replace(/\s+/g,"");let a="",b="";[...t].forEach((c,i)=>{if(i%2){a+="  ";b+=c+" "}else{a+=c+" ";b+="  "}});return a+"\n"+b}
+let mode="e";
+const sel=document.getElementById("cSel");sel.innerHTML=Object.entries(C).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join("");
+function runC(){
+ const c=C[sel.value],k=+document.getElementById("shift").value,s=document.getElementById("cIn").value;
+ document.getElementById("shiftRow").style.display=c.shift?"block":"none";document.getElementById("shV").textContent=k;
+ let r=c[mode](s,k);if(mode==="d")r=refin(r);
+ const out=document.getElementById("cOut");
+ if(sel.value==="rail"&&mode==="e"){out.innerHTML=`<div class="rail">${esc(railRows(s))}</div><div style="margin-top:6px">${esc(r)}</div>`}else out.textContent=r;
+ document.getElementById("cHelp").innerHTML="🔑 "+c.help;
+ const abc=document.getElementById("abc");
+ if(sel.value==="caesar"||sel.value==="atbash"||sel.value==="num"){abc.style.display="grid";abc.innerHTML=[...AB].map((ch,i)=>`<div>${ch}<b>${sel.value==="num"?i+1:C[sel.value].e(ch,k)}</b></div>`).join("")}else abc.style.display="none";
+}
+["cSel","shift","cIn"].forEach(id=>document.getElementById(id).addEventListener("input",runC));
+document.getElementById("modeE").onclick=()=>{mode="e";document.getElementById("modeE").className="btn sm";document.getElementById("modeD").className="btn ghost sm";runC()};
+document.getElementById("modeD").onclick=()=>{mode="d";document.getElementById("modeD").className="btn sm";document.getElementById("modeE").className="btn ghost sm";runC()};
+setInterval(()=>{const g=document.getElementById("gib");g.textContent="🤯 "+[...Array(6)].map(()=>AB[Math.floor(Math.random()*22)]).join("")},700);
+
+const SYM=["★","♦","☀","☂","♣","♥","☁","⚑","✿","☾","♪","⚡","✈","☎","⌛","✂","♞","⚓","☘","✉","⚙","☯"];
+const symE=s=>unfin(s).replace(/[א-ת]/g,c=>SYM[AB.indexOf(c)]).replace(/ /g,"   ");
+const PZ=[
+ {name:"צופן הסימנים",c:"sym",plain:"כל הכבוד עכשיו ממשיכים למספרים",hint:"מחפשים כל סימן בטבלה ורושמים את האות שמעליו."},
+ {name:"צופן המספרים",c:"num",plain:"הצופן הבא הוא אלף בית הפוך",hint:"כל מספר = מקום האות באלף־בית. בין מילים יש /."},
+ {name:"א״ת ב״ש",c:"atbash",plain:"עכשיו מזיזים כל אות שלוש קדימה",hint:"בטבלה: האות המוצפנת למטה, המקורית מעליה. א↔ת, ב↔ש..."},
+ {name:"צופן קיסר",c:"caesar",k:3,plain:"בשלב הבא כותבים למעלה ולמטה",hint:"כל אות הוזזה 3 קדימה. כדי לפענח, זזים 3 אחורה (או מחפשים בטבלה)."},
+ {name:"למעלה־למטה",c:"rail",plain:"הטבלה הבאה נגנבה",hint:"חלק א׳ = השורה העליונה, חלק ב׳ = השורה התחתונה. קוראים בזיגזג: אות מחלק א׳, אות מחלק ב׳, אות מחלק א׳..."},
+ {name:"קיסר בלי מפתח",c:"caesar",k:7,bf:true,plain:"כל הכבוד צוות סייבר",hint:"זה צופן קיסר, אבל לא יודעים בכמה הזיזו. יש רק 21 אפשרויות, אז נסו את כולן! זה כוח גס (Brute Force)."}
+];
+function ct(p){
+ if(p.c==="sym")return symE(p.plain);
+ if(p.c==="rail"){const r=C.rail.e(p.plain),h=Math.ceil(r.length/2);return"חלק א׳: "+r.slice(0,h)+"\nחלק ב׳: "+r.slice(h)}
+ return C[p.c].e(p.plain,p.k||1);
+}
+function keyTable(p){
+ const cell=(a,b)=>`<div>${a}<b>${b}</b></div>`;
+ if(p.bf)return`<div class="alert" style="background:rgba(255,107,107,.12);border:1px solid var(--bad);border-radius:12px;padding:10px">🚨 <b>טבלת המפתח נגנבה!</b> נשאר רק המשפט המוצפן. אבל אנחנו יודעים שזה צופן קיסר…</div>`;
+ if(p.c==="rail")return`<div class="muted">🔑 המפתח: כותבים את האותיות בזיגזג, אחת למעלה ואחת למטה. דוגמה עם המילה "שלום עולם":</div><div class="rail">${esc(railRows("שלום עולם"))}</div><div class="muted">שורה עליונה: ${C.rail.e("שלום עולם").slice(0,5)} · שורה תחתונה: ${C.rail.e("שלום עולם").slice(5)}</div>`;
+ let cells;
+ if(p.c==="sym")cells=[...AB].map((c,i)=>cell(c,SYM[i]));
+ else if(p.c==="num")cells=[...AB].map((c,i)=>cell(c,i+1));
+ else cells=[...AB].map(c=>cell(c,C[p.c].e(c,p.k||1)));
+ return`<div class="muted">🔑 טבלת המפתח: האות המקורית למעלה, והסימן המוצפן מתחת לה</div><div class="abc" style="display:grid;font-size:1.05rem">${cells.join("")}</div>`;
+}
+let pi=0;
+function renderPZ(){
+ document.getElementById("pzbar").innerHTML=PZ.map((p,i)=>`<button class="lv ${S.pz.includes(i)?"done":""} ${i===pi?"on":""}" title="${p.name}" onclick="pi=${i};renderPZ()">${i+1}</button>`).join("")+`<span class="pill" style="align-self:center">${S.pz.length} מתוך ${PZ.length} פוענחו</span>`;
+ const p=PZ[pi],done=S.pz.includes(pi);
+ document.getElementById("puzzle").innerHTML=`<div class="pz ${done?"done":""}"><b>שלב ${pi+1}: ${p.name}</b>
+  ${keyTable(p)}
+  <div class="muted" style="margin-top:10px">📩 המשפט המוצפן:</div>
+  <div class="ct" style="white-space:pre-wrap;font-size:${p.c==="sym"?"1.7rem":"1.35rem"}">${esc(ct(p))}</div>
+  <div class="ans"><input class="txt" id="pzIn" placeholder="כתבו כאן את המשפט המפוענח..." value="${done?p.plain:""}" ${done?"disabled":""}><button class="btn sm" onclick="checkPZ()" ${done?"disabled":""}>בדיקה</button></div>
+  <div class="muted" style="margin-top:6px"><a href="#" style="color:var(--y)" onclick="this.nextElementSibling.style.display='inline';this.remove();return false">💡 רמז</a><span style="display:none">${p.hint}</span></div>
+  ${p.bf?`<button class="btn ghost sm" style="margin-top:6px" onclick="bfList()">🤖 תנו למחשב לנסות את כל 21 המפתחות</button><div class="bflist" id="bfl"></div>`:""}
+  ${done?`<div class="lesson" style="display:block">✅ פוענח! ${pi<PZ.length-1?`<button class="btn sm" onclick="pi=${PZ.findIndex((_,j)=>j>pi&&!S.pz.includes(j))>-1?PZ.findIndex((_,j)=>j>pi&&!S.pz.includes(j)):pi+1};renderPZ()">לשלב הבא ←</button>`:""}</div>`:""}</div>`;
+ const e=document.getElementById("pzIn");if(e)e.onkeydown=ev=>{if(ev.key==="Enter")checkPZ()};
+}
+function bfList(){
+ const p=PZ[pi],c=ct(p),el=document.getElementById("bfl");el.style.display="block";
+ el.innerHTML=Array.from({length:21},(_,k)=>`<div>הזזה ${k+1}: ${esc(refin(C.caesar.d(c,k+1)))}</div>`).join("")+`<div class="muted">👀 איזו שורה נראית כמו עברית אמיתית? זה המפתח!</div>`;
+}
+function checkPZ(){
+ const v=document.getElementById("pzIn").value;
+ if(norm(v)===norm(PZ[pi].plain)){if(!S.pz.includes(pi))S.pz.push(pi);save();renderPZ();const all=S.pz.length===PZ.length;toast(all?"🔑 קיבלתם את מפתח 3: <b>שלוחצים</b>!":"✅ פוענח!",all?4500:2000)}
+ else toast("❌ עוד לא... בדקו שוב את הטבלה או קחו רמז");
+}
+/* own cipher */
+let MY=[...SYM];
+function newKey(){const pool=["★","♦","☀","☂","♣","♥","☁","⚑","✿","☾","♪","⚡","✈","☎","⌛","✂","♞","⚓","☘","✉","⚙","☯","♠","☺","✓","◆","▲","●","■","♫","☼","✶"];for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}MY=pool.slice(0,22);myRun()}
+function myRun(){
+ document.getElementById("myKey").innerHTML=[...AB].map((c,i)=>`<div>${c}<b>${MY[i]}</b></div>`).join("");
+ document.getElementById("myOut").textContent=unfin(document.getElementById("myIn").value).replace(/[א-ת]/g,c=>MY[AB.indexOf(c)]).replace(/ /g,"   ");
+}
+document.getElementById("myIn").addEventListener("input",myRun);
+
+/* ---------- keys, stars, vault ---------- */
+function keys(){return[S.phone.length===PH.length,Object.keys(S.msgs).length===MSGS.length&&S.vish,S.pz.length===PZ.length]}
+const KW=["חושבים","לפני","שלוחצים"];
+function render(){
+ const k=keys();
+ k.forEach((g,i)=>{
+  document.getElementById("k"+(i+1)).textContent=g?"🔑":"";
+  const vk=document.getElementById("vk"+(i+1));vk.classList.toggle("got",g);vk.textContent=g?"🔑 "+KW[i]:"🔒 "+(i+1);
+ });
+ const tot=PH.length+MSGS.length+1+PZ.length;
+ const got=S.phone.length+Object.values(S.msgs).filter(Boolean).length+(S.vish?1:0)+S.pz.length;
+ document.getElementById("hub").innerHTML=STN.map(([v,ic,t,d],i)=>{const got=i<3&&k[i];const op=isOpen(v);return`<div class="st ${got?"got":op?"op":"lk"}" onclick="go('${v}')"><div class="ic">${ic}</div><h3>${t}</h3><p>${d}</p><span class="stt">${got?"🔑 "+KW[i]:op?"🔓 פתוח – כניסה":v==="quiz"?"🔒 נפתח בסוף":"🔒 נעול – צריך קוד"}</span></div>`}).join("");
+ document.querySelectorAll(".tab").forEach(b=>{const v=b.dataset.v;b.style.opacity=isOpen(v)?1:.55});
+ document.getElementById("stars").textContent=`⭐ ${got} מתוך ${tot}`;
+ document.getElementById("certStars").textContent=`⭐ ${got} כוכבים מתוך ${tot} · 🔍 ${Object.keys(S.clues).length} סימני פישינג`;
+}
+function openVault(){
+ const v=norm(document.getElementById("vaultIn").value);
+ if(v!==norm(KW.join(""))){toast("❌ המשפט לא נכון. אספו את שלושת המפתחות וכתבו אותם לפי הסדר");return}
+ if(!keys().every(Boolean)){toast("🤔 המשפט נכון... אבל עדיין לא אספתם את כל המפתחות! סיימו את כל התחנות");return}
+ document.getElementById("vaultIc").textContent="🔓";document.getElementById("cert").style.display="block";S.vaultOpen=true;save();toast("🎉 הכספת נפתחה! אזור החידון המסכם נפתח באזור הראשי 🏁",4500);
+}
+/* teacher */
+function teacher(){
+ if(!S.teacher){const c=prompt("קוד מדריך/ה:");if(c!=="4242"){if(c!==null)toast("קוד שגוי");return}S.teacher=true;save()}
+ const t=document.getElementById("teacher");t.style.display=t.style.display==="block"?"none":"block";
+ t.innerHTML=`<h3>🔑 פתרונות</h3><table><tr><th>תחנה 1 – קודים</th><td>${PH.map((p,i)=>`${i+1}. ${p.name}: <b>${p.code}</b>`).join(" · ")}</td></tr>
+ <tr><th>תחנה 2 – פישינג</th><td>${MSGS.map((m,i)=>`${i+1}. ${m.ph?"🎣":"✅"}`).join(" · ")}</td></tr>
+ <tr><th>וישינג</th><td>התשובות הבטוחות: לא מוסרים פרטים, בודקים באתר הרשמי, מנתקים ומספרים להורים.</td></tr>
+ <tr><th>תחנה 3 – צפנים</th><td>${PZ.map((p,i)=>`${i+1}. ${p.plain}`).join(" · ")}</td></tr>
+ <tr><th>הכספת</th><td><b>חושבים לפני שלוחצים</b></td></tr><tr><th>קודי כניסה לתחנות</th><td>תחנה 1: <b>7310</b> · תחנה 2: <b>4826</b> · תחנה 3: <b>5937</b> · הכספת: <b>1903</b> · קוד מדריך/ה (פותח הכול): <b>4242</b></td></tr></table><p><button class="btn ghost sm" onclick="S.teacher=false;S.open={};save();document.getElementById('teacher').style.display='none';toast('🔒 כל התחנות ננעלו מחדש במחשב הזה')">🔒 יציאה ממצב מדריך/ה ונעילת התחנות</button></p>`;
+}
+function resetAll(){if(confirm("לאפס את כל ההתקדמות במחשב הזה?")){localStorage.removeItem(SKEY);location.reload()}}
+
+/* init */
+openLvl(Math.max(0,PH.findIndex((_,j)=>!S.phone.includes(j))));
+showMsg();renderCall();runC();renderPZ();newKey();render();
+if(/^#(s1|s2|s3|vault|quiz|home)$/.test(location.hash))go(location.hash.slice(1));
+if(S.vaultOpen){document.getElementById("vaultIc").textContent="🔓";document.getElementById("cert").style.display="block"}
+</script>
+</body>
+</html>
