@@ -283,6 +283,7 @@ function zbSend(br){
 /* init */
 save();renderQ();
 const h=location.hash.match(/^#q=(.+)$/);if(h){try{startPlay(dec(h[1]))}catch(e){toast("הקישור לחידון שבור")}}
+(function(){const h=location.hash.slice(1);if(/^[a-z]+$/.test(h)&&document.getElementById("v-"+h))go(h)})();
 </script>
 </body>
 </html>

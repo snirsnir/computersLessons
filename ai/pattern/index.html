@@ -218,6 +218,7 @@ ${conds?conds+`
     sequence = ""
 })`}
 renderPats();drawChart();
+(function(){const h=location.hash.slice(1);if(/^[a-z]+$/.test(h)&&document.getElementById("v-"+h))go(h)})();
 </script>
 </body>
 </html>

@@ -158,6 +158,7 @@ canvas{max-width:100%;display:block;margin:0 auto}
    <h4 style="margin-top:14px">🎨 פילטרים (בסוף)</h4>
    <div class="chips" style="justify-content:center"><span class="chip t" onclick="rpFilter('none')">רגיל</span><span class="chip t" onclick="rpFilter('sepia(1)')">🟤 ישן</span><span class="chip t" onclick="rpFilter('grayscale(1)')">⚫ שחור־לבן</span><span class="chip t" onclick="rpFilter('saturate(1.8)')">🌈 צבעוני</span><span class="chip t" onclick="rpFilter('contrast(1.4)')">◐ ניגודיות</span></div>
    <button class="btn g" onclick="rpSave()">💾 שמירה</button>
+   <p class="muted" style="margin-top:12px">רוצים להתאמן ב־PIXLR על אותה תמונה?</p><button class="btn gh sm" onclick="rpDamaged()">⬇️ הורדת התמונה הפגומה</button>
   </div>
  </div>
 </section>
@@ -226,7 +227,7 @@ function rpInit(force){const c=document.getElementById("rpC"),x=c.getContext("2d
  x.lineCap="round";for(let i=0;i<7;i++){x.strokeStyle=`rgba(255,255,255,${R(.7,1)})`;x.lineWidth=R(2,5);x.beginPath();let px=R(0,560),py=R(0,400);x.moveTo(px,py);for(let k=0;k<4;k++){px+=R(-90,90);py+=R(-60,60);x.lineTo(px,py)}x.stroke()}
  for(let i=0;i<5;i++){x.fillStyle=`rgba(120,85,40,${R(.35,.6)})`;x.beginPath();x.ellipse(R(40,520),R(40,360),R(10,26),R(8,20),R(0,3),0,7);x.fill()}
  x.fillStyle="#f8f4ea";x.beginPath();const tx=R(120,420);x.moveTo(tx,0);for(let yy=0;yy<=150;yy+=15)x.lineTo(tx+R(-12,12)+(yy%30?8:-8),yy);x.lineTo(tx+20,150);for(let yy=150;yy>=0;yy-=15)x.lineTo(tx+20+R(-6,6),yy);x.fill();
- rp.hist=[];rp.mask=null;rp.won=false;rpScore();document.getElementById("rpSay").textContent="בחרו כלי והתחילו לתקן 🛠️";c.style.filter="none"}
+ rp.damaged=x.getImageData(0,0,560,400);rp.hist=[];rp.mask=null;rp.won=false;rpScore();document.getElementById("rpSay").textContent="בחרו כלי והתחילו לתקן 🛠️";c.style.filter="none"}
 const TOOLS=[["heal","🩹 פלסטר"],["src","🎯 בחירת מקור"],["clone","🔁 חותמת שכפול"]];
 document.getElementById("rpTools").innerHTML=TOOLS.map(t=>`<span class="chip t ${t[0]==="heal"?"on":""}" data-k="${t[0]}">${t[1]}</span>`).join("");
 document.getElementById("rpTools").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;rp.tool=c.dataset.k;document.querySelectorAll("#rpTools .chip").forEach(x=>x.classList.toggle("on",x===c));document.getElementById("rpSay").textContent=rp.tool==="src"?"🎯 לחצו על אזור נקי בתמונה שממנו נעתיק":rp.tool==="clone"?(rp.src?"🔁 ציירו על הנזק":"קודם בחרו מקור 🎯"):"🩹 מרחו על שריטות וכתמים קטנים"};
@@ -254,6 +255,7 @@ function rpScore(){const x=document.getElementById("rpC").getContext("2d",{willR
 function rpUndo(){if(!rp.hist.length)return;document.getElementById("rpC").getContext("2d").putImageData(rp.hist.pop(),0,0);rpScore()}
 let peekSave=null;function rpPeek(on){const x=document.getElementById("rpC").getContext("2d",{willReadFrequently:true});if(on&&!peekSave){peekSave=x.getImageData(0,0,560,400);x.putImageData(rp.orig,0,0)}else if(!on&&peekSave){x.putImageData(peekSave,0,0);peekSave=null}}
 function rpFilter(f){document.getElementById("rpC").style.filter=f;rp.filter=f}
+function rpDamaged(){const t=document.createElement("canvas");t.width=560;t.height=400;t.getContext("2d").putImageData(rp.damaged,0,0);const a=document.createElement("a");a.download="תמונה פגומה לתיקון.png";a.href=t.toDataURL();a.click()}
 function rpSave(){const c=document.getElementById("rpC"),t=document.createElement("canvas");t.width=560;t.height=400;const x=t.getContext("2d");x.filter=rp.filter||"none";x.drawImage(c,0,0);const a=document.createElement("a");a.download="התמונה המתוקנת.png";a.href=t.toDataURL();a.click()}
 
 /* DETECT */
@@ -288,6 +290,7 @@ function dtPick(el){if(document.getElementById("dtNext").style.display!=="none")
  document.getElementById("dtSay").innerHTML=(ok?"✅ נכון! ":"❌ לא בדיוק. ")+DT[dtI].why;document.getElementById("dtNext").style.display="inline-block"}
 
 save();drawWheel();harm();document.getElementById("whLv").textContent=L;
+(function(){const h=location.hash.slice(1),I={match:mNew,repair:rpInit,detect:dtShow};if(/^[a-z]+$/.test(h)&&document.getElementById("v-"+h)){go(h);I[h]&&I[h]()}})();
 </script>
 </body>
 </html>
