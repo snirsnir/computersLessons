@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סטודיו הסיפור שלי</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24304f;--muted:#6b7794;--line:#e3e8f5;--p:#7c5cff;--c:#14b8d4;--g:#2fb344;--bad:#f03e3e;--o:#ff922b}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Rubik",Arial,sans-serif;color:var(--ink);min-height:100vh;background:linear-gradient(180deg,#fff1d6 0%,#e3f6ff 55%,#f3ecff 100%);background-attachment:fixed}
+button{font-family:inherit;cursor:pointer}input,select{font-family:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;background:rgba(255,255,255,.92);box-shadow:0 4px 18px rgba(80,90,160,.12);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.top img{height:28px}.brand{font-weight:900;font-size:1.3rem;color:#f76707}
+.home{background:#fff3e0;border:0;border-radius:999px;padding:8px 16px;font-weight:900;font-size:1rem;box-shadow:0 3px 0 #f2c48a}
+.stick{font-weight:900;background:linear-gradient(90deg,#ffb703,#fb8500);color:#fff;border-radius:999px;padding:7px 16px;box-shadow:0 3px 0 #d46f00}
+.wrap{max-width:1150px;margin:0 auto;padding:22px 16px 60px}
+.view{display:none}.view.on{display:block;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card{background:#fff;border-radius:26px;padding:20px 22px;margin-bottom:18px;box-shadow:0 8px 28px rgba(80,90,160,.12)}
+h1,h2,h3{margin:.1em 0 .45em;color:#1f2a4d}h1{font-size:2.1rem}h2{font-size:1.6rem}
+.lead{font-size:1.15rem;line-height:1.7}
+.muted{color:var(--muted)}
+.btn{background:var(--p);border:0;border-radius:16px;color:#fff;font-weight:900;padding:11px 18px;font-size:1.05rem;box-shadow:0 4px 0 #5b3fd6;transition:transform .1s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #5b3fd6}
+.btn.g{background:#38c172;box-shadow:0 4px 0 #2b8a3e}.btn.o{background:#ff922b;box-shadow:0 4px 0 #d9480f}.btn.gh{background:#eef1fa;color:var(--ink);box-shadow:0 4px 0 #cfd6ea}
+.btn.sm{padding:7px 12px;font-size:.95rem}
+.say{background:#eef1fa;border:0;border-radius:50%;width:40px;height:40px;font-size:1.2rem;vertical-align:middle;margin-inline-start:6px}
+.hero{text-align:center}.hero .emo{font-size:4rem;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.st{border-radius:26px;padding:24px 16px;text-align:center;cursor:pointer;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.12);transition:transform .18s;position:relative}
+.st:hover{transform:translateY(-6px) rotate(-1deg)}
+.st .ic{font-size:3.6rem}.st h3{color:#fff;font-size:1.45rem;margin:.3em 0}.st p{margin:0;font-size:1rem;opacity:.95}
+.st .done{position:absolute;top:10px;left:12px;font-size:1.8rem}
+.s1{background:linear-gradient(135deg,#ff9a3c,#ff5e62)}.s2{background:linear-gradient(135deg,#3cc9f5,#3a7bf7)}.s3{background:linear-gradient(135deg,#a66cff,#6a4cff)}.s4{background:linear-gradient(135deg,#34d399,#14a3b8)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+@media(max-width:880px){.grid2{grid-template-columns:1fr}}
+.grid2>.card{margin:0}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.sw{width:42px;height:42px;border-radius:12px;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.sw.on{box-shadow:0 0 0 3px var(--p)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chip{background:#f6f8fd;border:2px solid var(--line);border-radius:14px;padding:6px 10px;font-size:1.7rem;cursor:pointer;line-height:1}
+.chip.on{border-color:var(--p);background:#f1edff}
+.chip.t{font-size:1rem;font-weight:700;padding:9px 13px}
+label.l{font-weight:900;display:block;margin-top:6px}
+input.txt{width:100%;background:#f6f8fd;border:2px solid var(--line);border-radius:14px;padding:11px 13px;font-size:1.2rem}
+canvas{max-width:100%;display:block;margin:0 auto}
+.stage{background:#fff7e6;border-radius:22px;padding:12px;text-align:center}
+.a-bounce{animation:a1 .8s ease-in-out infinite}@keyframes a1{50%{transform:translateY(-22px)}}
+.a-spin{animation:a2 2s linear infinite}@keyframes a2{to{transform:rotate(360deg)}}
+.a-pulse{animation:a3 1s ease-in-out infinite}@keyframes a3{50%{transform:scale(1.12)}}
+.a-wiggle{animation:a4 .5s ease-in-out infinite}@keyframes a4{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#fff;border:3px solid var(--p);border-radius:18px;padding:12px 22px;font-weight:700;font-size:1.15rem;display:none;z-index:20;box-shadow:0 10px 30px rgba(80,90,160,.25);text-align:center;max-width:92vw}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.confetti i{position:absolute;top:-30px;font-size:1.8rem;font-style:normal;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.bubble{background:#eef6ff;border-radius:20px;padding:14px 18px;font-size:1.2rem;text-align:center;margin:10px auto;max-width:560px;font-weight:500}
+
+.brand{color:#c2255c}
+.steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.steps button{background:#fff;border:3px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:900;font-size:1.05rem}
+.steps button.on{background:var(--p);color:#fff;border-color:transparent}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.plan .pc{border-radius:20px;padding:14px}
+.plan textarea{width:100%;border:2px solid rgba(0,0,0,.08);border-radius:12px;padding:9px;font-family:inherit;font-size:1rem;min-height:70px;background:rgba(255,255,255,.8)}
+.p1{background:#fff4e6}.p2{background:#e7f5ff}.p3{background:#ffe3e3}.p4{background:#ebfbee}
+.prompt{background:#1e1e2e;color:#f5e0dc;border-radius:16px;padding:14px;line-height:1.7;white-space:pre-wrap;font-size:1rem}
+.scn{border:2px solid var(--line);border-radius:20px;padding:12px;margin-bottom:12px;display:grid;grid-template-columns:220px 1fr;gap:12px;background:#fafbff}
+@media(max-width:760px){.scn{grid-template-columns:1fr}}
+.mini{height:140px;border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;font-size:3rem;gap:6px;padding-bottom:12px}
+.scn textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:9px;font-family:inherit;font-size:1rem;min-height:74px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.row .chip{font-size:1.4rem;padding:4px 8px}
+.row .chip.t{font-size:.9rem}
+.theater{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;background:#000}
+.theater.on{display:flex}
+.th-scene{flex:1;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;transition:background 1s}
+.th-chars{display:flex;gap:4vw;font-size:18vh;margin-bottom:22vh}
+.th-chars span{display:inline-block;animation:bob 2.2s ease-in-out infinite}
+.th-chars span:nth-child(2){animation-delay:.5s}
+.th-bgemo{position:absolute;top:6vh;font-size:12vh;opacity:.85;animation:drift 12s linear infinite}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(30vw)}}
+.th-text{position:absolute;bottom:4vh;left:5vw;right:5vw;background:rgba(0,0,0,.6);color:#fff;border-radius:20px;padding:2.2vh 3vw;font-size:3.2vh;line-height:1.5;text-align:center;font-weight:500}
+.th-bar{display:flex;gap:10px;justify-content:center;padding:10px;background:#111}
+.th-title{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:9vh;font-weight:900;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.6);text-align:center;padding:5vw}
+.fadein{animation:pop .8s}
+</style>
+</head>
+<body>
+<div class="top">
+ <div style="display:flex;align-items:center;gap:10px"><img src="technoda.png" alt="טכנודע"><span class="brand">📖 סטודיו הסיפור שלי</span></div>
+ <span class="stick" id="stick">🎬 במאי/ת: אתם</span>
+</div>
+<div class="wrap">
+ <div class="steps"><button data-s="plan" class="on">1️⃣ מתכננים</button><button data-s="ai">2️⃣ כותבים עם AI</button><button data-s="scenes">3️⃣ בונים סצנות</button><button data-s="show">4️⃣ הקרנה 🎬</button></div>
+
+<section class="view on" id="v-plan">
+ <div class="card"><h2>1️⃣ מתכננים את הסיפור</h2><p class="lead">לכל סיפור טוב יש <b>דמות</b>, <b>מקום</b>, <b>בעיה</b> ו<b>פתרון</b>. מלאו בקצרה, ואת השאר נעשה יחד עם ה־AI.</p></div>
+ <div class="plan">
+  <div class="pc p1"><h3>🦁 הדמות</h3><textarea id="pCh" placeholder="מי הגיבור/ה? איך הוא/היא? (למשל: אריה קטן שאוהב תות)"></textarea></div>
+  <div class="pc p2"><h3>🗺️ המקום</h3><textarea id="pPl" placeholder="איפה זה קורה? (ג'ונגל, חלל, בית ספר...)"></textarea></div>
+  <div class="pc p3"><h3>⚡ הבעיה</h3><textarea id="pPr" placeholder="מה משתבש? (התותים נעלמו!)"></textarea></div>
+  <div class="pc p4"><h3>🌈 הפתרון</h3><textarea id="pSo" placeholder="איך זה נגמר? (טוב? מפתיע? מצחיק?)"></textarea></div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <label class="l">🎭 סגנון</label><div class="chips" id="pStyle"></div>
+  <label class="l">📛 שם הסיפור</label><input class="txt" id="pTitle" maxlength="40" placeholder="האריה שאהב תות">
+  <div style="text-align:center;margin-top:12px"><button class="btn" onclick="step('ai')">הבא: כותבים עם AI ←</button></div>
+ </div>
+</section>
+
+<section class="view" id="v-ai">
+ <div class="card"><h2>2️⃣ כותבים עם AI</h2><p class="lead">בנינו בשבילכם <b>פרומפט</b> מוכן לפי התכנון. העתיקו אותו ל־ChatGPT (בחשבון העמדה), קראו את הסיפור שהוא כותב, ו<b>תקנו מה שלא אהבתם</b>. אתם הסופרים, ה־AI רק עוזר!</p>
+  <div class="prompt" id="prompt"></div>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('prompt').textContent);toast('📋 הפרומפט הועתק')">📋 העתקת הפרומפט</button><a class="btn g" style="text-decoration:none" href="https://chatgpt.com/" target="_blank" rel="noopener">💬 פתיחת ChatGPT</a></div>
+ </div>
+ <div class="card"><h3>📥 הדביקו כאן את הסיפור (אחרי שתיקנתם)</h3><p class="muted">כל שורה ריקה = סצנה חדשה. אפשר גם לכתוב לבד בלי AI!</p>
+  <textarea class="txt" id="raw" rows="8" style="font-size:1.05rem;line-height:1.6"></textarea>
+  <div style="text-align:center;margin-top:10px"><button class="btn o" onclick="splitScenes()">✂️ חלוקה לסצנות ←</button></div>
+ </div>
+</section>
+
+<section class="view" id="v-scenes">
+ <div class="card"><h2>3️⃣ בונים סצנות</h2><p class="lead">לכל סצנה בחרו <b>רקע</b>, <b>דמויות</b> וצליל. בדקו שהטקסט קצר וברור, כי המחשב יקריא אותו בהקרנה.</p></div>
+ <div id="scList"></div>
+ <div class="card" style="text-align:center"><button class="btn gh" onclick="addScene()">➕ סצנה</button> <button class="btn g" onclick="step('show')">הבא: הקרנה 🎬</button></div>
+</section>
+
+<section class="view" id="v-show">
+ <div class="card hero"><div class="emo">🎬🍿🎞️</div><h2 id="shTitle"></h2><p class="lead">ההקרנה תוצג על כל המסך, והמחשב יקריא כל סצנה בקול. כדי לשמור סרטון: הקליטו את המסך (בווינדוס: <b>Win+Alt+R</b> או כלי החיתוך ← הקלטה).</p>
+  <div class="row" style="justify-content:center"><span class="muted">🔊 קול:</span><select id="voice" class="txt" style="width:auto"></select><span class="muted">מהירות:</span><input type="range" id="rate" min="0.6" max="1.3" step="0.1" value="0.9"></div>
+  <div style="margin-top:14px"><button class="btn o" style="font-size:1.4rem;padding:14px 30px" onclick="play()">▶️ הקרנה!</button></div>
+  <p class="muted" id="noVoice" style="display:none">⚠️ לא נמצא קול בעברית במחשב הזה, אז ההקרנה תהיה בלי הקראה (כל סצנה 7 שניות). אפשר להקריא בעצמכם!</p>
+ </div>
+</section>
+</div>
+
+<div class="theater" id="th"><div class="th-scene" id="thS"><div class="th-bgemo" id="thE"></div><div class="th-chars" id="thC"></div><div class="th-text" id="thT"></div><div class="th-title" id="thTitle"></div></div>
+ <div class="th-bar"><button class="btn sm gh" onclick="prev()">⏮️</button><button class="btn sm gh" onclick="togglePause()" id="pBtn">⏸️</button><button class="btn sm gh" onclick="next()">⏭️</button><button class="btn sm o" onclick="stopShow()">✖ יציאה</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const SK="aiStory1";let D=JSON.parse(localStorage.getItem(SK)||"null")||{ch:"",pl:"",pr:"",so:"",style:"מצחיק",title:"",raw:"",scenes:[]};
+function save(){localStorage.setItem(SK,JSON.stringify(D))}
+function toast(t,ms){const e=document.getElementById("toast");e.innerHTML=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",ms||2400)}
+function step(s){document.querySelectorAll(".steps button").forEach(b=>b.classList.toggle("on",b.dataset.s===s));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+s));scrollTo(0,0);if(s==="ai")mkPrompt();if(s==="scenes")renderScenes();if(s==="show")document.getElementById("shTitle").textContent=D.title||"הסיפור שלי"}
+document.querySelectorAll(".steps button").forEach(b=>b.onclick=()=>step(b.dataset.s));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+[["pCh","ch"],["pPl","pl"],["pPr","pr"],["pSo","so"],["pTitle","title"],["raw","raw"]].forEach(([id,k])=>{const e=document.getElementById(id);e.value=D[k]||"";e.oninput=()=>{D[k]=e.value;save()}});
+const STY=["מצחיק","מרגש","מפחיד קצת","הרפתקה","קסום"];
+(function(){const el=document.getElementById("pStyle");el.innerHTML=STY.map(s=>`<span class="chip t ${s===D.style?"on":""}" data-k="${s}">${s}</span>`).join("");el.onclick=e=>{const c=e.target.closest(".chip");if(!c)return;D.style=c.dataset.k;save();el.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c))}})();
+function mkPrompt(){document.getElementById("prompt").textContent=`כתוב סיפור קצר לילדים בכיתה ו', בסגנון ${D.style}.
+הדמות: ${D.ch||"___"}
+המקום: ${D.pl||"___"}
+הבעיה: ${D.pr||"___"}
+הפתרון: ${D.so||"___"}
+חלק את הסיפור ל־5 סצנות. כל סצנה 1–2 משפטים קצרים, עם שורה ריקה בין סצנה לסצנה.
+אל תכתוב כותרות לסצנות. כתוב בעברית פשוטה וברורה.`}
+const BG=[["forest","🌲 יער","linear-gradient(#a8e063,#56ab2f)","🌳"],["sea","🌊 ים","linear-gradient(#74ebd5,#2b86c5)","🐟"],["space","🚀 חלל","linear-gradient(#0f0c29,#302b63)","⭐"],["city","🏙️ עיר","linear-gradient(#ffd89b,#19547b)","🚗"],["castle","🏰 ארמון","linear-gradient(#e0c3fc,#8ec5fc)","🏰"],["desert","🏜️ מדבר","linear-gradient(#f9d423,#e65c00)","🌵"],["night","🌙 לילה","linear-gradient(#232526,#414345)","🌙"],["school","🏫 בית ספר","linear-gradient(#fbc2eb,#a6c1ee)","📚"],["snow","❄️ שלג","linear-gradient(#e6e9f0,#9bc5c3)","❄️"],["party","🎉 מסיבה","linear-gradient(#f093fb,#f5576c)","🎈"]];
+const CH=["🦁","🐻","🐱","🐶","🐰","🦊","🐸","🐧","🦄","🐉","🤖","👽","🧙","🧚","🦸","👸","🤴","👧","👦","🧑‍🚀","🍓","⚽","🏴‍☠️","👻"];
+function splitScenes(){const parts=(D.raw||"").split(/\n\s*\n|\n/).map(s=>s.trim()).filter(Boolean).slice(0,10);
+ if(!parts.length){toast("הדביקו או כתבו קודם את הסיפור");return}
+ D.scenes=parts.map((t,i)=>({t,bg:(D.scenes[i]&&D.scenes[i].bg)||BG[i%BG.length][0],c:(D.scenes[i]&&D.scenes[i].c)||[CH[0]]}));save();step("scenes")}
+function addScene(){if(D.scenes.length>=10)return;D.scenes.push({t:"",bg:"forest",c:["🦁"]});save();renderScenes()}
+function bgOf(k){return BG.find(b=>b[0]===k)||BG[0]}
+function renderScenes(){
+ const el=document.getElementById("scList");
+ if(!D.scenes.length){el.innerHTML=`<div class="card muted" style="text-align:center">עדיין אין סצנות. חזרו לשלב 2 והדביקו סיפור, או הוסיפו סצנה ➕</div>`;return}
+ el.innerHTML=D.scenes.map((s,i)=>`<div class="scn"><div class="mini" style="background:${bgOf(s.bg)[2]}">${s.c.join("")}</div><div><b>🎬 סצנה ${i+1}</b> <button class="btn gh sm" onclick="D.scenes.splice(${i},1);save();renderScenes()">🗑️</button>
+  <textarea data-i="${i}">${esc(s.t)}</textarea>
+  <div class="row">${BG.map(b=>`<span class="chip t ${b[0]===s.bg?"on":""}" onclick="D.scenes[${i}].bg='${b[0]}';save();renderScenes()">${b[1]}</span>`).join("")}</div>
+  <div class="row"><span class="muted">דמויות (עד 3):</span>${CH.map(c=>`<span class="chip ${s.c.includes(c)?"on":""}" onclick="tog(${i},'${c}')">${c}</span>`).join("")}</div></div></div>`).join("");
+ el.querySelectorAll("textarea").forEach(t=>t.oninput=()=>{D.scenes[+t.dataset.i].t=t.value;save()});
+}
+function tog(i,c){const a=D.scenes[i].c;const k=a.indexOf(c);if(k>=0)a.splice(k,1);else{if(a.length>=3)a.shift();a.push(c)}save();renderScenes()}
+/* voices */
+let voices=[];function lv(){voices=speechSynthesis.getVoices().filter(v=>/^(he|iw)/i.test(v.lang));const s=document.getElementById("voice");s.innerHTML=voices.map((v,i)=>`<option value="${i}">${v.name}</option>`).join("")||"<option>אין קול עברי</option>";document.getElementById("noVoice").style.display=voices.length?"none":"block"}
+if("speechSynthesis" in window){speechSynthesis.onvoiceschanged=lv;lv()}
+/* theater */
+let si=-1,paused=false,timer=null;
+function play(){if(!D.scenes.filter(s=>s.t.trim()).length){toast("אין סצנות עם טקסט");step("scenes");return}document.getElementById("th").classList.add("on");document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});si=-1;paused=false;title()}
+function title(){const T=document.getElementById("thTitle");T.textContent=D.title||"הסיפור שלי";T.style.display="flex";document.getElementById("thS").style.background="linear-gradient(135deg,#7c5cff,#ff5ca8)";document.getElementById("thC").innerHTML="";document.getElementById("thE").textContent="";document.getElementById("thT").style.display="none";say(D.title||"הסיפור שלי",()=>setTimeout(next,900))}
+function scene(){const s=D.scenes[si];const b=bgOf(s.bg);document.getElementById("thTitle").style.display="none";const S=document.getElementById("thS");S.style.background=b[2];
+ document.getElementById("thE").textContent=b[3];const C=document.getElementById("thC");C.innerHTML=s.c.map(c=>`<span>${c}</span>`).join("");C.classList.remove("fadein");void C.offsetWidth;C.classList.add("fadein");
+ const T=document.getElementById("thT");T.style.display="block";T.textContent=s.t;say(s.t,()=>{timer=setTimeout(()=>{if(!paused)next()},1200)})}
+function say(t,cb){clearTimeout(timer);speechSynthesis&&speechSynthesis.cancel();const v=voices[+document.getElementById("voice").value];
+ if(!v||!t.trim()){timer=setTimeout(cb,Math.max(3000,t.length*120));return}
+ const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=+document.getElementById("rate").value;u.onend=cb;speechSynthesis.speak(u)}
+function next(){const list=D.scenes;si++;while(si<list.length&&!list[si].t.trim())si++;if(si>=list.length){end();return}scene()}
+function prev(){si=Math.max(-1,si-2);next()}
+function end(){document.getElementById("thTitle").textContent="הסוף 🎬";document.getElementById("thTitle").style.display="flex";document.getElementById("thT").style.display="none";document.getElementById("thC").innerHTML="";say("הסוף",()=>{})}
+function togglePause(){paused=!paused;document.getElementById("pBtn").textContent=paused?"▶️":"⏸️";if(paused){speechSynthesis.pause();clearTimeout(timer)}else{speechSynthesis.resume();if(!speechSynthesis.speaking)next()}}
+function stopShow(){clearTimeout(timer);speechSynthesis&&speechSynthesis.cancel();document.getElementById("th").classList.remove("on");document.fullscreenElement&&document.exitFullscreen()}
+document.addEventListener("keydown",e=>{if(!document.getElementById("th").classList.contains("on"))return;if(e.key==="Escape")stopShow();if(e.key==="ArrowLeft")next();if(e.key==="ArrowRight")prev();if(e.key===" ")togglePause()});
+</script>
+</body>
+</html>

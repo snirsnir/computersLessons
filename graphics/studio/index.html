@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סטודיו העיצוב – גרפיקס</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=Secular+One&family=Varela+Round&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24304f;--muted:#6b7794;--line:#e3e8f5;--p:#7c5cff;--c:#14b8d4;--g:#2fb344;--bad:#f03e3e;--o:#ff922b}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Rubik",Arial,sans-serif;color:var(--ink);min-height:100vh;background:linear-gradient(180deg,#fff1d6 0%,#e3f6ff 55%,#f3ecff 100%);background-attachment:fixed}
+button{font-family:inherit;cursor:pointer}input,select{font-family:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;background:rgba(255,255,255,.92);box-shadow:0 4px 18px rgba(80,90,160,.12);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.top img{height:28px}.brand{font-weight:900;font-size:1.3rem;color:#f76707}
+.home{background:#fff3e0;border:0;border-radius:999px;padding:8px 16px;font-weight:900;font-size:1rem;box-shadow:0 3px 0 #f2c48a}
+.stick{font-weight:900;background:linear-gradient(90deg,#ffb703,#fb8500);color:#fff;border-radius:999px;padding:7px 16px;box-shadow:0 3px 0 #d46f00}
+.wrap{max-width:1150px;margin:0 auto;padding:22px 16px 60px}
+.view{display:none}.view.on{display:block;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card{background:#fff;border-radius:26px;padding:20px 22px;margin-bottom:18px;box-shadow:0 8px 28px rgba(80,90,160,.12)}
+h1,h2,h3{margin:.1em 0 .45em;color:#1f2a4d}h1{font-size:2.1rem}h2{font-size:1.6rem}
+.lead{font-size:1.15rem;line-height:1.7}
+.muted{color:var(--muted)}
+.btn{background:var(--p);border:0;border-radius:16px;color:#fff;font-weight:900;padding:11px 18px;font-size:1.05rem;box-shadow:0 4px 0 #5b3fd6;transition:transform .1s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #5b3fd6}
+.btn.g{background:#38c172;box-shadow:0 4px 0 #2b8a3e}.btn.o{background:#ff922b;box-shadow:0 4px 0 #d9480f}.btn.gh{background:#eef1fa;color:var(--ink);box-shadow:0 4px 0 #cfd6ea}
+.btn.sm{padding:7px 12px;font-size:.95rem}
+.say{background:#eef1fa;border:0;border-radius:50%;width:40px;height:40px;font-size:1.2rem;vertical-align:middle;margin-inline-start:6px}
+.hero{text-align:center}.hero .emo{font-size:4rem;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.st{border-radius:26px;padding:24px 16px;text-align:center;cursor:pointer;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.12);transition:transform .18s;position:relative}
+.st:hover{transform:translateY(-6px) rotate(-1deg)}
+.st .ic{font-size:3.6rem}.st h3{color:#fff;font-size:1.45rem;margin:.3em 0}.st p{margin:0;font-size:1rem;opacity:.95}
+.st .done{position:absolute;top:10px;left:12px;font-size:1.8rem}
+.s1{background:linear-gradient(135deg,#ff9a3c,#ff5e62)}.s2{background:linear-gradient(135deg,#3cc9f5,#3a7bf7)}.s3{background:linear-gradient(135deg,#a66cff,#6a4cff)}.s4{background:linear-gradient(135deg,#34d399,#14a3b8)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+@media(max-width:880px){.grid2{grid-template-columns:1fr}}
+.grid2>.card{margin:0}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.sw{width:42px;height:42px;border-radius:12px;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.sw.on{box-shadow:0 0 0 3px var(--p)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chip{background:#f6f8fd;border:2px solid var(--line);border-radius:14px;padding:6px 10px;font-size:1.7rem;cursor:pointer;line-height:1}
+.chip.on{border-color:var(--p);background:#f1edff}
+.chip.t{font-size:1rem;font-weight:700;padding:9px 13px}
+label.l{font-weight:900;display:block;margin-top:6px}
+input.txt{width:100%;background:#f6f8fd;border:2px solid var(--line);border-radius:14px;padding:11px 13px;font-size:1.2rem}
+canvas{max-width:100%;display:block;margin:0 auto}
+.stage{background:#fff7e6;border-radius:22px;padding:12px;text-align:center}
+.a-bounce{animation:a1 .8s ease-in-out infinite}@keyframes a1{50%{transform:translateY(-22px)}}
+.a-spin{animation:a2 2s linear infinite}@keyframes a2{to{transform:rotate(360deg)}}
+.a-pulse{animation:a3 1s ease-in-out infinite}@keyframes a3{50%{transform:scale(1.12)}}
+.a-wiggle{animation:a4 .5s ease-in-out infinite}@keyframes a4{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#fff;border:3px solid var(--p);border-radius:18px;padding:12px 22px;font-weight:700;font-size:1.15rem;display:none;z-index:20;box-shadow:0 10px 30px rgba(80,90,160,.25);text-align:center;max-width:92vw}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.confetti i{position:absolute;top:-30px;font-size:1.8rem;font-style:normal;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.bubble{background:#eef6ff;border-radius:20px;padding:14px 18px;font-size:1.2rem;text-align:center;margin:10px auto;max-width:560px;font-weight:500}
+
+.brand{color:#d6336c}
+.wheel{display:block;margin:0 auto;cursor:crosshair;border-radius:50%;max-width:100%}
+.harm{margin-top:12px}
+.harm h4{margin:.6em 0 .3em}
+.prow{display:flex;gap:6px}
+.prow div{flex:1;height:58px;border-radius:12px;display:flex;align-items:flex-end;justify-content:center;font-size:.72rem;font-weight:700;padding-bottom:4px;cursor:pointer;direction:ltr;box-shadow:inset 0 0 0 2px rgba(0,0,0,.06)}
+.poster{width:100%;aspect-ratio:3/4;border-radius:18px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.poster .t1{font-family:"Secular One",Rubik;font-size:2.6rem;line-height:1.1}
+.poster .t2{font-size:1.1rem;margin-top:10px;font-weight:700}
+.poster .c1{position:absolute;width:60%;aspect-ratio:1;border-radius:50%;top:-15%;left:-15%;opacity:.9}
+.poster .c2{position:absolute;width:45%;aspect-ratio:1;border-radius:50%;bottom:-10%;right:-10%;opacity:.9}
+.poster .ic{font-size:4rem;position:relative}
+.poster>*{position:relative}
+.target{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.target div{height:150px;border-radius:20px;display:grid;place-items:center;font-weight:900;font-size:1.1rem;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.sl{display:grid;grid-template-columns:60px 1fr 46px;gap:8px;align-items:center;margin:8px 0;font-weight:900}
+.sl input{width:100%}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+.tools .chip.on{background:#ffe3ec;border-color:#d6336c}
+#rpC{border-radius:16px;touch-action:none;cursor:crosshair;box-shadow:0 8px 22px rgba(0,0,0,.15);max-width:100%;display:block;margin:0 auto}
+.pct{font-size:2.2rem;font-weight:900;text-align:center;color:#2b8a3e}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dz{border-radius:18px;aspect-ratio:4/3;cursor:pointer;position:relative;overflow:hidden;border:4px solid transparent;transition:transform .15s;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px}
+.dz:hover{transform:scale(1.03)}
+.dz.ok{border-color:#38c172}.dz.no{border-color:#f03e3e}
+.dz .tag{position:absolute;top:8px;right:10px;font-size:1.8rem}
+</style>
+</head>
+<body>
+<div class="top">
+ <div style="display:flex;align-items:center;gap:10px"><img src="technoda.png" alt="טכנודע"><span class="brand">🎨 סטודיו העיצוב</span></div>
+ <button class="home" onclick="go('home')">🏠 לסטודיו</button>
+ <span class="stick" id="stick"></span>
+</div>
+<div class="wrap">
+<section class="view on" id="v-home">
+ <div class="card hero"><div class="emo">🎨🖌️🖼️</div><h1>ברוכים הבאים לסטודיו העיצוב!</h1><p class="lead">כאן מתאמנים על מה שמעצבים אמיתיים עושים: בוחרים צבעים, מתקנים תמונות ומזהים עיצוב טוב.</p></div>
+ <div class="hub">
+  <div class="st s1" onclick="go('wheel')"><div class="ic">🌈</div><h3>גלגל הצבעים</h3><p>בונים פלטת צבעים וכרזה לסרט אהוב</p></div>
+  <div class="st s2" onclick="go('match');mNew()"><div class="ic">🎯</div><h3>ערבוב צבעים</h3><p>מערבבים אדום, ירוק וכחול ומגיעים לצבע המטרה</p></div>
+  <div class="st s3" onclick="go('repair');rpInit()"><div class="ic">🩹</div><h3>מתקנים תמונה</h3><p>חותמת שכפול ופלסטר, כמו ב־PIXLR</p></div>
+  <div class="st s4" onclick="go('detect');dtShow()"><div class="ic">🕵️</div><h3>בלש העיצוב</h3><p>איזה עיצוב טוב יותר, ולמה?</p></div>
+ </div>
+</section>
+
+<!-- WHEEL -->
+<section class="view" id="v-wheel">
+ <div class="card"><h2>🌈 גלגל הצבעים</h2><p class="lead">לחצו על הגלגל כדי לבחור צבע ראשי. המחשב יציע <b>פלטות</b> שמתאימות לו. לחיצה על פלטה צובעת את הכרזה, ולחיצה על צבע מעתיקה את הקוד שלו (כדי להדביק ב־PIXLR או ב־Canva).</p></div>
+ <div class="grid2">
+  <div class="card">
+   <canvas class="wheel" id="wh" width="300" height="300"></canvas>
+   <div class="sl"><span>בהירות</span><input type="range" id="whL" min="25" max="75" value="55"><span id="whLv"></span></div>
+   <div class="harm" id="harm"></div>
+   <h4>🎭 פלטות לפי מצב רוח</h4><div class="chips" id="moods"></div>
+  </div>
+  <div class="card">
+   <label class="l">🎬 שם הסרט או הסדרה</label><input class="txt" id="poT" maxlength="24" value="המסע לירח">
+   <label class="l">✨ סמל</label><div class="chips" id="poI"></div>
+   <div class="poster" id="poster"><div class="c1"></div><div class="c2"></div><div class="ic" id="poIc">🚀</div><div class="t1" id="poT1"></div><div class="t2" id="poT2">בקרוב בקולנוע</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- MATCH -->
+<section class="view" id="v-match">
+ <div class="card"><h2>🎯 ערבוב צבעים</h2><p class="lead">במחשב כל צבע הוא ערבוב של <b style="color:#e03131">אדום</b>, <b style="color:#2f9e44">ירוק</b> ו<b style="color:#1c7ed6">כחול</b> (RGB), מ־0 עד 255. הזיזו את המחוונים והגיעו כמה שיותר קרוב לצבע המטרה!</p></div>
+ <div class="grid2">
+  <div class="card">
+   <div class="target"><div id="mT">🎯 המטרה</div><div id="mY">🎨 שלכם</div></div>
+   <div class="sl" style="color:#e03131"><span>אדום</span><input type="range" id="mR" min="0" max="255" value="128"><span id="mRv"></span></div>
+   <div class="sl" style="color:#2f9e44"><span>ירוק</span><input type="range" id="mG" min="0" max="255" value="128"><span id="mGv"></span></div>
+   <div class="sl" style="color:#1c7ed6"><span>כחול</span><input type="range" id="mB" min="0" max="255" value="128"><span id="mBv"></span></div>
+   <div style="text-align:center;margin-top:10px"><button class="btn" onclick="mCheck()">✔ בדיקה</button></div>
+  </div>
+  <div class="card" style="text-align:center">
+   <div class="muted">סיבוב <b id="mRound">1</b> מתוך 5</div>
+   <div class="pct" id="mPct">?</div>
+   <div class="bubble" id="mSay">💡 טיפ: אדום + ירוק = צהוב. כל הצבעים במקסימום = לבן. הכול על 0 = שחור.</div>
+   <div class="muted" id="mTot"></div>
+   <button class="btn gh sm" onclick="mNew()">↺ משחק חדש</button>
+  </div>
+ </div>
+</section>
+
+<!-- REPAIR -->
+<section class="view" id="v-repair">
+ <div class="card"><h2>🩹 מתקנים תמונה ישנה</h2><p class="lead">התמונה נשרטה ונקרעה! השתמשו בכלים כמו ב־PIXLR:<br>🩹 <b>פלסטר</b>: מורחים על שריטה, והוא ממלא לפי מה שמסביב.<br>🔁 <b>חותמת שכפול</b>: קודם לוחצים "בחירת מקור" ולוחצים על אזור נקי, ואז מציירים על הנזק. הכלי מעתיק מהמקור.</p></div>
+ <div class="grid2">
+  <div class="card">
+   <div class="tools" id="rpTools"></div>
+   <canvas id="rpC" width="560" height="400"></canvas>
+   <div class="sl"><span>גודל</span><input type="range" id="rpSz" min="6" max="40" value="16"><span id="rpSzV"></span></div>
+  </div>
+  <div class="card" style="text-align:center">
+   <div class="muted">כמה מהתמונה תוקן?</div><div class="pct" id="rpPct">0%</div>
+   <div class="bubble" id="rpSay">בחרו כלי והתחילו לתקן 🛠️</div>
+   <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn gh sm" onclick="rpUndo()">↶ ביטול</button><button class="btn gh sm" onclick="rpInit(true)">↺ תמונה פגומה חדשה</button><button class="btn gh sm" onmousedown="rpPeek(1)" onmouseup="rpPeek(0)" onmouseleave="rpPeek(0)" ontouchstart="rpPeek(1)" ontouchend="rpPeek(0)">👁️ לראות את המקור</button></div>
+   <h4 style="margin-top:14px">🎨 פילטרים (בסוף)</h4>
+   <div class="chips" style="justify-content:center"><span class="chip t" onclick="rpFilter('none')">רגיל</span><span class="chip t" onclick="rpFilter('sepia(1)')">🟤 ישן</span><span class="chip t" onclick="rpFilter('grayscale(1)')">⚫ שחור־לבן</span><span class="chip t" onclick="rpFilter('saturate(1.8)')">🌈 צבעוני</span><span class="chip t" onclick="rpFilter('contrast(1.4)')">◐ ניגודיות</span></div>
+   <button class="btn g" onclick="rpSave()">💾 שמירה</button>
+  </div>
+ </div>
+</section>
+
+<!-- DETECT -->
+<section class="view" id="v-detect">
+ <div class="card" style="text-align:center"><h2>🕵️ בלש העיצוב</h2><p class="lead">לפניכם שתי הזמנות. לחצו על זו שמעוצבת <b>טוב יותר</b>, וגלו למה.</p><div class="muted" id="dtN"></div></div>
+ <div class="card"><div class="pair" id="dtPair"></div><div class="bubble" id="dtSay"></div><div style="text-align:center"><button class="btn" id="dtNext" style="display:none" onclick="dtI++;dtShow()">הבאה ←</button></div></div>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+<div class="confetti" id="conf"></div>
+<script>
+const SK="grStudio1";let S=JSON.parse(localStorage.getItem(SK)||"{}");S.pts=S.pts||0;
+function save(){localStorage.setItem(SK,JSON.stringify(S));document.getElementById("stick").textContent="🏅 "+S.pts+" נקודות עיצוב"}
+function toast(t,ms){const e=document.getElementById("toast");e.innerHTML=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",ms||2400)}
+function party(){const c=document.getElementById("conf");for(let i=0;i<40;i++){const e=document.createElement("i");e.textContent=["🎨","⭐","🖌️","✨"][i%4];e.style.left=Math.random()*100+"vw";e.style.animationDelay=Math.random()*.6+"s";c.appendChild(e);setTimeout(()=>e.remove(),3000)}}
+function go(v){document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));scrollTo(0,0)}
+function hsl2hex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return"#"+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,"0")).join("")}
+function lum(hex){const n=parseInt(hex.slice(1),16);return(0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255}
+
+/* WHEEL */
+let H=210,L=55,PAL=null;
+function drawWheel(){const c=document.getElementById("wh"),x=c.getContext("2d");const r=150;for(let a=0;a<360;a++){for(let s=0;s<=100;s+=4){x.fillStyle=`hsl(${a},${s}%,${L}%)`;x.beginPath();x.moveTo(r,r);x.arc(r,r,r*s/100+3,(a-1)*Math.PI/180,(a+0.5)*Math.PI/180);x.fill()}}
+ const rad=H*Math.PI/180;x.strokeStyle="#fff";x.lineWidth=4;x.beginPath();x.arc(r+Math.cos(rad)*115,r+Math.sin(rad)*115,12,0,7);x.stroke();x.strokeStyle="#000";x.lineWidth=1.5;x.stroke()}
+document.getElementById("wh").onclick=e=>{const c=e.target,rc=c.getBoundingClientRect(),px=(e.clientX-rc.left)*300/rc.width-150,py=(e.clientY-rc.top)*300/rc.height-150;H=(Math.atan2(py,px)*180/Math.PI+360)%360;drawWheel();harm()};
+document.getElementById("whL").oninput=e=>{L=+e.target.value;document.getElementById("whLv").textContent=L;drawWheel();harm()};
+function harm(){const s=75,mk=hs=>hs.map(([h,ss,ll])=>hsl2hex((h+360)%360,ss,ll));
+ const sets=[["🤝 משלימים (הפכים בגלגל)",mk([[H,s,L],[H,s,L-18],[H+180,s,L],[H+180,s-30,85],[H,15,96]])],["👪 שכנים (צבעים קרובים)",mk([[H-30,s,L],[H,s,L],[H+30,s,L],[H,s,L-22],[H,20,95]])],["🔺 משולש",mk([[H,s,L],[H+120,s,L],[H+240,s,L],[H,10,15],[H,10,97]])],["🎚️ גוון אחד (מונוכרום)",mk([[H,s,25],[H,s,40],[H,s,L],[H,s,72],[H,s,90]])]];
+ document.getElementById("harm").innerHTML=sets.map(([n,p],i)=>`<h4>${n} <button class="btn sm gh" onclick="usePal(${i})">🖼️ לכרזה</button></h4><div class="prow">${p.map(c=>`<div style="background:${c};color:${lum(c)>.55?"#222":"#fff"}" onclick="navigator.clipboard.writeText('${c}');toast('📋 ${c} הועתק')">${c}</div>`).join("")}</div>`).join("");
+ harm.sets=sets;if(!PAL)usePal(0,true)}
+function usePal(i,silent){PAL=harm.sets[i][1];poster();if(!silent){S.pts+=1;save();toast("🖼️ הכרזה נצבעה!")}}
+const MOODS=[["🌊 ים",["#03045e","#0077b6","#00b4d8","#90e0ef","#caf0f8"]],["🌅 שקיעה",["#3d0c45","#ff4e50","#fc913a","#f9d62e","#fff5e1"]],["🌲 יער",["#132a13","#31572c","#4f772d","#90a955","#ecf39e"]],["🍭 ממתקים",["#ff70a6","#ff9770","#ffd670","#70d6ff","#fff0f6"]],["⚡ ניאון",["#0b0033","#ff00e5","#00f0ff","#faff00","#1a0a3d"]],["👻 מפחיד",["#0d0d0d","#3b0a45","#ff6b00","#7d7d7d","#e8e8e8"]]];
+document.getElementById("moods").innerHTML=MOODS.map((m,i)=>`<span class="chip t" onclick="PAL=MOODS[${i}][1];poster();toast('🎭 ${m[0]}')">${m[0]}</span>`).join("");
+const PIC=["🚀","🦖","🧙","🏰","⚽","🐉","👻","🦸","🌊","🎤","🐼","🤖"];let poIc="🚀";
+document.getElementById("poI").innerHTML=PIC.map(p=>`<span class="chip" onclick="poIc='${p}';poster()">${p}</span>`).join("");
+document.getElementById("poT").oninput=poster;
+function poster(){const p=PAL,el=document.getElementById("poster");const sorted=[...p].sort((a,b)=>lum(a)-lum(b));const bg=sorted[0],light=sorted[4];
+ el.style.background=`linear-gradient(160deg,${bg},${sorted[1]})`;el.querySelector(".c1").style.background=p[2];el.querySelector(".c2").style.background=p[3];
+ document.getElementById("poT1").textContent=document.getElementById("poT").value;document.getElementById("poT1").style.color=light;document.getElementById("poT2").style.color=p[3];document.getElementById("poIc").textContent=poIc}
+
+/* MATCH */
+let M={r:0,tot:0,t:[0,0,0]};
+function mNew(){M={r:0,tot:0};mRound()}
+function mRound(){M.t=[0,0,0].map(()=>Math.round(Math.random()*8)*32);document.getElementById("mT").style.background=`rgb(${M.t})`;document.getElementById("mRound").textContent=M.r+1;document.getElementById("mPct").textContent="?";mUpd();document.getElementById("mTot").textContent=M.r?`סה"כ עד עכשיו: ${M.tot} נקודות`:""}
+function mUpd(){const v=["mR","mG","mB"].map(id=>+document.getElementById(id).value);["mR","mG","mB"].forEach((id,i)=>document.getElementById(id+"v").textContent=v[i]);document.getElementById("mY").style.background=`rgb(${v})`;return v}
+["mR","mG","mB"].forEach(id=>document.getElementById(id).oninput=mUpd);
+function mCheck(){const v=mUpd();const d=Math.sqrt(v.reduce((s,x,i)=>s+(x-M.t[i])**2,0));const pct=Math.max(0,Math.round(100-d/4.41));document.getElementById("mPct").textContent=pct+"%";M.tot+=pct;
+ document.getElementById("mSay").innerHTML=pct>=92?"🏆 מושלם! עין של מעצב/ת":pct>=75?"👏 קרוב מאוד!":"🤔 עוד לא… איזה צבע חסר? "+`(המטרה: R ${M.t[0]} · G ${M.t[1]} · B ${M.t[2]})`;
+ M.r++;if(M.r>=5){S.pts+=Math.round(M.tot/50);save();party();document.getElementById("mTot").innerHTML=`🏁 סיימתם! ${M.tot} מתוך 500`;M.r=0;M.tot=0;setTimeout(mRound,3500)}else setTimeout(mRound,2200)}
+
+/* REPAIR */
+const rp={orig:null,tool:"heal",src:null,off:null,hist:[],setting:false};
+function scenePaint(x){const g=x.createLinearGradient(0,0,0,260);g.addColorStop(0,"#5ab0f0");g.addColorStop(1,"#cfeaff");x.fillStyle=g;x.fillRect(0,0,560,400);
+ x.fillStyle="#ffd43b";x.beginPath();x.arc(450,80,42,0,7);x.fill();
+ x.fillStyle="#fff";[[120,70],[160,60],[200,72],[300,110],[335,100]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,26,0,7);x.fill()});
+ x.fillStyle="#69b34c";x.beginPath();x.moveTo(0,300);x.quadraticCurveTo(140,200,300,290);x.quadraticCurveTo(430,220,560,280);x.lineTo(560,400);x.lineTo(0,400);x.fill();
+ x.fillStyle="#4c9a2a";x.fillRect(0,330,560,70);
+ for(let i=0;i<60;i++){x.fillStyle=["#ff6b6b","#fff","#ffd43b","#cc5de8"][i%4];x.beginPath();x.arc((i*97)%560,340+(i*37)%55,3.5,0,7);x.fill()}
+ x.fillStyle="#f1c27d";x.fillRect(250,230,120,95);x.fillStyle="#c0392b";x.beginPath();x.moveTo(238,232);x.lineTo(310,180);x.lineTo(382,232);x.fill();
+ x.fillStyle="#7b4a2a";x.fillRect(295,275,30,50);x.fillStyle="#8ecae6";x.fillRect(262,250,26,24);x.fillRect(332,250,26,24);
+ x.fillStyle="#795548";x.fillRect(95,230,18,100);x.fillStyle="#2f9e44";x.beginPath();x.arc(104,215,48,0,7);x.fill()}
+function rpInit(force){const c=document.getElementById("rpC"),x=c.getContext("2d",{willReadFrequently:true});
+ if(rp.orig&&!force)return;scenePaint(x);rp.orig=x.getImageData(0,0,560,400);
+ const R=(a,b)=>a+Math.random()*(b-a);
+ x.lineCap="round";for(let i=0;i<7;i++){x.strokeStyle=`rgba(255,255,255,${R(.7,1)})`;x.lineWidth=R(2,5);x.beginPath();let px=R(0,560),py=R(0,400);x.moveTo(px,py);for(let k=0;k<4;k++){px+=R(-90,90);py+=R(-60,60);x.lineTo(px,py)}x.stroke()}
+ for(let i=0;i<5;i++){x.fillStyle=`rgba(120,85,40,${R(.35,.6)})`;x.beginPath();x.ellipse(R(40,520),R(40,360),R(10,26),R(8,20),R(0,3),0,7);x.fill()}
+ x.fillStyle="#f8f4ea";x.beginPath();const tx=R(120,420);x.moveTo(tx,0);for(let yy=0;yy<=150;yy+=15)x.lineTo(tx+R(-12,12)+(yy%30?8:-8),yy);x.lineTo(tx+20,150);for(let yy=150;yy>=0;yy-=15)x.lineTo(tx+20+R(-6,6),yy);x.fill();
+ rp.hist=[];rp.mask=null;rp.won=false;rpScore();document.getElementById("rpSay").textContent="בחרו כלי והתחילו לתקן 🛠️";c.style.filter="none"}
+const TOOLS=[["heal","🩹 פלסטר"],["src","🎯 בחירת מקור"],["clone","🔁 חותמת שכפול"]];
+document.getElementById("rpTools").innerHTML=TOOLS.map(t=>`<span class="chip t ${t[0]==="heal"?"on":""}" data-k="${t[0]}">${t[1]}</span>`).join("");
+document.getElementById("rpTools").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;rp.tool=c.dataset.k;document.querySelectorAll("#rpTools .chip").forEach(x=>x.classList.toggle("on",x===c));document.getElementById("rpSay").textContent=rp.tool==="src"?"🎯 לחצו על אזור נקי בתמונה שממנו נעתיק":rp.tool==="clone"?(rp.src?"🔁 ציירו על הנזק":"קודם בחרו מקור 🎯"):"🩹 מרחו על שריטות וכתמים קטנים"};
+document.getElementById("rpSz").oninput=e=>document.getElementById("rpSzV").textContent=e.target.value;document.getElementById("rpSzV").textContent=16;
+(function(){const c=document.getElementById("rpC"),x=c.getContext("2d",{willReadFrequently:true});let down=false,start=null;
+ const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*560/r.width,(e.clientY-r.top)*400/r.height]};
+ c.addEventListener("pointerdown",e=>{const p=pos(e);if(rp.tool==="src"){rp.src=p;rp.off=null;toast("🎯 נבחר מקור! עכשיו בחרו 🔁 חותמת");return}
+  if(rp.tool==="clone"&&!rp.src){toast("קודם בחרו מקור 🎯");return}
+  rp.hist.push(x.getImageData(0,0,560,400));if(rp.hist.length>15)rp.hist.shift();down=true;c.setPointerCapture(e.pointerId);if(rp.tool==="clone")rp.off=[rp.src[0]-p[0],rp.src[1]-p[1]];dab(p)});
+ c.addEventListener("pointermove",e=>{if(down)dab(pos(e))});c.addEventListener("pointerup",()=>{if(down){down=false;rpScore()}});
+ function dab([px,py]){const r=+document.getElementById("rpSz").value;
+  if(rp.tool==="heal"){const R=r+6;const im=x.getImageData(px-R*2,py-R*2,R*4,R*4),d=im.data,w=R*4;const out=x.getImageData(px-r,py-r,r*2,r*2),o=out.data;
+   for(let yy=0;yy<r*2;yy++)for(let xx=0;xx<r*2;xx++){const dx=xx-r,dy=yy-r;if(dx*dx+dy*dy>r*r)continue;let s=[0,0,0],n=0;
+    for(let k=0;k<16;k++){const a=k*Math.PI/8,sx=Math.round(xx+R+Math.cos(a)*R*1.2),sy=Math.round(yy+R+Math.sin(a)*R*1.2);if(sx<0||sy<0||sx>=w||sy>=w)continue;const i=(sy*w+sx)*4;if(d[i+3]===0)continue;s[0]+=d[i];s[1]+=d[i+1];s[2]+=d[i+2];n++}
+    if(n){const i=(yy*r*2+xx)*4,t=.9;o[i]=o[i]*(1-t)+s[0]/n*t;o[i+1]=o[i+1]*(1-t)+s[1]/n*t;o[i+2]=o[i+2]*(1-t)+s[2]/n*t}}
+   x.putImageData(out,px-r,py-r)}
+  else if(rp.tool==="clone"){const sx=px+rp.off[0],sy=py+rp.off[1];const src=x.getImageData(sx-r,sy-r,r*2,r*2);const tmp=document.createElement("canvas");tmp.width=tmp.height=r*2;tmp.getContext("2d").putImageData(src,0,0);
+   x.save();x.beginPath();x.arc(px,py,r,0,7);x.clip();x.drawImage(tmp,px-r,py-r);x.restore()}}
+})();
+function rpScore(){const x=document.getElementById("rpC").getContext("2d",{willReadFrequently:true});const a=x.getImageData(0,0,560,400).data,o=rp.orig.data;
+ if(!rp.mask){rp.mask=[];for(let i=0;i<a.length;i+=8){if(Math.abs(a[i]-o[i])+Math.abs(a[i+1]-o[i+1])+Math.abs(a[i+2]-o[i+2])>60)rp.mask.push(i)}}
+ let fixed=0;for(const i of rp.mask){if(Math.abs(a[i]-o[i])+Math.abs(a[i+1]-o[i+1])+Math.abs(a[i+2]-o[i+2])<=60)fixed++}
+ const pct=rp.mask.length?Math.round(fixed/rp.mask.length*100):100;document.getElementById("rpPct").textContent=pct+"%";
+ if(pct>=75&&!rp.won){rp.won=true;S.pts+=15;save();party();document.getElementById("rpSay").textContent="🏆 תיקון מקצועי! אפשר להוסיף פילטר ולשמור"}}
+function rpUndo(){if(!rp.hist.length)return;document.getElementById("rpC").getContext("2d").putImageData(rp.hist.pop(),0,0);rpScore()}
+let peekSave=null;function rpPeek(on){const x=document.getElementById("rpC").getContext("2d",{willReadFrequently:true});if(on&&!peekSave){peekSave=x.getImageData(0,0,560,400);x.putImageData(rp.orig,0,0)}else if(!on&&peekSave){x.putImageData(peekSave,0,0);peekSave=null}}
+function rpFilter(f){document.getElementById("rpC").style.filter=f;rp.filter=f}
+function rpSave(){const c=document.getElementById("rpC"),t=document.createElement("canvas");t.width=560;t.height=400;const x=t.getContext("2d");x.filter=rp.filter||"none";x.drawImage(c,0,0);const a=document.createElement("a");a.download="התמונה המתוקנת.png";a.href=t.toDataURL();a.click()}
+
+/* DETECT */
+const DT=[
+ {g:`<div style="background:#fff3bf;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center"><div style="font-family:Secular One;font-size:1.8rem;color:#5c3d00">יום הולדת 10 לנועה!</div><div style="color:#7a5200;font-weight:700">שישי 16:00 · פארק הדקלים</div><div style="font-size:2rem">🎂🎈</div></div>`,
+  b:`<div style="background:#ffe066;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center"><div style="font-size:1.8rem;color:#ffd43b;font-weight:900">יום הולדת 10 לנועה!</div><div style="color:#fab005">שישי 16:00 · פארק הדקלים</div><div style="font-size:2rem">🎂🎈</div></div>`,
+  why:"<b>ניגודיות</b>: טקסט צהוב על רקע צהוב כמעט לא רואים. טקסט צריך להיות כהה על רקע בהיר (או הפוך)."},
+ {g:`<div style="background:#e7f5ff;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center"><div style="font-family:Secular One;font-size:1.7rem;color:#1864ab">מסיבת פיג'מות</div><div style="font-weight:700;color:#1c7ed6">חמישי 19:00 · אצל דניאל</div><div style="font-size:2rem">🌙⭐</div></div>`,
+  b:`<div style="background:#e7f5ff;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center"><div style="font-family:Secular One;font-size:1.6rem;color:#e03131">מסיבת</div><div style="font-family:Varela Round;font-size:1.4rem;color:#2f9e44;font-style:italic">פיג'מות</div><div style="font-family:Georgia;color:#f08c00;font-weight:900">חמישי 19:00</div><div style="font-family:Courier New;color:#9c36b5">אצל דניאל</div></div>`,
+  why:"<b>יותר מדי גופנים וצבעים</b> מבלבלים. מעצבים בוחרים 1–2 גופנים ופלטת צבעים אחת."},
+ {g:`<div style="background:#fff0f6;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px"><div style="font-family:Secular One;font-size:2rem;color:#a61e4d">הצגת סוף שנה</div><div style="font-weight:700;color:#c2255c;font-size:.95rem">יום ג' · 18:00 · אולם בית הספר</div></div>`,
+  b:`<div style="background:#fff0f6;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px"><div style="font-weight:700;color:#c2255c;font-size:1.6rem">יום ג' · 18:00 · אולם בית הספר</div><div style="color:#a61e4d;font-size:.8rem">הצגת סוף שנה</div></div>`,
+  why:"<b>היררכיה</b>: הדבר הכי חשוב (שם האירוע) צריך להיות הכי גדול. כאן הפרטים גדולים והכותרת קטנטנה."},
+ {g:`<div style="background:#ebfbee;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px"><div style="font-size:2.4rem">⚽</div><div style="font-family:Secular One;font-size:1.6rem;color:#2b8a3e">טורניר כדורגל</div><div style="font-weight:700;color:#2f9e44">שבת 10:00</div></div>`,
+  b:`<div style="background:#ebfbee;width:100%;height:100%;position:relative;font-size:1.3rem"><span style="position:absolute;top:4%;left:3%">⚽⭐🏆</span><span style="position:absolute;top:30%;right:4%;font-family:Secular One;color:#2b8a3e;font-size:1.3rem">טורניר</span><span style="position:absolute;bottom:20%;left:10%">🥅👟🎉🔥</span><span style="position:absolute;top:50%;left:40%;color:#2f9e44;font-weight:700">כדורגל</span><span style="position:absolute;bottom:5%;right:30%;font-weight:700">שבת 10:00</span><span style="position:absolute;top:10%;right:40%">📣🎈</span></div>`,
+  why:"<b>סדר ויישור</b>: כשהכול מפוזר בכל מקום, העין לא יודעת לאן להסתכל. מיישרים לאמצע ומשאירים רווח."},
+ {g:`<div style="background:#212529;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center"><div style="font-family:Secular One;font-size:1.8rem;color:#ffd43b">ערב סרט אימה 👻</div><div style="color:#f1f3f5;font-weight:700">ליל שישי · 20:00</div></div>`,
+  b:`<div style="background:#ff8787;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center"><div style="font-family:Varela Round;font-size:1.8rem;color:#fff">ערב סרט אימה 🌸</div><div style="color:#fff;font-weight:700">ליל שישי · 20:00</div></div>`,
+  why:"<b>הצבעים מתאימים למסר</b>: לסרט אימה מתאים כהה ומסתורי. ורוד עם פרחים מעביר מסר אחר לגמרי."},
+ {g:`<div style="background:#f3f0ff;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px"><div style="font-family:Secular One;font-size:1.5rem;color:#5f3dc4">סדנת רובוטיקה</div><div style="color:#7048e8;font-weight:700;font-size:.95rem">ראשון 17:00 · טכנודע</div><div style="font-size:1.8rem">🤖</div></div>`,
+  b:`<div style="background:#f3f0ff;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:4px;font-size:.62rem;color:#5f3dc4;line-height:1.25"><b style="font-size:.9rem">סדנת רובוטיקה</b>בואו להשתתף בסדנה מיוחדת שבה נבנה רובוטים ונתכנת אותם ונלמד על חיישנים ומנועים ועל ההיסטוריה של הרובוטים ועל עתיד הבינה המלאכותית ועוד המון דברים מעניינים שקשה לקרוא כי יש פה המון המון טקסט… ראשון 17:00 · טכנודע</div>`,
+  why:"<b>מעט טקסט</b>: בהזמנה כותבים רק את החשוב: מה, מתי, איפה. גוש טקסט ארוך אף אחד לא קורא."}
+];
+let dtI=0,dtOk=0;
+function dtShow(){if(dtI>=DT.length){document.getElementById("dtPair").innerHTML="";document.getElementById("dtSay").innerHTML=`🏁 סיימתם! צדקתם ב־${dtOk} מתוך ${DT.length}. עכשיו עצבו הזמנה ב־Canva לפי כל הכללים!`;document.getElementById("dtNext").style.display="none";if(dtOk>=5)party();dtI=0;dtOk=0;return}
+ const d=DT[dtI],gl=Math.random()<.5;const A=gl?d.g:d.b,B=gl?d.b:d.g;
+ document.getElementById("dtN").textContent=`זוג ${dtI+1} מתוך ${DT.length}`;
+ document.getElementById("dtPair").innerHTML=`<div class="dz" data-g="${gl?1:0}" onclick="dtPick(this)">${A}</div><div class="dz" data-g="${gl?0:1}" onclick="dtPick(this)">${B}</div>`;
+ document.getElementById("dtSay").textContent="🤔 איזו הזמנה טובה יותר?";document.getElementById("dtNext").style.display="none"}
+function dtPick(el){if(document.getElementById("dtNext").style.display!=="none")return;const ok=el.dataset.g==="1";if(ok){dtOk++;S.pts+=3;save()}
+ document.querySelectorAll(".dz").forEach(z=>{z.classList.add(z.dataset.g==="1"?"ok":"no");z.insertAdjacentHTML("beforeend",`<span class="tag">${z.dataset.g==="1"?"✅":"❌"}</span>`)});
+ document.getElementById("dtSay").innerHTML=(ok?"✅ נכון! ":"❌ לא בדיוק. ")+DT[dtI].why;document.getElementById("dtNext").style.display="inline-block"}
+
+save();drawWheel();harm();document.getElementById("whLv").textContent=L;
+</script>
+</body>
+</html>

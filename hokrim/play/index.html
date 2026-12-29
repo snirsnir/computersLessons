@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>זירת החוקרים – חידונים וחידות היגיון</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24304f;--muted:#6b7794;--line:#e3e8f5;--p:#7c5cff;--c:#14b8d4;--g:#2fb344;--bad:#f03e3e;--o:#ff922b}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Rubik",Arial,sans-serif;color:var(--ink);min-height:100vh;background:linear-gradient(180deg,#fff1d6 0%,#e3f6ff 55%,#f3ecff 100%);background-attachment:fixed}
+button{font-family:inherit;cursor:pointer}input,select{font-family:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;background:rgba(255,255,255,.92);box-shadow:0 4px 18px rgba(80,90,160,.12);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.top img{height:28px}.brand{font-weight:900;font-size:1.3rem;color:#f76707}
+.home{background:#fff3e0;border:0;border-radius:999px;padding:8px 16px;font-weight:900;font-size:1rem;box-shadow:0 3px 0 #f2c48a}
+.stick{font-weight:900;background:linear-gradient(90deg,#ffb703,#fb8500);color:#fff;border-radius:999px;padding:7px 16px;box-shadow:0 3px 0 #d46f00}
+.wrap{max-width:1150px;margin:0 auto;padding:22px 16px 60px}
+.view{display:none}.view.on{display:block;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card{background:#fff;border-radius:26px;padding:20px 22px;margin-bottom:18px;box-shadow:0 8px 28px rgba(80,90,160,.12)}
+h1,h2,h3{margin:.1em 0 .45em;color:#1f2a4d}h1{font-size:2.1rem}h2{font-size:1.6rem}
+.lead{font-size:1.15rem;line-height:1.7}
+.muted{color:var(--muted)}
+.btn{background:var(--p);border:0;border-radius:16px;color:#fff;font-weight:900;padding:11px 18px;font-size:1.05rem;box-shadow:0 4px 0 #5b3fd6;transition:transform .1s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #5b3fd6}
+.btn.g{background:#38c172;box-shadow:0 4px 0 #2b8a3e}.btn.o{background:#ff922b;box-shadow:0 4px 0 #d9480f}.btn.gh{background:#eef1fa;color:var(--ink);box-shadow:0 4px 0 #cfd6ea}
+.btn.sm{padding:7px 12px;font-size:.95rem}
+.say{background:#eef1fa;border:0;border-radius:50%;width:40px;height:40px;font-size:1.2rem;vertical-align:middle;margin-inline-start:6px}
+.hero{text-align:center}.hero .emo{font-size:4rem;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.st{border-radius:26px;padding:24px 16px;text-align:center;cursor:pointer;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.12);transition:transform .18s;position:relative}
+.st:hover{transform:translateY(-6px) rotate(-1deg)}
+.st .ic{font-size:3.6rem}.st h3{color:#fff;font-size:1.45rem;margin:.3em 0}.st p{margin:0;font-size:1rem;opacity:.95}
+.st .done{position:absolute;top:10px;left:12px;font-size:1.8rem}
+.s1{background:linear-gradient(135deg,#ff9a3c,#ff5e62)}.s2{background:linear-gradient(135deg,#3cc9f5,#3a7bf7)}.s3{background:linear-gradient(135deg,#a66cff,#6a4cff)}.s4{background:linear-gradient(135deg,#34d399,#14a3b8)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+@media(max-width:880px){.grid2{grid-template-columns:1fr}}
+.grid2>.card{margin:0}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.sw{width:42px;height:42px;border-radius:12px;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.sw.on{box-shadow:0 0 0 3px var(--p)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chip{background:#f6f8fd;border:2px solid var(--line);border-radius:14px;padding:6px 10px;font-size:1.7rem;cursor:pointer;line-height:1}
+.chip.on{border-color:var(--p);background:#f1edff}
+.chip.t{font-size:1rem;font-weight:700;padding:9px 13px}
+label.l{font-weight:900;display:block;margin-top:6px}
+input.txt{width:100%;background:#f6f8fd;border:2px solid var(--line);border-radius:14px;padding:11px 13px;font-size:1.2rem}
+canvas{max-width:100%;display:block;margin:0 auto}
+.stage{background:#fff7e6;border-radius:22px;padding:12px;text-align:center}
+.a-bounce{animation:a1 .8s ease-in-out infinite}@keyframes a1{50%{transform:translateY(-22px)}}
+.a-spin{animation:a2 2s linear infinite}@keyframes a2{to{transform:rotate(360deg)}}
+.a-pulse{animation:a3 1s ease-in-out infinite}@keyframes a3{50%{transform:scale(1.12)}}
+.a-wiggle{animation:a4 .5s ease-in-out infinite}@keyframes a4{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#fff;border:3px solid var(--p);border-radius:18px;padding:12px 22px;font-weight:700;font-size:1.15rem;display:none;z-index:20;box-shadow:0 10px 30px rgba(80,90,160,.25);text-align:center;max-width:92vw}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.confetti i{position:absolute;top:-30px;font-size:1.8rem;font-style:normal;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.bubble{background:#eef6ff;border-radius:20px;padding:14px 18px;font-size:1.2rem;text-align:center;margin:10px auto;max-width:560px;font-weight:500}
+
+.brand{color:#0b7285}
+.qrow{border:2px solid var(--line);border-radius:18px;padding:12px;margin-bottom:12px;background:#fafbff}
+.qrow .hd{display:flex;justify-content:space-between;align-items:center;font-weight:900;margin-bottom:6px}
+.ansg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ansg label{display:flex;align-items:center;gap:6px;border-radius:12px;padding:6px 8px;color:#fff;font-weight:700}
+.ansg input[type=text]{flex:1;min-width:0;border:0;border-radius:8px;padding:7px;font-size:1rem}
+.c0{background:#e21b3c}.c1{background:#1368ce}.c2{background:#d89e00}.c3{background:#26890c}
+.play{background:#46178f;border-radius:26px;padding:22px;color:#fff;min-height:520px;display:flex;flex-direction:column}
+.play .qq{background:#fff;color:#222;border-radius:16px;padding:22px;font-size:1.8rem;font-weight:900;text-align:center;margin-bottom:14px}
+.play .bar{height:12px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.play .bar>div{height:100%;background:#ffd43b;width:100%;transition:width .1s linear}
+.play .ops{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1}
+.play .op{border:0;border-radius:14px;color:#fff;font-size:1.45rem;font-weight:900;padding:20px;display:flex;align-items:center;gap:12px;text-align:right;box-shadow:0 5px 0 rgba(0,0,0,.25);min-height:100px}
+.play .op .sh{font-size:2rem}
+.play .op.dim{opacity:.35}.play .op.right{outline:6px solid #fff}
+.play .info{display:flex;justify-content:space-between;font-weight:900;font-size:1.2rem;margin-bottom:10px}
+.big{font-size:4rem;text-align:center}
+.seq{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:3rem;margin:16px 0;direction:ltr}
+.seq span{background:#f6f8fd;border-radius:16px;padding:6px 12px}
+.seq .q{background:#fff3bf;border:3px dashed #f59f00}
+.opts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.opts button{font-size:2.6rem;background:#fff;border:3px solid var(--line);border-radius:18px;padding:8px 16px;box-shadow:0 4px 0 #cfd6ea}
+.opts button:hover{border-color:var(--p)}
+.lvl{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
+.lvl span{width:34px;height:34px;border-radius:10px;background:#eef1fa;display:grid;place-items:center;font-weight:900}
+.lvl span.ok{background:#38c172;color:#fff}.lvl span.on{outline:3px solid var(--c)}
+.zb{display:inline-flex;flex-direction:column;align-items:center;cursor:pointer;margin:6px;transition:transform .15s}
+.zb:hover{transform:translateY(-4px)}
+.zb.sel{transform:scale(1.18);filter:drop-shadow(0 0 8px #7c5cff)}
+.cliff{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.bridge{border-radius:20px;padding:16px;text-align:center;font-weight:900;font-size:1.3rem;cursor:pointer;min-height:120px}
+.bA{background:#e7f5ff;border:4px solid #74c0fc}.bB{background:#fff4e6;border:4px solid #ffa94d}
+.home2{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:70px;background:#ebfbee;border-radius:18px;padding:8px;margin-top:12px}
+.lives{font-size:1.6rem;text-align:center}
+.shk{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.share{background:#f1edff;border-radius:16px;padding:12px;margin-top:10px;word-break:break-all;direction:ltr;text-align:left;font-size:.85rem}
+.qrbox{text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="top">
+ <div style="display:flex;align-items:center;gap:10px"><img src="technoda.png" alt="טכנודע"><span class="brand">🔬 זירת החוקרים</span></div>
+ <button class="home" onclick="go('home')">🏠 לזירה הראשית</button>
+ <span class="stick" id="stick"></span>
+</div>
+<div class="wrap">
+<section class="view on" id="v-home">
+ <div class="card hero"><div class="emo">🔬🧠🏆</div><h1>ברוכים הבאים לזירת החוקרים!</h1><p class="lead">בונים חידון משלכם ומשחקים בו עם חברים, ופותרים חידות היגיון כמו חוקרים אמיתיים.</p></div>
+ <div class="hub">
+  <div class="st s1" onclick="go('build')"><div class="ic">✏️</div><h3>בונים חידון</h3><p>כותבים שאלות ותשובות, כמו בקהוט</p></div>
+  <div class="st s2" onclick="startPlay()"><div class="ic">🎮</div><h3>משחקים בחידון</h3><p>שעון מתקתק, צבעים ונקודות על מהירות</p></div>
+  <div class="st s3" onclick="go('seq');seqShow()"><div class="ic">🔢</div><h3>מה הדבר הבא?</h3><p>מוצאים את החוק ומשלימים את הדפוס</p></div>
+  <div class="st s4" onclick="go('zoo');zbNew()"><div class="ic">🌉</div><h3>הגשר הקסום</h3><p>מגלים את החוק הסודי של הגשרים</p></div>
+ </div>
+</section>
+
+<!-- BUILD -->
+<section class="view" id="v-build">
+ <div class="card"><h2>✏️ בונים חידון</h2><p class="lead">כתבו שם לחידון, ואז שאלות. לכל שאלה 4 תשובות, וסמנו בעיגול את התשובה הנכונה ✔. כדאי לכתוב לפחות 5 שאלות.</p>
+  <p class="muted">💡 טיפים לחידון טוב: שאלה קצרה וברורה · רק תשובה אחת נכונה · תשובות שגויות שנשמעות הגיוניות · קצת הומור 😄</p>
+  <label class="l">📛 שם החידון</label><input class="txt" id="qTitle" maxlength="40">
+ </div>
+ <div id="qList"></div>
+ <div class="card" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+  <button class="btn" onclick="addQ()">➕ שאלה חדשה</button>
+  <button class="btn g" onclick="startPlay()">▶️ לשחק בחידון</button>
+  <button class="btn o" onclick="shareQ()">🔗 לשתף עם חבר</button>
+  <button class="btn gh" onclick="loadSample()">📋 חידון לדוגמה</button>
+ </div>
+ <div class="card" id="shareBox" style="display:none"><h3>🔗 שליחה לחבר</h3><p class="lead">העתיקו את הקישור ושלחו לחבר (או סרקו את הקוד). החבר יפתח וישחק בחידון שלכם!</p><div class="share" id="shareUrl"></div><div style="text-align:center;margin-top:8px"><button class="btn sm" onclick="navigator.clipboard.writeText(document.getElementById('shareUrl').textContent);toast('📋 הועתק!')">📋 העתקה</button></div><div class="qrbox"><img id="qrImg" alt="QR" style="max-width:220px"></div></div>
+</section>
+
+<!-- PLAY -->
+<section class="view" id="v-play">
+ <div class="play" id="playBox"></div>
+</section>
+
+<!-- SEQ -->
+<section class="view" id="v-seq">
+ <div class="card" style="text-align:center"><h2>🔢 מה הדבר הבא?</h2><p class="lead">חוקרים מחפשים <b>חוק</b>. הסתכלו על השורה, גלו את החוק ובחרו מה בא במקום סימן השאלה.</p>
+  <div class="lvl" id="seqLvl"></div>
+  <div class="seq" id="seqRow"></div>
+  <div class="opts" id="seqOpts"></div>
+  <div class="bubble" id="seqSay" style="margin-top:14px"></div>
+ </div>
+</section>
+
+<!-- ZOO -->
+<section class="view" id="v-zoo">
+ <div class="card"><h2>🌉 הגשר הקסום</h2><p class="lead">הזומבים הקטנים רוצים להגיע הביתה. יש שני גשרים, ולכל גשר יש <b>חוק סודי</b>: הוא נותן לעבור רק לחלק מהיצורים. בחרו יצור ולחצו על גשר. אם טעיתם, הגשר מקפיץ אותו חזרה ומאבדים ❤️. גלו את החוק!</p>
+  <div class="lives" id="zbLives"></div>
+ </div>
+ <div class="card">
+  <div style="text-align:center" id="zbWait"></div>
+  <div class="cliff"><div class="bridge bA" onclick="zbSend(0)">🌉 גשר כחול<div class="muted" id="zbA" style="font-size:1rem;margin-top:6px"></div></div><div class="bridge bB" onclick="zbSend(1)">🌉 גשר כתום<div class="muted" id="zbB" style="font-size:1rem;margin-top:6px"></div></div></div>
+  <div class="muted" style="text-align:center;margin-top:10px">🏠 הגיעו הביתה:</div><div class="home2" id="zbHome"></div>
+  <div class="bubble" id="zbSay"></div>
+  <div style="text-align:center"><button class="btn gh sm" onclick="zbNew()">↺ חידה חדשה</button></div>
+ </div>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+<div class="confetti" id="conf"></div>
+
+<script>
+const SK="hokPlay1";let S=JSON.parse(localStorage.getItem(SK)||"{}");S.pts=S.pts||0;
+function save(){localStorage.setItem(SK,JSON.stringify(S));document.getElementById("stick").textContent="🏆 "+S.pts+" נקודות"}
+function toast(t,ms){const e=document.getElementById("toast");e.innerHTML=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",ms||2400)}
+function party(){const c=document.getElementById("conf");for(let i=0;i<40;i++){const e=document.createElement("i");e.textContent=["🎉","⭐","🏆","✨"][i%4];e.style.left=Math.random()*100+"vw";e.style.animationDelay=Math.random()*.6+"s";c.appendChild(e);setTimeout(()=>e.remove(),3000)}}
+function go(v){document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));scrollTo(0,0);if(v!=="play")clearInterval(PL.t)}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- QUIZ ---------- */
+const SAMPLE={t:"חידון המחשבים הגדול",q:[
+ {q:"איזה חלק במחשב הוא ה'מוח'?",a:["המעבד","העכבר","המסך","הרמקול"],c:0},
+ {q:"עם מה מקלידים אותיות?",a:["מצלמה","מקלדת","מדפסת","אוזניות"],c:1},
+ {q:"מה עושים עם סיסמה?",a:["מספרים לכל הכיתה","כותבים על הלוח","שומרים בסוד","מפרסמים באינסטגרם"],c:2},
+ {q:"איזה מהם הוא דפדפן אינטרנט?",a:["פאוור פוינט","מחשבון","צייר","כרום"],c:3},
+ {q:"מה זה 'אנימציה'?",a:["תמונות שזזות","שיר עצוב","סוג של מקלדת","משחק כדורגל"],c:0},
+ {q:"קיבלתם הודעה 'זכית באייפון! לחץ כאן'. מה עושים?",a:["לוחצים מהר","שולחים לחברים","לא לוחצים ומספרים להורים","עונים עם הכתובת"],c:2}
+]};
+let Q=S.quiz||JSON.parse(JSON.stringify(SAMPLE));
+function qSave(){S.quiz=Q;save()}
+function renderQ(){
+ document.getElementById("qTitle").value=Q.t;
+ document.getElementById("qList").innerHTML=Q.q.map((x,i)=>`<div class="qrow"><div class="hd"><span>❓ שאלה ${i+1}</span><button class="btn gh sm" onclick="delQ(${i})">🗑️</button></div>
+  <input class="txt" data-i="${i}" data-f="q" value="${esc(x.q)}" placeholder="כתבו כאן את השאלה" maxlength="90">
+  <div class="ansg">${x.a.map((a,j)=>`<label class="c${j}"><input type="radio" name="c${i}" ${x.c===j?"checked":""} data-i="${i}" data-j="${j}" data-f="c"><span>${"▲◆●■"[j]}</span><input type="text" data-i="${i}" data-j="${j}" data-f="a" value="${esc(a)}" placeholder="תשובה ${j+1}" maxlength="50"></label>`).join("")}</div></div>`).join("");
+}
+document.getElementById("qTitle").oninput=e=>{Q.t=e.target.value;qSave()};
+document.getElementById("qList").addEventListener("input",e=>{const t=e.target,i=+t.dataset.i;if(t.dataset.f==="q")Q.q[i].q=t.value;else if(t.dataset.f==="a")Q.q[i].a[+t.dataset.j]=t.value;else if(t.dataset.f==="c")Q.q[i].c=+t.dataset.j;qSave()});
+document.getElementById("qList").addEventListener("change",e=>{const t=e.target;if(t.dataset.f==="c"){Q.q[+t.dataset.i].c=+t.dataset.j;qSave()}});
+function addQ(){if(Q.q.length>=12){toast("מקסימום 12 שאלות");return}Q.q.push({q:"",a:["","","",""],c:0});qSave();renderQ();scrollTo(0,document.body.scrollHeight)}
+function delQ(i){Q.q.splice(i,1);qSave();renderQ()}
+function loadSample(){if(!confirm("להחליף את החידון שלכם בחידון לדוגמה?"))return;Q=JSON.parse(JSON.stringify(SAMPLE));qSave();renderQ()}
+function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function dec(s){return JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))))}
+function shareQ(){const bad=Q.q.findIndex(x=>!x.q.trim()||x.a.filter(a=>a.trim()).length<2||!x.a[x.c].trim());if(bad>=0){toast(`בשאלה ${bad+1} חסרה שאלה או תשובה נכונה`);return}
+ const u=location.href.split("#")[0]+"#q="+enc(Q);document.getElementById("shareUrl").textContent=u;document.getElementById("shareBox").style.display="block";
+ document.getElementById("qrImg").src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(u);}
+/* play */
+const PL={i:0,score:0,t:null,quiz:null,streak:0};
+function startPlay(qz){
+ PL.quiz=qz||Q;const valid=PL.quiz.q.filter(x=>x.q.trim()&&x.a[x.c]&&x.a[x.c].trim());
+ if(!valid.length){toast("אין עדיין שאלות מלאות. כתבו שאלה קודם");go("build");renderQ();return}
+ PL.list=valid;PL.i=0;PL.score=0;PL.streak=0;go("play");
+ document.getElementById("playBox").innerHTML=`<div class="big">🎮</div><h1 style="text-align:center;color:#fff">${esc(PL.quiz.t||"החידון שלי")}</h1><p style="text-align:center;font-size:1.3rem">${valid.length} שאלות · ענו מהר כדי לקבל יותר נקודות!</p><div style="text-align:center;margin-top:20px"><button class="btn o" style="font-size:1.5rem;padding:16px 32px" onclick="plQ()">🚀 מתחילים!</button></div>`;
+}
+function plQ(){
+ const x=PL.list[PL.i],T=20;let left=T*10;
+ document.getElementById("playBox").innerHTML=`<div class="info"><span>שאלה ${PL.i+1} מתוך ${PL.list.length}</span><span>⭐ ${PL.score}</span></div><div class="qq">${esc(x.q)}</div><div class="bar"><div id="plBar"></div></div>
+ <div class="ops">${x.a.map((a,j)=>a.trim()?`<button class="op c${j}" data-j="${j}" onclick="plAns(${j})"><span class="sh">${"▲◆●■"[j]}</span>${esc(a)}</button>`:"").join("")}</div>`;
+ clearInterval(PL.t);PL.t0=Date.now();PL.t=setInterval(()=>{left--;const b=document.getElementById("plBar");if(b)b.style.width=(left/(T*10)*100)+"%";if(left<=0){clearInterval(PL.t);plAns(-1)}},100);
+}
+function plAns(j){
+ clearInterval(PL.t);const x=PL.list[PL.i],ok=j===x.c;const sec=(Date.now()-PL.t0)/1000;
+ let pts=0;if(ok){PL.streak++;pts=Math.round(1000*(1-sec/40))+(PL.streak>1?100:0);PL.score+=pts}else PL.streak=0;
+ document.querySelectorAll(".op").forEach(b=>{const k=+b.dataset.j;b.disabled=true;if(k===x.c)b.classList.add("right");else b.classList.add("dim")});
+ const box=document.getElementById("playBox");box.insertAdjacentHTML("beforeend",`<div style="text-align:center;margin-top:16px;font-size:1.6rem;font-weight:900">${ok?"✅ נכון! +"+pts+(PL.streak>1?" 🔥 רצף "+PL.streak:""):j<0?"⏰ נגמר הזמן":"❌ לא נכון"}</div><div style="text-align:center;margin-top:10px"><button class="btn o" onclick="plNext()">${PL.i<PL.list.length-1?"לשאלה הבאה ←":"🏁 לתוצאות"}</button></div>`);
+}
+function plNext(){PL.i++;if(PL.i<PL.list.length){plQ();return}
+ S.pts+=Math.round(PL.score/100);save();party();
+ document.getElementById("playBox").innerHTML=`<div class="big">🏆</div><h1 style="text-align:center;color:#fff">כל הכבוד!</h1><p style="text-align:center;font-size:2rem;font-weight:900">${PL.score} נקודות</p><div style="text-align:center;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn o" onclick="startPlay(PL.quiz)">↺ שוב</button><button class="btn g" onclick="go('build');renderQ()">✏️ לבנות חידון</button><button class="btn gh" onclick="go('home')">🏠 לזירה</button></div>`;}
+
+/* ---------- SEQUENCES ---------- */
+const SEQ=[
+ {r:["🔴","🔵","🔴","🔵","🔴"],a:"🔵",o:["🔴","🔵","🟢"],why:"אדום, כחול, אדום, כחול… החוק: מתחלפים!"},
+ {r:["🐶","🐶","🐱","🐶","🐶"],a:"🐱",o:["🐶","🐱","🐭"],why:"שני כלבים ואז חתול, וחוזר חלילה."},
+ {r:["1","2","3","4","5"],a:"6",o:["5","6","7"],why:"כל פעם מוסיפים 1."},
+ {r:["🌑","🌓","🌕","🌗","🌑"],a:"🌓",o:["🌕","🌓","🌑"],why:"שלבי הירח חוזרים במעגל."},
+ {r:["2","4","6","8"],a:"10",o:["9","10","12"],why:"קופצים כל פעם ב־2."},
+ {r:["🔺","🔺🔺","🔺🔺🔺"],a:"🔺🔺🔺🔺",o:["🔺🔺","🔺🔺🔺🔺","🔺"],why:"כל פעם מוסיפים משולש אחד."},
+ {r:["🍎","🍌","🍇","🍎","🍌"],a:"🍇",o:["🍎","🍇","🍌"],why:"חזרה של שלושה: תפוח, בננה, ענבים."},
+ {r:["⬆️","➡️","⬇️","⬅️","⬆️"],a:"➡️",o:["⬅️","➡️","⬇️"],why:"החץ מסתובב עם כיוון השעון."},
+ {r:["1","3","6","10"],a:"15",o:["13","14","15"],why:"מוסיפים 2, אחר כך 3, אחר כך 4… עכשיו 5!"},
+ {r:["🟥🟦","🟦🟥","🟥🟦","🟦🟥"],a:"🟥🟦",o:["🟥🟥","🟥🟦","🟦🟥"],why:"הזוג מתהפך כל פעם."}
+];
+S.seq=S.seq||[];let si=0;
+function seqShow(){if(S.seq.length<SEQ.length)si=SEQ.findIndex((_,i)=>!S.seq.includes(i));const x=SEQ[si];
+ document.getElementById("seqLvl").innerHTML=SEQ.map((_,i)=>`<span class="${S.seq.includes(i)?"ok":""} ${i===si?"on":""}" onclick="si=${i};seqRender()" style="cursor:pointer">${i+1}</span>`).join("");seqRender()}
+function seqRender(){const x=SEQ[si];document.getElementById("seqLvl").querySelectorAll("span").forEach((s,i)=>s.classList.toggle("on",i===si));
+ document.getElementById("seqRow").innerHTML=x.r.map(v=>`<span>${v}</span>`).join("")+`<span class="q">❓</span>`;
+ document.getElementById("seqOpts").innerHTML=x.o.map(v=>`<button onclick="seqPick(this,'${v}')">${v}</button>`).join("");
+ document.getElementById("seqSay").textContent="מה החוק? 🤔"}
+function seqPick(b,v){const x=SEQ[si];if(v===x.a){if(!S.seq.includes(si)){S.seq.push(si);S.pts+=10;save()}document.getElementById("seqRow").lastChild.textContent=v;document.getElementById("seqSay").innerHTML="✅ "+x.why;toast("+10 🏆");
+  setTimeout(()=>{if(S.seq.length===SEQ.length){party();document.getElementById("seqSay").innerHTML="🏆 פתרתם את כל 10 החידות! אתם חוקרי דפוסים"}else seqShow()},1800)}
+ else{b.classList.add("shk");setTimeout(()=>b.classList.remove("shk"),400);document.getElementById("seqSay").textContent="❌ לא בדיוק… חפשו מה חוזר על עצמו"}}
+
+/* ---------- ZOOMBINI BRIDGE ---------- */
+const COL=["#ff6b6b","#4dabf7","#69db7c","#ffd43b"],COLN=["אדום","כחול","ירוק","צהוב"];
+const EYES=["👀","👁️","🕶️"],EYEN=["שתי עיניים","עין אחת","משקפיים"];
+const FEET=["🛼","👟","🦶"],FEETN=["גלגיליות","נעליים","רגליים יחפות"];
+const RULES=[
+ {f:z=>z.c===1||z.c===2,t:"הגשר הכחול נותן לעבור רק ליצורים כחולים וירוקים"},
+ {f:z=>z.e===2,t:"הגשר הכחול נותן לעבור רק ליצורים עם משקפיים"},
+ {f:z=>z.ft!==1,t:"הגשר הכחול לא נותן לעבור ליצורים עם נעליים"},
+ {f:z=>z.c===0,t:"הגשר הכחול נותן לעבור רק לאדומים"},
+ {f:z=>z.ft===0||z.e===1,t:"הגשר הכחול נותן לעבור ליצורים עם גלגיליות או עם עין אחת"}
+];
+let ZB={};
+function zbNew(){const rule=Math.floor(Math.random()*RULES.length);const crew=[];for(let i=0;i<10;i++)crew.push({c:Math.floor(Math.random()*4),e:Math.floor(Math.random()*3),ft:Math.floor(Math.random()*3),id:i});
+ if(crew.every(z=>RULES[rule].f(z))||crew.every(z=>!RULES[rule].f(z))){crew[0].c=(crew[0].c+1)%4;crew[1].e=(crew[1].e+1)%3}
+ ZB={rule,crew,sel:null,lives:6,home:[],a:[],b:[]};zbRender();document.getElementById("zbSay").textContent="בחרו יצור ושלחו אותו לגשר. מה החוק? 🕵️"}
+function zbHTML(z){return `<div class="zb ${ZB.sel===z.id?"sel":""}" onclick="ZB.sel=${z.id};zbRender()" title="${COLN[z.c]}, ${EYEN[z.e]}, ${FEETN[z.ft]}"><svg width="62" height="62" viewBox="0 0 60 60"><circle cx="30" cy="28" r="22" fill="${COL[z.c]}" stroke="#333" stroke-width="2"/><text x="30" y="32" font-size="22" text-anchor="middle">${EYES[z.e]}</text></svg><span style="font-size:1.3rem;margin-top:-6px">${FEET[z.ft]}</span></div>`}
+function zbRender(){
+ document.getElementById("zbLives").textContent="❤️".repeat(ZB.lives)+"🤍".repeat(Math.max(0,6-ZB.lives));
+ const wait=ZB.crew.filter(z=>!ZB.home.includes(z.id));
+ document.getElementById("zbWait").innerHTML=wait.length?wait.map(zbHTML).join(""):"";
+ document.getElementById("zbHome").innerHTML=ZB.crew.filter(z=>ZB.home.includes(z.id)).map(z=>zbHTML(z).replace("onclick","data-x")).join("");
+ document.getElementById("zbA").innerHTML=ZB.a.length?"עברו: "+ZB.a.map(i=>COLN[ZB.crew[i].c]).length+" יצורים":"";
+ document.getElementById("zbB").innerHTML=ZB.b.length?"עברו: "+ZB.b.length+" יצורים":"";
+}
+function zbSend(br){
+ if(ZB.lives<=0)return;if(ZB.sel===null){toast("קודם בחרו יצור 👆");return}
+ const z=ZB.crew[ZB.sel],okA=RULES[ZB.rule].f(z),ok=br===0?okA:!okA;
+ if(ok){ZB.home.push(z.id);(br===0?ZB.a:ZB.b).push(z.id);ZB.sel=null;document.getElementById("zbSay").textContent="✅ עבר! מה משותף ליצורים שעברו בכל גשר?";
+  if(ZB.home.length===ZB.crew.length){S.pts+=20;save();party();document.getElementById("zbSay").innerHTML="🏆 כולם הגיעו הביתה! החוק היה: <b>"+RULES[ZB.rule].t+"</b>"}}
+ else{ZB.lives--;document.querySelectorAll(".bridge")[br].classList.add("shk");setTimeout(()=>document.querySelectorAll(".bridge")[br].classList.remove("shk"),400);
+  document.getElementById("zbSay").textContent=ZB.lives>0?"💥 בום! הגשר הקפיץ אותו חזרה. נסו את הגשר השני":"😵 נגמרו הלבבות. החוק היה: "+RULES[ZB.rule].t+". נסו חידה חדשה!"}
+ zbRender();
+}
+
+/* init */
+save();renderQ();
+const h=location.hash.match(/^#q=(.+)$/);if(h){try{startPlay(dec(h[1]))}catch(e){toast("הקישור לחידון שבור")}}
+</script>
+</body>
+</html>

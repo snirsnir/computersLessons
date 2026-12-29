@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לונה פארק המחשבים – נחשפים</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24304f;--muted:#6b7794;--line:#e3e8f5;--p:#7c5cff;--c:#14b8d4;--g:#2fb344;--bad:#f03e3e;--o:#ff922b}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Rubik",Arial,sans-serif;color:var(--ink);min-height:100vh;background:linear-gradient(180deg,#fff1d6 0%,#e3f6ff 55%,#f3ecff 100%);background-attachment:fixed}
+button{font-family:inherit;cursor:pointer}input,select{font-family:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;background:rgba(255,255,255,.92);box-shadow:0 4px 18px rgba(80,90,160,.12);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.top img{height:28px}.brand{font-weight:900;font-size:1.3rem;color:#f76707}
+.home{background:#fff3e0;border:0;border-radius:999px;padding:8px 16px;font-weight:900;font-size:1rem;box-shadow:0 3px 0 #f2c48a}
+.stick{font-weight:900;background:linear-gradient(90deg,#ffb703,#fb8500);color:#fff;border-radius:999px;padding:7px 16px;box-shadow:0 3px 0 #d46f00}
+.wrap{max-width:1150px;margin:0 auto;padding:22px 16px 60px}
+.view{display:none}.view.on{display:block;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card{background:#fff;border-radius:26px;padding:20px 22px;margin-bottom:18px;box-shadow:0 8px 28px rgba(80,90,160,.12)}
+h1,h2,h3{margin:.1em 0 .45em;color:#1f2a4d}h1{font-size:2.1rem}h2{font-size:1.6rem}
+.lead{font-size:1.15rem;line-height:1.7}
+.muted{color:var(--muted)}
+.btn{background:var(--p);border:0;border-radius:16px;color:#fff;font-weight:900;padding:11px 18px;font-size:1.05rem;box-shadow:0 4px 0 #5b3fd6;transition:transform .1s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #5b3fd6}
+.btn.g{background:#38c172;box-shadow:0 4px 0 #2b8a3e}.btn.o{background:#ff922b;box-shadow:0 4px 0 #d9480f}.btn.gh{background:#eef1fa;color:var(--ink);box-shadow:0 4px 0 #cfd6ea}
+.btn.sm{padding:7px 12px;font-size:.95rem}
+.say{background:#eef1fa;border:0;border-radius:50%;width:40px;height:40px;font-size:1.2rem;vertical-align:middle;margin-inline-start:6px}
+.hero{text-align:center}.hero .emo{font-size:4rem;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.st{border-radius:26px;padding:24px 16px;text-align:center;cursor:pointer;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.12);transition:transform .18s;position:relative}
+.st:hover{transform:translateY(-6px) rotate(-1deg)}
+.st .ic{font-size:3.6rem}.st h3{color:#fff;font-size:1.45rem;margin:.3em 0}.st p{margin:0;font-size:1rem;opacity:.95}
+.st .done{position:absolute;top:10px;left:12px;font-size:1.8rem}
+.s1{background:linear-gradient(135deg,#ff9a3c,#ff5e62)}.s2{background:linear-gradient(135deg,#3cc9f5,#3a7bf7)}.s3{background:linear-gradient(135deg,#a66cff,#6a4cff)}.s4{background:linear-gradient(135deg,#34d399,#14a3b8)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+@media(max-width:880px){.grid2{grid-template-columns:1fr}}
+.grid2>.card{margin:0}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.sw{width:42px;height:42px;border-radius:12px;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.sw.on{box-shadow:0 0 0 3px var(--p)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chip{background:#f6f8fd;border:2px solid var(--line);border-radius:14px;padding:6px 10px;font-size:1.7rem;cursor:pointer;line-height:1}
+.chip.on{border-color:var(--p);background:#f1edff}
+.chip.t{font-size:1rem;font-weight:700;padding:9px 13px}
+label.l{font-weight:900;display:block;margin-top:6px}
+input.txt{width:100%;background:#f6f8fd;border:2px solid var(--line);border-radius:14px;padding:11px 13px;font-size:1.2rem}
+canvas{max-width:100%;display:block;margin:0 auto}
+.stage{background:#fff7e6;border-radius:22px;padding:12px;text-align:center}
+.a-bounce{animation:a1 .8s ease-in-out infinite}@keyframes a1{50%{transform:translateY(-22px)}}
+.a-spin{animation:a2 2s linear infinite}@keyframes a2{to{transform:rotate(360deg)}}
+.a-pulse{animation:a3 1s ease-in-out infinite}@keyframes a3{50%{transform:scale(1.12)}}
+.a-wiggle{animation:a4 .5s ease-in-out infinite}@keyframes a4{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+/* robot */
+.robot{font-size:5rem;text-align:center;line-height:1}
+.robot.think{animation:a4 .4s infinite}
+.bubble{background:#eef6ff;border-radius:20px;padding:14px 18px;font-size:1.25rem;text-align:center;margin:10px auto;max-width:480px;font-weight:500}
+.item{font-size:5.5rem;text-align:center;margin:8px 0;cursor:grab;user-select:none;touch-action:none}
+.baskets{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.bk{border-radius:22px;padding:14px;text-align:center;font-size:1.4rem;font-weight:900;min-height:130px;border:4px dashed}
+.bk.food{background:#fff4e6;border-color:#ffa94d;color:#d9480f}.bk.toy{background:#e7f5ff;border-color:#74c0fc;color:#1864ab}
+.bk .got{font-size:1.7rem;margin-top:6px;line-height:1.3;word-break:break-all}
+.bk.over{filter:brightness(.95);transform:scale(1.03)}
+.meter{height:22px;border-radius:999px;background:#eef1fa;overflow:hidden;margin:8px 0}
+.meter>div{height:100%;background:linear-gradient(90deg,#ffd43b,#51cf66);width:0;transition:width .4s}
+.res{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.res span{font-size:2.2rem;background:#f6f8fd;border-radius:14px;padding:6px 8px;position:relative}
+.res span b{position:absolute;bottom:-6px;left:-6px;font-size:1.1rem}
+/* game */
+.gboard{display:grid;gap:3px;background:#c3e6cb;padding:6px;border-radius:16px;margin:0 auto;width:max-content;max-width:100%;touch-action:none}
+.cell{width:52px;height:52px;background:#ebfbee;border-radius:9px;display:grid;place-items:center;font-size:1.9rem;cursor:pointer;user-select:none}
+@media(max-width:700px){.cell{width:34px;height:34px;font-size:1.3rem}}
+.cell:hover{background:#d3f9d8}
+.pad{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center;margin-top:12px;direction:ltr}
+.pad button{height:58px;border-radius:16px;border:0;background:#eef1fa;font-size:1.6rem;box-shadow:0 3px 0 #cfd6ea}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#fff;border:3px solid var(--p);border-radius:18px;padding:12px 22px;font-weight:700;font-size:1.15rem;display:none;z-index:20;box-shadow:0 10px 30px rgba(80,90,160,.25);text-align:center;max-width:92vw}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.confetti i{position:absolute;top:-30px;font-size:1.8rem;font-style:normal;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+</head>
+<body>
+<div class="top">
+ <div style="display:flex;align-items:center;gap:10px"><img src="technoda.png" alt="טכנודע"><span class="brand">🎡 לונה פארק המחשבים</span></div>
+ <button class="home" onclick="go('home')">🏠 לכל המתקנים</button>
+ <span class="stick" id="stick"></span>
+</div>
+<div class="wrap">
+
+<section class="view on" id="v-home">
+ <div class="card hero">
+  <div class="emo">🎡🎠🎢</div>
+  <h1>ברוכים הבאים ללונה פארק! <button class="say" onclick="speak('ברוכים הבאים ללונה פארק! בחרו מתקן ובואו נשחק')">🔊</button></h1>
+  <p class="lead">בחרו מתקן. בכל מתקן שתסיימו תקבלו מדבקה ⭐</p>
+ </div>
+ <div class="hub">
+  <div class="st s1" onclick="go('logo')"><span class="done" id="d-logo"></span><div class="ic">🎨</div><h3>הלוגו שלי</h3><p>מעצבים לוגו לעסק החלומי ומזיזים אותו</p></div>
+  <div class="st s2" onclick="go('robot')"><span class="done" id="d-robot"></span><div class="ic">🤖</div><h3>מלמדים את הרובוט</h3><p>מלמדים רובוט להבדיל בין אוכל לצעצוע</p></div>
+  <div class="st s3" onclick="go('purim')"><span class="done" id="d-purim"></span><div class="ic">🎭</div><h3>מתחפשים לפורים</h3><p>מלבישים דמות בתחפושת ומדפיסים</p></div>
+  <div class="st s4" onclick="go('game')"><span class="done" id="d-game"></span><div class="ic">🎮</div><h3>בונים משחק</h3><p>בונים מבוך עם כוכבים ומפלצות ומשחקים</p></div>
+ </div>
+</section>
+
+<!-- LOGO -->
+<section class="view" id="v-logo">
+ <div class="card"><h2>🎨 הלוגו שלי <button class="say" onclick="speak('בחרו צורה, צבע וציור, וכתבו את שם העסק שלכם')">🔊</button></h2>
+  <p class="lead">איזה עסק הייתם פותחים? בחרו צורה, צבע וסמל, וכתבו את השם.</p></div>
+ <div class="grid2">
+  <div class="card">
+   <label class="l">1️⃣ שם העסק</label><input class="txt" id="lgName" maxlength="18" value="הגלידה של נועה">
+   <label class="l">2️⃣ צורה</label><div class="chips" id="lgShape"></div>
+   <label class="l">3️⃣ צבע רקע</label><div class="pal" id="lgBg"></div>
+   <label class="l">4️⃣ סמל</label><div class="chips" id="lgIcon"></div>
+   <label class="l">5️⃣ צבע הכתב</label><div class="pal" id="lgTx"></div>
+  </div>
+  <div class="card">
+   <div class="stage"><canvas id="lgC" width="420" height="420"></canvas></div>
+   <label class="l" style="margin-top:12px">6️⃣ אנימציה ללוגו</label><div class="chips" id="lgAnim"></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px"><button class="btn g" onclick="saveLogo()">💾 שמירת הלוגו</button><button class="btn gh" onclick="window.print()">🖨️ הדפסה</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- ROBOT -->
+<section class="view" id="v-robot">
+ <div class="card"><h2>🤖 מלמדים את הרובוט <button class="say" onclick="speak('הרובוט לא יודע כלום. גררו כל תמונה לסל הנכון כדי ללמד אותו. אחר כך הרובוט ינסה לנחש לבד')">🔊</button></h2>
+  <p class="lead">הרובוט עוד לא יודע כלום! גררו כל תמונה לסל הנכון כדי <b>ללמד</b> אותו. אחר כך הוא ינסה לנחש לבד. ככה לומדת בינה מלאכותית: מהרבה דוגמאות.</p></div>
+ <div class="grid2">
+  <div class="card">
+   <div class="robot" id="rbFace">🤖</div>
+   <div class="bubble" id="rbSay">שלום! אני רובי. למדו אותי מה זה אוכל ומה זה צעצוע 🙏</div>
+   <div class="item" id="rbItem"></div>
+   <div class="baskets"><div class="bk food" data-b="food">🍽️ אוכל<div class="got" id="gFood"></div></div><div class="bk toy" data-b="toy">🧸 צעצוע<div class="got" id="gToy"></div></div></div>
+  </div>
+  <div class="card">
+   <h3>🧠 כמה הרובוט למד?</h3>
+   <div class="meter"><div id="rbMeter"></div></div>
+   <div class="muted" id="rbCount"></div>
+   <div style="text-align:center;margin:12px 0"><button class="btn o" id="rbTest" onclick="rbExam()">📝 מבחן לרובוט!</button></div>
+   <div class="bubble" id="rbExamSay" style="display:none"></div>
+   <div class="res" id="rbRes"></div>
+   <p class="muted" style="margin-top:12px">💡 נסו ללמד את הרובוט רק 2 דוגמאות ולעשות מבחן. אחר כך למדו עוד הרבה ובדקו שוב. ואם תלמדו אותו <b>לא נכון</b>? הוא יטעה! גם בינה מלאכותית טועה כשמלמדים אותה לא נכון.</p>
+   <button class="btn gh sm" onclick="rbReset()">↺ רובוט חדש</button>
+  </div>
+ </div>
+</section>
+
+<!-- PURIM -->
+<section class="view" id="v-purim">
+ <div class="card"><h2>🎭 מתחפשים לפורים <button class="say" onclick="speak('בחרו דמות, ואז לחצו על תחפושות וגררו אותן למקום')">🔊</button></h2>
+  <p class="lead">בחרו דמות, לחצו על אביזרים וגררו אותם למקום. אפשר להגדיל ולהקטין!</p></div>
+ <div class="grid2">
+  <div class="card">
+   <div class="stage" style="background:none;padding:0"><canvas id="pmC" width="520" height="560" style="border-radius:20px;touch-action:none;cursor:grab"></canvas></div>
+  </div>
+  <div class="card">
+   <label class="l">🧒 הדמות</label><div class="chips" id="pmBase"></div>
+   <label class="l">🎩 אביזרים (לחיצה מוסיפה)</label><div class="chips" id="pmAcc"></div>
+   <label class="l">🎨 רקע</label><div class="pal" id="pmBg"></div>
+   <label class="l">✏️ האביזר שנבחר</label>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" onclick="pmSize(1.15)">➕ להגדיל</button><button class="btn sm" onclick="pmSize(.87)">➖ להקטין</button><button class="btn sm o" onclick="pmDel()">🗑️ למחוק</button></div>
+   <label class="l">📝 כיתוב</label><input class="txt" id="pmText" maxlength="22" value="פורים שמח!">
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn g" onclick="pmSave()">💾 שמירה</button><button class="btn gh" onclick="window.print()">🖨️ הדפסה</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- GAME -->
+<section class="view" id="v-game">
+ <div class="card"><h2>🎮 בונים משחק <button class="say" onclick="speak('בחרו כלי ולחצו על הלוח כדי לבנות מבוך. אחר כך לחצו שחקו')">🔊</button></h2>
+  <p class="lead">כל משחק בנוי מ־<b>עולם</b>, <b>דמויות</b> ו<b>חוקים</b>. בנו מבוך: אספו את כל הכוכבים והגיעו לדגל, בלי לפגוש מפלצת!</p></div>
+ <div class="grid2">
+  <div class="card">
+   <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px" id="gmTools"></div>
+   <div class="gboard" id="gmBoard"></div>
+  </div>
+  <div class="card" style="text-align:center">
+   <div style="font-size:3rem" id="gmState">🛠️</div>
+   <div class="bubble" id="gmSay">מצב בנייה: בחרו כלי ולחצו על הלוח</div>
+   <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn g" id="gmPlay" onclick="gmToggle()">▶️ שחקו!</button><button class="btn gh" onclick="gmLoad(0)">🗺️ מבוך לדוגמה</button><button class="btn gh" onclick="gmClear()">🧽 לוח ריק</button></div>
+   <div class="pad" id="gmPad"><span></span><button data-d="u">⬆️</button><span></span><button data-d="l">⬅️</button><button data-d="d">⬇️</button><button data-d="r">➡️</button></div>
+   <p class="muted">אפשר לשחק גם עם החצים במקלדת ⌨️</p>
+   <div class="muted" id="gmRules"></div>
+  </div>
+ </div>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+<div class="confetti" id="conf"></div>
+
+<script>
+const SK="nichFun1";let S=JSON.parse(localStorage.getItem(SK)||"{}");S.done=S.done||{};
+function save(){localStorage.setItem(SK,JSON.stringify(S));stickers()}
+function done(k){if(!S.done[k]){S.done[k]=1;save();party();toast("⭐ קיבלתם מדבקה!")}}
+function stickers(){const n=Object.keys(S.done).length;document.getElementById("stick").textContent="⭐ "+n+" מתוך 4";["logo","robot","purim","game"].forEach(k=>document.getElementById("d-"+k).textContent=S.done[k]?"⭐":"")}
+function toast(t,ms){const e=document.getElementById("toast");e.innerHTML=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",ms||2400)}
+function party(){const c=document.getElementById("conf");for(let i=0;i<40;i++){const e=document.createElement("i");e.textContent=["🎉","⭐","🎈","✨","🍬"][i%5];e.style.left=Math.random()*100+"vw";e.style.animationDelay=Math.random()*.6+"s";c.appendChild(e);setTimeout(()=>e.remove(),3000)}}
+function go(v){document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));history.replaceState(null,"","#"+v);scrollTo(0,0)}
+let heVoice=null;function loadV(){heVoice=speechSynthesis.getVoices().find(v=>/he|iw/i.test(v.lang))||null;document.querySelectorAll(".say").forEach(b=>b.style.display=heVoice?"":"none")}
+if("speechSynthesis" in window){speechSynthesis.onvoiceschanged=loadV;loadV()}
+function speak(t){if(!heVoice)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=heVoice;u.lang=heVoice.lang;u.rate=.92;speechSynthesis.speak(u)}
+const COLORS=["#ff6b6b","#ffa94d","#ffd43b","#69db7c","#4dabf7","#9775fa","#f783ac","#ffffff","#212529","#8d6e63"];
+function palette(id,cur,cb){const el=document.getElementById(id);el.innerHTML=COLORS.map(c=>`<span class="sw ${c===cur?"on":""}" style="background:${c}" data-c="${c}"></span>`).join("");el.onclick=e=>{const s=e.target.closest(".sw");if(!s)return;el.querySelectorAll(".sw").forEach(x=>x.classList.toggle("on",x===s));cb(s.dataset.c)}}
+function chips(id,items,cur,cb,txt){const el=document.getElementById(id);el.innerHTML=items.map(([k,v])=>`<span class="chip ${txt?"t":""} ${k===cur?"on":""}" data-k="${k}">${v}</span>`).join("");el.onclick=e=>{const s=e.target.closest(".chip");if(!s)return;el.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===s));cb(s.dataset.k)}}
+
+/* ---------- LOGO ---------- */
+const LG=Object.assign({shape:"circle",bg:"#ffa94d",icon:"🍦",tx:"#212529",anim:"none"},S.logo||{});
+chips("lgShape",[["circle","⚪ עיגול"],["square","🟦 ריבוע"],["star","⭐ כוכב"],["shield","🛡️ מגן"],["heart","💗 לב"]],LG.shape,k=>{LG.shape=k;drawLogo()},true);
+palette("lgBg",LG.bg,c=>{LG.bg=c;drawLogo()});palette("lgTx",LG.tx,c=>{LG.tx=c;drawLogo()});
+chips("lgIcon",["🍦","🍕","⚽","🎮","🐶","🎨","📚","🚀","🎂","🌸","🎵","🦄","🍔","🚗","🏰","🦖","💎","🌈","👗","🎬"].map(x=>[x,x]),LG.icon,k=>{LG.icon=k;drawLogo()});
+chips("lgAnim",[["none","🚫 בלי"],["a-bounce","⬆️ קפיצה"],["a-spin","🔄 סיבוב"],["a-pulse","💓 דופק"],["a-wiggle","〰️ ריקוד"]],LG.anim,k=>{LG.anim=k;drawLogo();done("logo")},true);
+document.getElementById("lgName").oninput=drawLogo;
+function shapePath(x,ctx,cx,cy,r){ctx.beginPath();
+ if(x==="circle")ctx.arc(cx,cy,r,0,7);
+ else if(x==="square"){const s=r*1.75,rr=40;ctx.roundRect(cx-s/2,cy-s/2,s,s,rr)}
+ else if(x==="star"){for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.55:r*1.05;ctx.lineTo(cx+q*Math.cos(a),cy+q*Math.sin(a))}ctx.closePath()}
+ else if(x==="shield"){ctx.moveTo(cx-r,cy-r*.9);ctx.lineTo(cx+r,cy-r*.9);ctx.lineTo(cx+r,cy);ctx.quadraticCurveTo(cx+r,cy+r*.7,cx,cy+r*1.05);ctx.quadraticCurveTo(cx-r,cy+r*.7,cx-r,cy);ctx.closePath()}
+ else if(x==="heart"){ctx.moveTo(cx,cy+r);ctx.bezierCurveTo(cx-r*1.6,cy-r*.1,cx-r*.7,cy-r*1.3,cx,cy-r*.45);ctx.bezierCurveTo(cx+r*.7,cy-r*1.3,cx+r*1.6,cy-r*.1,cx,cy+r)}
+}
+function drawLogo(){
+ const c=document.getElementById("lgC"),x=c.getContext("2d");x.clearRect(0,0,420,420);
+ x.save();x.shadowColor="rgba(0,0,0,.2)";x.shadowBlur=18;x.shadowOffsetY=8;shapePath(LG.shape,x,210,185,150);x.fillStyle=LG.bg;x.fill();x.restore();
+ shapePath(LG.shape,x,210,185,150);x.lineWidth=8;x.strokeStyle="rgba(255,255,255,.8)";x.stroke();
+ x.font="130px serif";x.textAlign="center";x.textBaseline="middle";x.fillText(LG.icon,210,175);
+ const n=document.getElementById("lgName").value;x.direction="rtl";x.font="900 40px Rubik, Arial";x.lineWidth=8;x.strokeStyle=LG.tx==="#ffffff"?"#212529":"#fff";x.strokeText(n,210,375);x.fillStyle=LG.tx;x.fillText(n,210,375);
+ c.className=LG.anim==="none"?"":LG.anim;S.logo=LG;save();
+}
+function saveLogo(){const a=document.createElement("a");a.download="הלוגו שלי.png";a.href=document.getElementById("lgC").toDataURL();a.click();done("logo");toast("💾 הלוגו נשמר בתיקיית ההורדות")}
+
+/* ---------- ROBOT ---------- */
+// features: [red, yellow, green, brown, round, soft, grows, factory, plays]
+const ITEMS=[
+ ["🍎","food",[1,0,0,0,1,0,1,0,0]],["🍌","food",[0,1,0,0,0,1,1,0,0]],["🍉","food",[1,0,1,0,1,0,1,0,0]],["🍇","food",[0,0,1,0,1,1,1,0,0]],["🥕","food",[1,1,0,0,0,0,1,0,0]],["🍓","food",[1,0,0,0,1,1,1,0,0]],["🥦","food",[0,0,1,0,0,0,1,0,0]],["🍊","food",[1,1,0,0,1,0,1,0,0]],
+ ["🍕","food",[1,1,0,0,1,1,0,1,0]],["🍪","food",[0,0,0,1,1,0,0,1,0]],["🍩","food",[1,0,0,1,1,1,0,1,0]],["🧀","food",[0,1,0,0,0,1,0,1,0]],["🍔","food",[0,0,0,1,1,1,0,1,0]],["🌽","food",[0,1,1,0,0,0,1,0,0]],
+ ["⚽","toy",[0,0,0,0,1,0,0,1,1]],["🧸","toy",[0,0,0,1,0,1,0,1,1]],["🪀","toy",[1,0,0,0,1,0,0,1,1]],["🎲","toy",[1,0,0,0,0,0,0,1,1]],["🧩","toy",[0,0,1,0,0,0,0,1,1]],["🚗","toy",[1,0,0,0,0,0,0,1,1]],
+ ["🏀","toy",[1,1,0,1,1,0,0,1,1]],["🎈","toy",[1,0,0,0,1,1,0,1,1]],["🪁","toy",[1,1,0,0,0,0,0,1,1]],["🎮","toy",[0,0,0,0,0,0,0,1,1]],["🪆","toy",[1,1,0,0,1,0,0,1,1]],["🛴","toy",[0,0,1,0,0,0,0,1,1]],["🥎","toy",[0,1,1,0,1,1,0,1,1]],["🎾","toy",[0,1,1,0,1,1,0,1,1]]
+];
+let RB=S.rb||{taught:[]};let rbCur=null;
+function rbNext(){const left=ITEMS.map((_,i)=>i).filter(i=>!RB.taught.some(t=>t[0]===i));rbCur=left.length?left[Math.floor(Math.random()*left.length)]:null;const el=document.getElementById("rbItem");el.textContent=rbCur===null?"🎉":ITEMS[rbCur][0];if(rbCur===null)document.getElementById("rbSay").textContent="לימדתם אותי הכל! עכשיו תנו לי מבחן 📝"}
+function rbRender(){
+ document.getElementById("gFood").textContent=RB.taught.filter(t=>t[1]==="food").map(t=>ITEMS[t[0]][0]).join("");
+ document.getElementById("gToy").textContent=RB.taught.filter(t=>t[1]==="toy").map(t=>ITEMS[t[0]][0]).join("");
+ const n=RB.taught.length;document.getElementById("rbMeter").style.width=Math.min(100,n*100/14)+"%";
+ document.getElementById("rbCount").textContent=`הרובוט ראה ${n} דוגמאות`;S.rb=RB;save();
+}
+function rbTeach(b){if(rbCur===null)return;RB.taught.push([rbCur,b]);const f=document.getElementById("rbFace");f.textContent="🤖💡";setTimeout(()=>f.textContent="🤖",600);
+ const sayings=["אהה! הבנתי 🤓","תודה! אני לומד…","מעניין! 🧐","רשמתי לעצמי ✍️","עוד! עוד! 😃"];document.getElementById("rbSay").textContent=sayings[RB.taught.length%5];rbRender();rbNext()}
+function dist(a,b){return a.reduce((s,v,i)=>s+(v-b[i])**2,0)}
+function rbGuess(i){if(!RB.taught.length)return Math.random()<.5?"food":"toy";let best=null,bd=1e9;RB.taught.forEach(([j,lab])=>{const d=dist(ITEMS[i][2],ITEMS[j][2])+Math.random()*.01;if(d<bd){bd=d;best=lab}});return best}
+function rbExam(){
+ const pool=ITEMS.map((_,i)=>i).filter(i=>!RB.taught.some(t=>t[0]===i));const test=(pool.length>=6?pool:ITEMS.map((_,i)=>i)).sort(()=>Math.random()-.5).slice(0,8);
+ const f=document.getElementById("rbFace");f.classList.add("think");const say=document.getElementById("rbExamSay");say.style.display="block";say.textContent="🤔 חושב...";
+ setTimeout(()=>{f.classList.remove("think");let ok=0;document.getElementById("rbRes").innerHTML=test.map(i=>{const g=rbGuess(i),r=g===ITEMS[i][1];if(r)ok++;return`<span title="${g==="food"?"אוכל":"צעצוע"}">${ITEMS[i][0]}<b>${r?"✅":"❌"}</b></span>`}).join("");
+  say.textContent=ok>=7?`🏆 צדקתי ב־${ok} מתוך 8! לימדתם אותי מצוין!`:ok>=5?`😊 צדקתי ב־${ok} מתוך 8. למדו אותי עוד ואהיה חכם יותר!`:`😵 צדקתי רק ב־${ok} מתוך 8... אני צריך עוד דוגמאות!`;
+  if(ok>=7&&RB.taught.length>=6)done("robot")},1300);
+}
+function rbReset(){RB={taught:[]};document.getElementById("rbRes").innerHTML="";document.getElementById("rbExamSay").style.display="none";document.getElementById("rbSay").textContent="שלום! אני רובי. למדו אותי מה זה אוכל ומה זה צעצוע 🙏";rbRender();rbNext()}
+(function(){const it=document.getElementById("rbItem");let d=null;
+ it.addEventListener("pointerdown",e=>{if(rbCur===null)return;d={x:e.clientX,y:e.clientY};it.setPointerCapture(e.pointerId);it.style.position="relative"});
+ it.addEventListener("pointermove",e=>{if(!d)return;it.style.transform=`translate(${e.clientX-d.x}px,${e.clientY-d.y}px) scale(.8)`;document.querySelectorAll(".bk").forEach(b=>{const r=b.getBoundingClientRect();b.classList.toggle("over",e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)})});
+ it.addEventListener("pointerup",e=>{if(!d)return;d=null;it.style.transform="";let hit=null;document.querySelectorAll(".bk").forEach(b=>{if(b.classList.contains("over"))hit=b.dataset.b;b.classList.remove("over")});if(hit)rbTeach(hit)});
+ document.querySelectorAll(".bk").forEach(b=>b.onclick=()=>rbTeach(b.dataset.b));
+})();
+
+/* ---------- PURIM ---------- */
+const PM=Object.assign({base:"🐻",bg:"#ffd43b",items:[]},S.pm||{});let pmSel=-1;
+chips("pmBase",["🐻","🐱","🐶","🐼","🦁","🐸","🐵","🤖","🐰","🦊"].map(x=>[x,x]),PM.base,k=>{PM.base=k;pmDraw()});
+chips("pmAcc",["👑","🎩","🧢","👒","🎀","🕶️","🥸","👓","🎭","🪄","🪇","⭐","🎈","🦸","🧚","🍬","🎁","🌂","⚔️","🛡️"].map(x=>[x,x]),null,k=>{PM.items.push({e:k,x:260+Math.random()*60-30,y:180+Math.random()*60-30,s:90});pmSel=PM.items.length-1;pmDraw();if(PM.items.length>=3)done("purim")});
+palette("pmBg",PM.bg,c=>{PM.bg=c;pmDraw()});document.getElementById("pmText").oninput=pmDraw;
+function hamantash(x,cx,cy,s){x.save();x.translate(cx,cy);x.fillStyle="#e8a65a";x.beginPath();x.moveTo(0,-s*.55);x.lineTo(s*.55,s*.4);x.lineTo(-s*.55,s*.4);x.closePath();x.fill();x.fillStyle="#6b2c91";x.beginPath();x.arc(0,s*.05,s*.2,0,7);x.fill();x.restore()}
+function pmDraw(sel=true){
+ const c=document.getElementById("pmC"),x=c.getContext("2d");x.fillStyle=PM.bg;x.fillRect(0,0,520,560);
+ x.globalAlpha=.25;x.font="34px serif";for(let i=0;i<22;i++){x.fillText(["🎉","✨","🎊"][i%3],(i*97)%520,(i*61)%540+20)}x.globalAlpha=1;
+ hamantash(x,70,480,80);hamantash(x,455,470,70);
+ x.textAlign="center";x.textBaseline="middle";x.font="300px serif";x.fillText(PM.base,260,300);
+ PM.items.forEach((it,i)=>{x.font=it.s+"px serif";x.fillText(it.e,it.x,it.y);if(sel&&i===pmSel){x.strokeStyle="#7c5cff";x.lineWidth=4;x.setLineDash([8,6]);x.strokeRect(it.x-it.s*.6,it.y-it.s*.6,it.s*1.2,it.s*1.2);x.setLineDash([])}});
+ const t=document.getElementById("pmText").value;x.direction="rtl";x.font="900 46px Rubik, Arial";x.lineWidth=10;x.strokeStyle="#fff";x.strokeText(t,260,50);x.fillStyle="#d6336c";x.fillText(t,260,50);
+ S.pm=PM;save();
+}
+(function(){const c=document.getElementById("pmC");let d=null;
+ const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*520/r.width,(e.clientY-r.top)*560/r.height]};
+ c.addEventListener("pointerdown",e=>{const[px,py]=pos(e);pmSel=-1;for(let i=PM.items.length-1;i>=0;i--){const it=PM.items[i];if(Math.abs(px-it.x)<it.s*.6&&Math.abs(py-it.y)<it.s*.6){pmSel=i;d={dx:px-it.x,dy:py-it.y};c.setPointerCapture(e.pointerId);break}}pmDraw()});
+ c.addEventListener("pointermove",e=>{if(!d||pmSel<0)return;const[px,py]=pos(e);PM.items[pmSel].x=px-d.dx;PM.items[pmSel].y=py-d.dy;pmDraw()});
+ c.addEventListener("pointerup",()=>d=null);
+})();
+function pmSize(f){if(pmSel<0){toast("קודם לחצו על אביזר בתמונה");return}const it=PM.items[pmSel];it.s=Math.max(30,Math.min(300,it.s*f));pmDraw()}
+function pmDel(){if(pmSel<0){toast("קודם לחצו על אביזר בתמונה");return}PM.items.splice(pmSel,1);pmSel=-1;pmDraw()}
+function pmSave(){pmDraw(false);const a=document.createElement("a");a.download="התחפושת שלי.png";a.href=document.getElementById("pmC").toDataURL();a.click();pmDraw();done("purim");toast("💾 נשמר בתיקיית ההורדות")}
+
+/* ---------- GAME ---------- */
+const W=10,H=8;const TOOLS=[["wall","🧱","קיר"],["star","⭐","כוכב"],["monster","👾","מפלצת"],["goal","🏁","דגל"],["player","🐥","שחקן"],["empty","🧽","מחק"]];
+const SAMPLE=["##########","#P..#...*#","#.#.#.##.#","#.#...#..#","#.####.#M#","#*....#..#","###.#...G#","##########"];
+let G={grid:[],tool:"wall",play:false,pos:null,stars:0,need:0};
+function gmLoad(k){G.grid=SAMPLE.map(r=>[...r].map(ch=>({"#":"wall","P":"player","*":"star","M":"monster","G":"goal",".":"empty"}[ch])));if(G.play)gmToggle();gmDraw()}
+function gmClear(){G.grid=Array.from({length:H},(_,y)=>Array.from({length:W},(_,x)=>x===0||y===0||x===W-1||y===H-1?"wall":"empty"));if(G.play)gmToggle();gmDraw()}
+const EMO={wall:"🧱",star:"⭐",monster:"👾",goal:"🏁",player:"🐥",empty:""};
+document.getElementById("gmTools").innerHTML=TOOLS.map(([k,e,n])=>`<span class="chip t ${k===G.tool?"on":""}" data-k="${k}">${e} ${n}</span>`).join("");
+document.getElementById("gmTools").onclick=e=>{const s=e.target.closest(".chip");if(!s||G.play)return;G.tool=s.dataset.k;document.querySelectorAll("#gmTools .chip").forEach(x=>x.classList.toggle("on",x===s))};
+function gmDraw(){const b=document.getElementById("gmBoard");b.style.gridTemplateColumns=`repeat(${W},auto)`;b.innerHTML="";
+ G.grid.forEach((row,y)=>row.forEach((t,x)=>{const c=document.createElement("div");c.className="cell";let e=EMO[t];if(G.play){if(t==="player")e="";if(G.pos&&G.pos[0]===x&&G.pos[1]===y)e="🐥"}c.textContent=e;c.onclick=()=>gmPlace(x,y);b.appendChild(c)}));
+ document.getElementById("gmRules").innerHTML=G.play?`⭐ ${G.stars} מתוך ${G.need} כוכבים`:"";
+}
+function gmPlace(x,y){if(G.play)return;if(G.tool==="player")G.grid.forEach(r=>r.forEach((t,i)=>{if(t==="player")r[i]="empty"}));G.grid[y][x]=G.tool;gmDraw()}
+let G0=null;
+function gmToggle(){
+ if(!G.play){let p=null,n=0;G.grid.forEach((r,y)=>r.forEach((t,x)=>{if(t==="player")p=[x,y];if(t==="star")n++}));
+  if(!p){toast("🐥 חסר שחקן! בחרו 🐥 ולחצו על הלוח");return}if(!G.grid.flat().includes("goal")){toast("🏁 חסר דגל סיום!");return}
+  G0=JSON.stringify(G.grid);G.play=true;G.pos=p;G.stars=0;G.need=n;document.getElementById("gmPlay").textContent="🛠️ חזרה לבנייה";document.getElementById("gmState").textContent="🕹️";document.getElementById("gmSay").textContent="שחקו! אספו את כל הכוכבים והגיעו לדגל 🏁"}
+ else{G.play=false;G.grid=JSON.parse(G0);document.getElementById("gmPlay").textContent="▶️ שחקו!";document.getElementById("gmState").textContent="🛠️";document.getElementById("gmSay").textContent="מצב בנייה: בחרו כלי ולחצו על הלוח"}
+ gmDraw();
+}
+function gmMove(d){if(!G.play)return;const[dx,dy]={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}[d];const nx=G.pos[0]+dx,ny=G.pos[1]+dy;if(nx<0||ny<0||nx>=W||ny>=H)return;const t=G.grid[ny][nx];
+ if(t==="wall")return;G.pos=[nx,ny];
+ if(t==="star"){G.stars++;G.grid[ny][nx]="empty";toast("⭐ כוכב!",900)}
+ if(t==="monster"){toast("👾 אוי! המפלצת תפסה אתכם. מתחילים מחדש",2200);const g=JSON.parse(G0);G.grid=g;g.forEach((r,y)=>r.forEach((tt,x)=>{if(tt==="player")G.pos=[x,y]}));G.stars=0}
+ if(t==="goal"){if(G.stars<G.need)toast("🔒 קודם אספו את כל הכוכבים!",1600);else{toast("🏆 ניצחתם!",3000);party();done("game");document.getElementById("gmSay").textContent="🏆 ניצחתם! עכשיו בנו מבוך משלכם ותנו לחבר לשחק"}}
+ gmDraw()}
+document.querySelectorAll("#gmPad button").forEach(b=>b.onclick=()=>gmMove(b.dataset.d));
+document.addEventListener("keydown",e=>{const m={ArrowUp:"u",ArrowDown:"d",ArrowLeft:"l",ArrowRight:"r"}[e.key];if(m&&G.play&&document.getElementById("v-game").classList.contains("on")){e.preventDefault();gmMove(m)}});
+
+/* init */
+drawLogo();rbRender();rbNext();pmDraw();gmLoad(0);stickers();
+const fromHash=()=>{if(/^#(home|logo|robot|purim|game)$/.test(location.hash))go(location.hash.slice(1))};fromHash();addEventListener("hashchange",fromHash);
+</script>
+</body>
+</html>

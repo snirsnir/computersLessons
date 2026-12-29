@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מעבדת הדפוסים – ה־AI מנחש אותך</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24304f;--muted:#6b7794;--line:#e3e8f5;--p:#7c5cff;--c:#14b8d4;--g:#2fb344;--bad:#f03e3e;--o:#ff922b}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Rubik",Arial,sans-serif;color:var(--ink);min-height:100vh;background:linear-gradient(180deg,#fff1d6 0%,#e3f6ff 55%,#f3ecff 100%);background-attachment:fixed}
+button{font-family:inherit;cursor:pointer}input,select{font-family:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;background:rgba(255,255,255,.92);box-shadow:0 4px 18px rgba(80,90,160,.12);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.top img{height:28px}.brand{font-weight:900;font-size:1.3rem;color:#f76707}
+.home{background:#fff3e0;border:0;border-radius:999px;padding:8px 16px;font-weight:900;font-size:1rem;box-shadow:0 3px 0 #f2c48a}
+.stick{font-weight:900;background:linear-gradient(90deg,#ffb703,#fb8500);color:#fff;border-radius:999px;padding:7px 16px;box-shadow:0 3px 0 #d46f00}
+.wrap{max-width:1150px;margin:0 auto;padding:22px 16px 60px}
+.view{display:none}.view.on{display:block;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card{background:#fff;border-radius:26px;padding:20px 22px;margin-bottom:18px;box-shadow:0 8px 28px rgba(80,90,160,.12)}
+h1,h2,h3{margin:.1em 0 .45em;color:#1f2a4d}h1{font-size:2.1rem}h2{font-size:1.6rem}
+.lead{font-size:1.15rem;line-height:1.7}
+.muted{color:var(--muted)}
+.btn{background:var(--p);border:0;border-radius:16px;color:#fff;font-weight:900;padding:11px 18px;font-size:1.05rem;box-shadow:0 4px 0 #5b3fd6;transition:transform .1s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #5b3fd6}
+.btn.g{background:#38c172;box-shadow:0 4px 0 #2b8a3e}.btn.o{background:#ff922b;box-shadow:0 4px 0 #d9480f}.btn.gh{background:#eef1fa;color:var(--ink);box-shadow:0 4px 0 #cfd6ea}
+.btn.sm{padding:7px 12px;font-size:.95rem}
+.say{background:#eef1fa;border:0;border-radius:50%;width:40px;height:40px;font-size:1.2rem;vertical-align:middle;margin-inline-start:6px}
+.hero{text-align:center}.hero .emo{font-size:4rem;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.st{border-radius:26px;padding:24px 16px;text-align:center;cursor:pointer;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.12);transition:transform .18s;position:relative}
+.st:hover{transform:translateY(-6px) rotate(-1deg)}
+.st .ic{font-size:3.6rem}.st h3{color:#fff;font-size:1.45rem;margin:.3em 0}.st p{margin:0;font-size:1rem;opacity:.95}
+.st .done{position:absolute;top:10px;left:12px;font-size:1.8rem}
+.s1{background:linear-gradient(135deg,#ff9a3c,#ff5e62)}.s2{background:linear-gradient(135deg,#3cc9f5,#3a7bf7)}.s3{background:linear-gradient(135deg,#a66cff,#6a4cff)}.s4{background:linear-gradient(135deg,#34d399,#14a3b8)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+@media(max-width:880px){.grid2{grid-template-columns:1fr}}
+.grid2>.card{margin:0}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.sw{width:42px;height:42px;border-radius:12px;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.sw.on{box-shadow:0 0 0 3px var(--p)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chip{background:#f6f8fd;border:2px solid var(--line);border-radius:14px;padding:6px 10px;font-size:1.7rem;cursor:pointer;line-height:1}
+.chip.on{border-color:var(--p);background:#f1edff}
+.chip.t{font-size:1rem;font-weight:700;padding:9px 13px}
+label.l{font-weight:900;display:block;margin-top:6px}
+input.txt{width:100%;background:#f6f8fd;border:2px solid var(--line);border-radius:14px;padding:11px 13px;font-size:1.2rem}
+canvas{max-width:100%;display:block;margin:0 auto}
+.stage{background:#fff7e6;border-radius:22px;padding:12px;text-align:center}
+.a-bounce{animation:a1 .8s ease-in-out infinite}@keyframes a1{50%{transform:translateY(-22px)}}
+.a-spin{animation:a2 2s linear infinite}@keyframes a2{to{transform:rotate(360deg)}}
+.a-pulse{animation:a3 1s ease-in-out infinite}@keyframes a3{50%{transform:scale(1.12)}}
+.a-wiggle{animation:a4 .5s ease-in-out infinite}@keyframes a4{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#fff;border:3px solid var(--p);border-radius:18px;padding:12px 22px;font-weight:700;font-size:1.15rem;display:none;z-index:20;box-shadow:0 10px 30px rgba(80,90,160,.25);text-align:center;max-width:92vw}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.confetti i{position:absolute;top:-30px;font-size:1.8rem;font-style:normal;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.bubble{background:#eef6ff;border-radius:20px;padding:14px 18px;font-size:1.2rem;text-align:center;margin:10px auto;max-width:560px;font-weight:500}
+
+.brand{color:#5f3dc4}
+.mb{width:300px;margin:0 auto;background:linear-gradient(160deg,#2b2b2b,#111);border-radius:26px;padding:20px 16px;box-shadow:0 12px 26px rgba(0,0,0,.3);position:relative}
+.mb .gold{display:flex;justify-content:space-between;margin-top:10px;direction:ltr}
+.mb .gold span{width:36px;height:14px;background:#d4a017;border-radius:4px}
+.leds{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;width:180px;margin:0 auto;direction:ltr}
+.led{width:28px;height:28px;border-radius:5px;background:#3a1010;transition:background .1s}
+.led.on{background:#ff3b3b;box-shadow:0 0 12px #ff3b3b}
+.mbb{display:flex;justify-content:space-between;align-items:center;margin-top:-140px;margin-bottom:110px;direction:ltr;pointer-events:none}
+.mbb button{pointer-events:auto;width:56px;height:56px;border-radius:50%;border:5px solid #555;background:#222;color:#fff;font-weight:900;font-size:1.3rem;margin:0 -30px}
+.mbb button:active{background:#555}
+.big2{display:flex;gap:18px;justify-content:center;margin:16px 0}
+.big2 button{width:130px;height:130px;border-radius:30px;border:0;font-size:3.2rem;font-weight:900;color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.25)}
+.big2 button:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.bA2{background:#4dabf7}.bB2{background:#ff922b}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
+.score div{border-radius:20px;padding:12px;font-weight:900;font-size:1.1rem}
+.score b{display:block;font-size:2.4rem}
+.sAI{background:#f1edff;color:#5f3dc4}.sYou{background:#e6f9ea;color:#2b8a3e}
+.hist{display:flex;flex-wrap:wrap;gap:4px;direction:ltr;justify-content:center;margin-top:10px}
+.hist span{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-weight:900;font-size:.8rem;color:#fff}
+.hist .w{background:#7c5cff}.hist .l{background:#38c172}
+.brain{background:#fafbff;border:2px solid var(--line);border-radius:16px;padding:10px;direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:.95rem;max-height:220px;overflow:auto}
+.pt{display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px;align-items:center;margin-bottom:8px}
+.pt input,.pt select{background:#f6f8fd;border:2px solid var(--line);border-radius:10px;padding:7px;font-size:1rem;direction:ltr}
+pre.code{background:#1e1e2e;color:#e0def4;border-radius:16px;padding:14px;direction:ltr;text-align:left;font-size:.9rem;overflow:auto;line-height:1.5}
+canvas.ch{width:100%;height:160px;background:#fafbff;border-radius:14px}
+</style>
+</head>
+<body>
+<div class="top">
+ <div style="display:flex;align-items:center;gap:10px"><img src="technoda.png" alt="טכנודע"><span class="brand">🧠 מעבדת הדפוסים</span></div>
+ <button class="home" onclick="go('home')">🏠 ראשי</button>
+ <span class="stick" id="stick">micro:bit + AI</span>
+</div>
+<div class="wrap">
+<section class="view on" id="v-home">
+ <div class="card hero"><div class="emo">🤖🔮🧠</div><h1>האם בינה מלאכותית יכולה לנחש מה תעשו?</h1><p class="lead" style="max-width:760px;margin:0 auto">בינה מלאכותית לא "חושבת" כמו בני אדם. היא <b>מחפשת דפוסים</b> במידע ומנחשת מה יבוא אחר כך. בואו נבדוק את זה עליכם!</p></div>
+ <div class="hub">
+  <div class="st s1" onclick="go('guess')"><div class="ic">🔮</div><h3>ה־AI מנחש אותך</h3><p>נסו להיות "אקראיים". ה־AI ילמד אתכם וינחש</p></div>
+  <div class="st s2" onclick="go('mb')"><div class="ic">📟</div><h3>מיקרוביט חכם</h3><p>מלמדים את המיקרוביט רצפי לחיצות ותגובות</p></div>
+  <div class="st s3" onclick="go('code')"><div class="ic">💻</div><h3>הקוד האמיתי</h3><p>מעבירים את זה ל־MakeCode ולמיקרוביט</p></div>
+ </div>
+</section>
+
+<section class="view" id="v-guess">
+ <div class="card"><h2>🔮 ה־AI מנחש אותך</h2><p class="lead">לחצו A או B כמה שיותר <b>אקראי</b>. לפני כל לחיצה ה־AI כבר רשם בסוד מה הוא חושב שתלחצו. אם צדק, נקודה ל־AI. אם לא, נקודה לכם. הוא לומד מכל לחיצה!</p></div>
+ <div class="grid2">
+  <div class="card">
+   <div class="score"><div class="sAI">🤖 ה־AI ניחש<b id="sAI">0</b></div><div class="sYou">🙂 אתם הפתעתם<b id="sYou">0</b></div></div>
+   <div class="big2"><button class="bA2" onclick="press('A')">A</button><button class="bB2" onclick="press('B')">B</button></div>
+   <div class="bubble" id="gSay">לחצו A או B כדי להתחיל (אפשר גם במקלדת: A / B)</div>
+   <div class="hist" id="hist"></div>
+   <div style="text-align:center;margin-top:10px"><button class="btn gh sm" onclick="gReset()">↺ משחק חדש</button></div>
+  </div>
+  <div class="card">
+   <h3>📈 כמה ה־AI צודק? (אחוז ב־10 הלחיצות האחרונות)</h3>
+   <canvas class="ch" id="chart" width="600" height="160"></canvas>
+   <h3 style="margin-top:12px">🧠 מה ה־AI זוכר</h3>
+   <p class="muted">אחרי כל רצף של 3 לחיצות, ה־AI סופר מה לחצתם אחר כך. ככה הוא מנחש:</p>
+   <div class="brain" id="brain">עדיין ריק…</div>
+   <p class="muted" style="margin-top:10px">💡 אחרי 30 לחיצות, אם ה־AI צודק יותר מ־50% זה אומר שיש לכם <b>דפוס</b>, גם אם לא שמתם לב! ככה עובדות המלצות ביוטיוב, השלמה אוטומטית במקלדת ועוד.</p>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-mb">
+ <div class="card"><h2>📟 מיקרוביט חכם</h2><p class="lead">זה מיקרוביט וירטואלי. לחצו A ו־B כדי לבנות רצף, ואז <b>A+B</b> כדי שהמיקרוביט יבדוק אם הוא מכיר את הדפוס. בטבלה אפשר ללמד אותו דפוסים חדשים!</p></div>
+ <div class="grid2">
+  <div class="card">
+   <div class="mb"><div class="leds" id="leds"></div><div class="gold"><span></span><span></span><span></span><span></span><span></span></div></div>
+   <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;direction:ltr"><button class="btn" onclick="mbPress('A')">A</button><button class="btn o" onclick="mbPress('AB')">A+B</button><button class="btn" onclick="mbPress('B')">B</button></div>
+   <div class="bubble" id="mbSay">רצף נוכחי: (ריק)</div>
+  </div>
+  <div class="card">
+   <h3>📚 הדפוסים שהמיקרוביט מכיר</h3>
+   <div id="pats"></div>
+   <button class="btn sm" onclick="addPat()">➕ דפוס חדש</button>
+   <h3 style="margin-top:14px">📊 כמה פעמים זיהה כל דפוס</h3>
+   <div id="pstats" class="muted"></div>
+   <p class="muted" style="margin-top:10px">💡 שאלה לחשיבה: זה AI? המיקרוביט רק משווה למה שלימדנו אותו. AI אמיתי לומד את הדפוסים <b>לבד</b> מהרבה דוגמאות, כמו בתחנה "ה־AI מנחש אותך".</p>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-code">
+ <div class="card"><h2>💻 הקוד האמיתי ל־micro:bit</h2>
+  <p class="lead">זה הקוד שמריץ את המיקרוביט החכם, עם הדפוסים שלימדתם אותו. פתחו את <a href="https://makecode.microbit.org/#editor" target="_blank" rel="noopener">MakeCode</a>, צרו פרויקט חדש, עברו ל־JavaScript והדביקו. אפשר לבדוק בסימולטור משמאל ואחר כך להוריד למיקרוביט אמיתי.</p>
+  <pre class="code" id="codeBox"></pre>
+  <div style="text-align:center"><button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('codeBox').textContent);toast('📋 הקוד הועתק')">📋 העתקת הקוד</button></div>
+ </div>
+ <div class="card"><h3>🚀 אתגר: מיקרוביט שמנחש!</h3><p class="lead">בקשו מ־ChatGPT (בחשבון העמדה): "כתוב לי קוד MakeCode JavaScript למיקרוביט שזוכר את 3 הלחיצות האחרונות שלי (A או B), ומנחש מה אלחץ עכשיו לפי מה שקרה בעבר. אם צדק – פרצוף שמח". הריצו בסימולטור ובדקו: <b>האם אתם מבינים כל שורה?</b></p></div>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+<div class="confetti" id="conf"></div>
+<script>
+function toast(t,ms){const e=document.getElementById("toast");e.innerHTML=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",ms||2400)}
+function go(v){document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));scrollTo(0,0);if(v==="code")renderCode()}
+/* ---- guess ---- */
+let G={seq:[],res:[],ai:0,you:0,table:{}};
+function predict(){
+ for(const k of [3,2,1]){if(G.seq.length<k)continue;const key=G.seq.slice(-k).join("");const t=G.table[k+":"+key];if(t&&(t.A+t.B)>0){if(t.A!==t.B)return t.A>t.B?"A":"B"}}
+ const a=G.seq.filter(x=>x==="A").length,b=G.seq.length-a;return a===b?(Math.random()<.5?"A":"B"):(a>b?"A":"B");
+}
+function press(x){
+ const p=predict(),ok=p===x;
+ for(const k of [1,2,3]){if(G.seq.length<k)continue;const key=k+":"+G.seq.slice(-k).join("");G.table[key]=G.table[key]||{A:0,B:0};G.table[key][x]++}
+ G.seq.push(x);G.res.push(ok);ok?G.ai++:G.you++;
+ document.getElementById("sAI").textContent=G.ai;document.getElementById("sYou").textContent=G.you;
+ document.getElementById("gSay").innerHTML=ok?`🤖 ניחשתי <b>${p}</b>! ידעתי 😏`:`🙂 ניחשתי <b>${p}</b>… הפתעתם אותי!`;
+ document.getElementById("hist").innerHTML=G.seq.map((s,i)=>`<span class="${G.res[i]?"w":"l"}" title="${G.res[i]?"AI צדק":"הפתעתם"}">${s}</span>`).join("");
+ const n=G.seq.length;if(n===30){const pct=Math.round(G.ai/n*100);setTimeout(()=>toast(pct>55?`🤖 אחרי 30 לחיצות ה־AI צדק ב־${pct}%! יש לכם דפוס 😉`:`🙂 ה־AI צדק רק ב־${pct}%. אתם ממש קשים לניחוש!`,5000),300)}
+ drawChart();drawBrain();
+}
+document.addEventListener("keydown",e=>{if(!document.getElementById("v-guess").classList.contains("on"))return;const k=e.key.toUpperCase();if(k==="A"||k==="B"||k==="ש"||k==="נ")press(k==="ש"?"A":k==="נ"?"B":k)});
+function drawChart(){const c=document.getElementById("chart"),x=c.getContext("2d");x.clearRect(0,0,600,160);x.strokeStyle="#e3e8f5";x.beginPath();x.moveTo(0,80);x.lineTo(600,80);x.stroke();x.fillStyle="#6b7794";x.font="12px Rubik";x.fillText("50%",4,76);
+ const pts=G.res.map((_,i)=>{const w=G.res.slice(Math.max(0,i-9),i+1);return w.filter(Boolean).length/w.length});if(pts.length<2)return;
+ x.strokeStyle="#7c5cff";x.lineWidth=3;x.beginPath();pts.forEach((v,i)=>{const px=i*(590/Math.max(29,pts.length-1))+5,py=150-v*140;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()}
+function drawBrain(){const rows=Object.entries(G.table).filter(([k])=>k.startsWith("3:")).sort();document.getElementById("brain").innerHTML=rows.length?rows.map(([k,t])=>`after ${k.slice(2)} → A:${t.A}  B:${t.B}  ⇒ guess ${t.A===t.B?"?":t.A>t.B?"A":"B"}`).join("<br>"):"עדיין ריק… (צריך לפחות 4 לחיצות)"}
+function gReset(){G={seq:[],res:[],ai:0,you:0,table:{}};document.getElementById("sAI").textContent=0;document.getElementById("sYou").textContent=0;document.getElementById("hist").innerHTML="";document.getElementById("gSay").textContent="לחצו A או B כדי להתחיל";drawChart();drawBrain()}
+
+/* ---- micro:bit ---- */
+const ICONS={Happy:["00000","01010","00000","10001","01110"],Sad:["00000","01010","00000","01110","10001"],Heart:["01010","11111","11111","01110","00100"],Yes:["00000","00001","00010","10100","01000"],No:["10001","01010","00100","01010","10001"],Surprised:["01010","00000","00100","01010","00100"],Duck:["01100","11100","01111","01110","00000"],Ghost:["11111","10101","11111","11111","10101"]};
+const ICONHE={Happy:"😀 שמח",Sad:"😢 עצוב",Heart:"❤️ לב",Yes:"✔️ וי",No:"❌ איקס",Surprised:"😮 מופתע",Duck:"🦆 ברווז",Ghost:"👻 רוח"};
+const MS="aiPattern1";let M=JSON.parse(localStorage.getItem(MS)||"null")||{pats:[["AAB","Happy"],["ABB","Sad"],["BBA","Heart"]],stats:{}};let cur="";
+function mSave(){localStorage.setItem(MS,JSON.stringify(M))}
+document.getElementById("leds").innerHTML=Array.from({length:25},()=>`<div class="led"></div>`).join("");
+function show(rows){const L=document.querySelectorAll(".led");rows.forEach((r,y)=>[...r].forEach((v,x)=>L[y*5+x].classList.toggle("on",v==="1")))}
+const LET={A:["01110","10001","11111","10001","10001"],B:["11110","10001","11110","10001","11110"],"?":["01110","10001","00110","00000","00100"]};
+function mbPress(b){
+ if(b!=="AB"){cur+=b;show(LET[b]);setTimeout(()=>show(["00000","00000","00000","00000","00000"]),400);document.getElementById("mbSay").textContent="רצף נוכחי: "+cur;return}
+ const hit=M.pats.find(p=>p[0]===cur);
+ if(hit){show(ICONS[hit[1]]);M.stats[cur]=(M.stats[cur]||0)+1;mSave();document.getElementById("mbSay").innerHTML=`✅ זיהיתי את הדפוס <b dir="ltr">${cur}</b> → ${ICONHE[hit[1]]}`}
+ else{show(LET["?"]);document.getElementById("mbSay").innerHTML=cur?`🤷 לא מכיר את <b dir="ltr">${cur}</b>. Try again! (אפשר ללמד אותי בטבלה)`:"קודם לחצו A או B"}
+ cur="";renderPats();
+}
+function renderPats(){
+ document.getElementById("pats").innerHTML=M.pats.map((p,i)=>`<div class="pt"><input value="${p[0]}" maxlength="6" data-i="${i}" oninput="this.value=this.value.toUpperCase().replace(/[^AB]/g,'');M.pats[${i}][0]=this.value;mSave()"><select data-i="${i}" onchange="M.pats[${i}][1]=this.value;mSave()">${Object.keys(ICONS).map(k=>`<option value="${k}" ${k===p[1]?"selected":""}>${ICONHE[k]}</option>`).join("")}</select><button class="btn gh sm" onclick="show(ICONS[M.pats[${i}][1]])">👁️</button><button class="btn gh sm" onclick="M.pats.splice(${i},1);mSave();renderPats()">🗑️</button></div>`).join("");
+ document.getElementById("pstats").innerHTML=Object.entries(M.stats).map(([k,v])=>`<span dir="ltr">${k}</span>: ${v} פעמים`).join(" · ")||"עדיין לא זוהה אף דפוס";
+}
+function addPat(){if(M.pats.length>=8){toast("מקסימום 8 דפוסים");return}M.pats.push(["BAB","Duck"]);mSave();renderPats()}
+function renderCode(){
+ const conds=M.pats.filter(p=>p[0]).map((p,i)=>`    ${i?"} else if":"if"} (sequence == "${p[0]}") {\n        basic.showIcon(IconNames.${p[1]})`).join("\n");
+ document.getElementById("codeBox").textContent=`let sequence = ""
+input.onButtonPressed(Button.A, function () {
+    sequence = sequence + "A"
+    basic.showString("A")
+})
+input.onButtonPressed(Button.B, function () {
+    sequence = sequence + "B"
+    basic.showString("B")
+})
+input.onButtonPressed(Button.AB, function () {
+${conds?conds+`
+    } else {
+        basic.showString("Try again")
+    }`:`    basic.showString("Try again")`}
+    sequence = ""
+})`}
+renderPats();drawChart();
+</script>
+</body>
+</html>
