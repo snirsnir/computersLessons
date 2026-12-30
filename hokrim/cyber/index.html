@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technoda&Cyber – מבצע הסייבר של החוקרים</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24304f;--muted:#6b7794;--line:#e3e8f5;--p:#7c5cff;--c:#14b8d4;--g:#2fb344;--bad:#f03e3e;--o:#ff922b}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Rubik",Arial,sans-serif;color:var(--ink);min-height:100vh;background:linear-gradient(180deg,#fff1d6 0%,#e3f6ff 55%,#f3ecff 100%);background-attachment:fixed}
+button{font-family:inherit;cursor:pointer}input,select{font-family:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;background:rgba(255,255,255,.92);box-shadow:0 4px 18px rgba(80,90,160,.12);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.top img{height:28px}.brand{font-weight:900;font-size:1.3rem;color:#f76707}
+.home{background:#fff3e0;border:0;border-radius:999px;padding:8px 16px;font-weight:900;font-size:1rem;box-shadow:0 3px 0 #f2c48a}
+.stick{font-weight:900;background:linear-gradient(90deg,#ffb703,#fb8500);color:#fff;border-radius:999px;padding:7px 16px;box-shadow:0 3px 0 #d46f00}
+.wrap{max-width:1150px;margin:0 auto;padding:22px 16px 60px}
+.view{display:none}.view.on{display:block;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card{background:#fff;border-radius:26px;padding:20px 22px;margin-bottom:18px;box-shadow:0 8px 28px rgba(80,90,160,.12)}
+h1,h2,h3{margin:.1em 0 .45em;color:#1f2a4d}h1{font-size:2.1rem}h2{font-size:1.6rem}
+.lead{font-size:1.15rem;line-height:1.7}
+.muted{color:var(--muted)}
+.btn{background:var(--p);border:0;border-radius:16px;color:#fff;font-weight:900;padding:11px 18px;font-size:1.05rem;box-shadow:0 4px 0 #5b3fd6;transition:transform .1s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #5b3fd6}
+.btn.g{background:#38c172;box-shadow:0 4px 0 #2b8a3e}.btn.o{background:#ff922b;box-shadow:0 4px 0 #d9480f}.btn.gh{background:#eef1fa;color:var(--ink);box-shadow:0 4px 0 #cfd6ea}
+.btn.sm{padding:7px 12px;font-size:.95rem}
+.say{background:#eef1fa;border:0;border-radius:50%;width:40px;height:40px;font-size:1.2rem;vertical-align:middle;margin-inline-start:6px}
+.hero{text-align:center}.hero .emo{font-size:4rem;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.st{border-radius:26px;padding:24px 16px;text-align:center;cursor:pointer;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.12);transition:transform .18s;position:relative}
+.st:hover{transform:translateY(-6px) rotate(-1deg)}
+.st .ic{font-size:3.6rem}.st h3{color:#fff;font-size:1.45rem;margin:.3em 0}.st p{margin:0;font-size:1rem;opacity:.95}
+.st .done{position:absolute;top:10px;left:12px;font-size:1.8rem}
+.s1{background:linear-gradient(135deg,#ff9a3c,#ff5e62)}.s2{background:linear-gradient(135deg,#3cc9f5,#3a7bf7)}.s3{background:linear-gradient(135deg,#a66cff,#6a4cff)}.s4{background:linear-gradient(135deg,#34d399,#14a3b8)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+@media(max-width:880px){.grid2{grid-template-columns:1fr}}
+.grid2>.card{margin:0}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.sw{width:42px;height:42px;border-radius:12px;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.sw.on{box-shadow:0 0 0 3px var(--p)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chip{background:#f6f8fd;border:2px solid var(--line);border-radius:14px;padding:6px 10px;font-size:1.7rem;cursor:pointer;line-height:1}
+.chip.on{border-color:var(--p);background:#f1edff}
+.chip.t{font-size:1rem;font-weight:700;padding:9px 13px}
+label.l{font-weight:900;display:block;margin-top:6px}
+input.txt{width:100%;background:#f6f8fd;border:2px solid var(--line);border-radius:14px;padding:11px 13px;font-size:1.2rem}
+canvas{max-width:100%;display:block;margin:0 auto}
+.stage{background:#fff7e6;border-radius:22px;padding:12px;text-align:center}
+.a-bounce{animation:a1 .8s ease-in-out infinite}@keyframes a1{50%{transform:translateY(-22px)}}
+.a-spin{animation:a2 2s linear infinite}@keyframes a2{to{transform:rotate(360deg)}}
+.a-pulse{animation:a3 1s ease-in-out infinite}@keyframes a3{50%{transform:scale(1.12)}}
+.a-wiggle{animation:a4 .5s ease-in-out infinite}@keyframes a4{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#fff;border:3px solid var(--p);border-radius:18px;padding:12px 22px;font-weight:700;font-size:1.15rem;display:none;z-index:20;box-shadow:0 10px 30px rgba(80,90,160,.25);text-align:center;max-width:92vw}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.confetti i{position:absolute;top:-30px;font-size:1.8rem;font-style:normal;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.bubble{background:#eef6ff;border-radius:20px;padding:14px 18px;font-size:1.2rem;text-align:center;margin:10px auto;max-width:560px;font-weight:500}
+
+body{background:linear-gradient(180deg,#e7f5ff 0%,#f3f0ff 55%,#fff4e6 100%);background-attachment:fixed}
+.brand{color:#5f3dc4}
+.dots{display:flex;gap:6px;align-items:center}
+.dots button{width:38px;height:38px;border-radius:50%;border:0;font-weight:900;background:#eef1fa;box-shadow:0 3px 0 #cfd6ea;font-size:1rem}
+.dots button.ok{background:#38c172;color:#fff;box-shadow:0 3px 0 #2b8a3e}.dots button.cur{outline:3px solid var(--p)}
+.dots button:disabled{opacity:.45;cursor:not-allowed}
+.mhead{text-align:center;margin-bottom:8px}.mhead .num{display:inline-block;background:var(--p);color:#fff;border-radius:999px;padding:4px 14px;font-weight:900}
+.steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0 16px}
+.steps button{border:0;border-radius:14px;padding:10px 14px;font-weight:900;font-size:1rem;background:#eef1fa;box-shadow:0 3px 0 #cfd6ea}
+.steps button.on{background:var(--p);color:#fff;box-shadow:0 3px 0 #5b3fd6}
+.steps button.seen::after{content:" ✓"}
+.pane{display:none}.pane.on{display:block;animation:pop .3s}
+.lead p,.lead{font-size:1.12rem;line-height:1.8}
+.letter{background:#fffbea;border:2px dashed #f2c48a;border-radius:20px;padding:18px 22px;font-size:1.12rem;line-height:1.85;position:relative}
+.letter .sig{text-align:left;font-weight:900}
+.avatar{font-size:4rem;text-align:center;line-height:1.1}
+.bank{max-width:440px;margin:0 auto;background:linear-gradient(135deg,#fff3bf,#ffe8cc);border-radius:24px;padding:20px;text-align:center;box-shadow:0 8px 24px rgba(240,140,0,.18)}
+.bank .logo{font-size:3rem}.bank h3{color:#e67700}
+.fld{display:block;text-align:right;font-weight:900;margin:10px 0 4px}
+input.txt{background:#fff}
+.msg{min-height:1.6em;font-weight:900;margin-top:10px;font-size:1.1rem}
+.msg.ok{color:#2b8a3e}.msg.bad{color:#e03131}
+.stmt{max-width:560px;margin:12px auto;border-collapse:collapse;width:100%;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.stmt th{background:#e67700;color:#fff;padding:8px}.stmt td{padding:8px;border-bottom:1px solid #f1f3f5;text-align:center}
+.stmt .neg{color:#e03131;font-weight:900}.stmt tfoot td{font-weight:900;background:#fff5f5;font-size:1.15rem}
+.slide{background:#fff;border-radius:24px;padding:22px;text-align:center;min-height:270px;box-shadow:0 6px 20px rgba(80,90,160,.1);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.slide .pic{font-size:4.4rem;line-height:1.2}
+.slide .tx{font-size:1.25rem;line-height:1.8;max-width:640px;margin:0 auto}
+.slnav{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px}
+.slnav .cnt{font-weight:900;color:var(--muted)}
+.choice{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.choice .btn{font-size:1.3rem}
+.q{background:#f8f9fe;border-radius:18px;padding:14px 16px;margin:10px 0;text-align:right}
+.q .t{font-weight:900;font-size:1.1rem;margin-bottom:8px}
+.q label{display:block;padding:7px 10px;border-radius:12px;cursor:pointer;font-size:1.05rem}
+.q label:hover{background:#eef1fa}
+.q.ok{background:#ebfbee;outline:2px solid #69db7c}.q.bad{background:#fff5f5;outline:2px solid #ffa8a8}
+.ciph{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
+.cc{background:#fff;border-radius:22px;padding:16px;text-align:center;box-shadow:0 6px 18px rgba(80,90,160,.1)}
+.cc .code{font-size:1.8rem;font-weight:900;background:#f3f0ff;border-radius:14px;padding:12px;margin:8px 0;letter-spacing:.04em}
+.cc .code.ltr{direction:ltr}
+.cc .hint{display:none;background:#fff9db;border-radius:12px;padding:8px;margin-top:8px;font-size:.98rem}
+.np{max-width:560px;margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18);background:#fff;text-align:right}
+.np .bar{background:#dee2e6;padding:6px 12px;font-size:.95rem;display:flex;justify-content:space-between;direction:ltr}
+.np .bar b{direction:rtl}
+.np .menu{background:#f8f9fa;padding:3px 12px;font-size:.85rem;color:#495057;border-bottom:1px solid #dee2e6}
+.np pre{margin:0;padding:16px 18px;font-family:Consolas,"Courier New",monospace;font-size:1.05rem;line-height:1.7;white-space:pre-wrap;direction:rtl}
+.desk{position:relative;height:420px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#1c7ed6,#5f3dc4);user-select:none;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.desk .ico{position:absolute;width:96px;text-align:center;color:#fff;font-size:.9rem;text-shadow:0 1px 3px #000;cursor:pointer;padding:6px;border-radius:8px}
+.desk .ico .i{font-size:2.6rem}.desk .ico.sel{background:rgba(255,255,255,.25);outline:1px solid rgba(255,255,255,.6)}
+.desk .ico.hid{opacity:.4}.desk .ico.gone{display:none}
+.desk .task{position:absolute;bottom:0;left:0;right:0;height:38px;background:rgba(20,20,40,.85);display:flex;align-items:center;padding:0 12px;color:#fff;gap:10px;direction:ltr;font-size:.9rem}
+.ctx{position:absolute;background:#fff;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.3);min-width:170px;padding:4px 0;z-index:3;display:none;font-size:.95rem}
+.ctx div{padding:8px 14px;cursor:pointer}.ctx div:hover{background:#e7f5ff}.ctx hr{margin:3px 0;border:0;border-top:1px solid #e9ecef}
+.dlg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.15);z-index:4}
+.dlg .w{background:#f8f9fa;width:330px;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.35);font-size:.92rem;overflow:hidden}
+.dlg .tb{background:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dee2e6}
+.dlg .tb button{border:0;background:none;font-size:1rem}
+.dlg .bd{padding:12px 14px}.dlg .tab{display:inline-block;border:1px solid #ced4da;border-bottom:0;background:#fff;padding:4px 10px;border-radius:6px 6px 0 0;font-weight:700}
+.dlg .box{border:1px solid #ced4da;background:#fff;padding:10px;border-radius:0 6px 6px 6px}
+.dlg .row2{display:flex;gap:8px;margin:5px 0}.dlg .row2 b{width:80px;flex:none}
+.dlg .attrs{display:flex;gap:16px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid #e9ecef;flex-wrap:wrap}
+.dlg .attrs label{cursor:pointer}
+.dlg .ft{display:flex;gap:6px;justify-content:flex-start;padding:10px 14px;direction:ltr}
+.dlg .ft button{min-width:70px;padding:5px 10px;border:1px solid #adb5bd;background:#fff;border-radius:5px}
+.dlg .ft button.pri{background:#1c7ed6;color:#fff;border-color:#1c7ed6}
+.how{background:#e7f5ff;border-radius:16px;padding:10px 14px;margin:10px 0;font-size:1.05rem}
+.cert{max-width:620px;margin:0 auto;text-align:center;background:#fff;border:6px double #7c5cff;border-radius:26px;padding:26px}
+.cert .big{font-size:4rem}
+.lb{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.lb .r{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:12px 18px;font-size:1.35rem;font-weight:700;box-shadow:0 3px 10px rgba(80,90,160,.08)}
+.lb .r .pl{width:44px;text-align:center;flex:none}.lb .r .nm{flex:1}.lb .r .sc{font-weight:900;color:#5f3dc4;flex:none}
+.lb .r.me{background:#f3f0ff;outline:2px solid #b197fc}
+.netst{text-align:center;color:var(--muted);font-size:.95rem}
+.teacher{position:fixed;bottom:10px;left:10px;background:none;border:0;color:#adb5bd;font-size:.85rem;z-index:6}
+</style>
+</head>
+<body>
+<div class="top">
+ <span class="brand">🕵️ Technoda&amp;Cyber</span>
+ <div class="dots" id="dots"></div>
+ <span class="stick" id="stick">⭐ 0 מתוך 5</span>
+</div>
+<div class="wrap">
+
+<!-- REGISTRATION -->
+<section class="view on" id="v-reg">
+ <div class="card hero">
+  <div class="emo">🕵️‍♀️💻🕵️</div>
+  <h1>מערכת רישום לפעילות</h1>
+  <p class="lead">ברוכים הבאים למבצע הסייבר! לפניכם <b>5 משימות</b>. על כל משימה שתפתרו – תקבלו נקודה, והשם שלכם יעלה בטבלת המתמודדים.</p>
+  <div style="max-width:460px;margin:0 auto">
+   <label class="fld">שם הקבוצה – בעברית בלבד</label>
+   <input class="txt" id="teamName" maxlength="20" placeholder="למשל: הנינג'ות הכחולות" onkeydown="if(event.key==='Enter')register()">
+   <p class="muted" style="font-size:.95rem">⚠️ בלי שם משפחה ובלי פרטים אישיים – רק שם קבוצה כיפי!</p>
+   <button class="btn g" style="font-size:1.3rem;width:100%" id="regBtn" onclick="register()">שלח ⬅</button>
+   <div class="msg" id="regMsg"></div>
+  </div>
+ </div>
+</section>
+
+<!-- MISSION 1 -->
+<section class="view" id="v-m1">
+ <div class="card">
+  <div class="mhead"><span class="num">משימה 1</span><h2>התחקות להאקר</h2></div>
+  <div class="steps" data-m="1"><button>📖 סיפור מקרה</button><button>✉️ מכתב מאדון פטה</button><button>🏦 התחברות לחשבון הבנק</button><button>📄 מערכת החשבון</button></div>
+  <div class="pane" data-m="1"><div class="lead">
+   <p>ברחבי רשת האינטרנט מסתובבים להם לא מעט אנשים בעלי ידע רחב מאוד במחשבים. חלקם לוקחים את הידע הזה לכיוון פחות טוב – כמו פריצה לחשבונות פרטיים, למחשבים ועוד.</p>
+   <p>את האנשים האלה אנחנו מכנים <b>האקרים</b>.</p>
+   <p>כדי שנוכל להגן על עצמנו מפניהם – ננסה להתחקות אחריהם ולחשוב כמוהם.</p>
+   <p class="muted">⬅ כדי להמשיך, לחצו על הלשונית הבאה.</p></div>
+   <div class="row"><button class="btn" onclick="stepNext(1)">הבא ⬅</button></div></div>
+  <div class="pane" data-m="1">
+   <div class="grid2"><div class="letter">
+    <p>שלום, שמי הוא <b>אדון פטה</b> ונולדתי בתאריך – <b>23/08/1989</b>.</p>
+    <p>התחביב העיקרי שלי הוא לאכול מופלטות. כל היום והלילה אני חושב על מופלטות, כי זה נורא טעים! 🥞</p>
+    <p>בגלל שמופלטה מאוד קרובה לליבי, החלטתי לצרף אותה לשם המשתמש שלי בחשבון הבנק.</p>
+    <p>כדי שלא אשכח את הסיסמה שלי, החלטתי לבחור בסיסמה שקשורה אליי בדרך כלשהי...</p>
+    <p style="text-align:center"><b>שם המשתמש שלי הוא: פטה מופלטה</b></p>
+    <p>רמז: הסיסמה שלי מורכבת מ־<b>8 מספרים</b> מחוברים.</p>
+    <p>כדי לנסות לפרוץ לחשבון הבנק שלי – עברו ללשונית הבאה. מי שיצליח יוכל להעביר לעצמו את כל הכסף שיש לי בחשבון!</p>
+    <p class="sig">בברכה, אדון פטה! 🧀</p>
+   </div><div class="avatar">🧀<br>🧔‍♂️<br><span style="font-size:1.1rem;font-weight:900">אדון פטה</span></div></div>
+   <div class="row"><button class="btn" onclick="stepNext(1)">הבא ⬅</button></div></div>
+  <div class="pane" data-m="1">
+   <div class="bank"><div class="logo">🧀🏦</div><h3>ברוכים הבאים לבנק גבינה דיגיטל</h3>
+    <p><b>כדי לצפות בחשבון הבנק יש להיכנס עם שם משתמש וסיסמה</b></p>
+    <label class="fld">שם משתמש:</label><input class="txt" id="m1u" autocomplete="off">
+    <label class="fld">סיסמה:</label><input class="txt" id="m1p" type="password" autocomplete="off" onkeydown="if(event.key==='Enter')m1Check()">
+    <div class="row"><button class="btn o" onclick="m1Check()">שלח</button></div>
+    <div class="msg" id="m1msg"></div></div></div>
+  <div class="pane" data-m="1"><div id="m1acc" style="text-align:center"><p class="msg bad">יש להתחבר תחילה למערכת 🔒</p></div></div>
+ </div>
+</section>
+
+<!-- MISSION 2 -->
+<section class="view" id="v-m2">
+ <div class="card">
+  <div class="mhead"><span class="num">משימה 2</span><h2>ההגנה הטובה ביותר</h2></div>
+  <div class="steps" data-m="2"><button>🎬 הסיפור של מר צפתית</button><button>🤔 במה טעה מר צפתית</button><button>🔑 סיסמאות חזקות וחלשות</button><button>📝 מבדק</button></div>
+  <div class="pane" data-m="2"><p class="lead" style="text-align:center">צפו בסיפור עד הסוף ⬅ ואז המשיכו ללשונית הבאה.</p><div id="sl-tz"></div></div>
+  <div class="pane" data-m="2"><div class="lead" style="text-align:center">
+   <div class="avatar">🧀😢</div>
+   <p><b>מר צפתית טעה בכך שבחר סיסמה שקשורה אליו בדרך כלשהי.</b> לצערו, הוא היה תחת מעקב של ההאקר קשקבל – וכך חשבונו נפרץ.</p>
+   <p><b>כשאנחנו בוחרים סיסמה – אנחנו חייבים לבחור סיסמה שלא קשורה אלינו!</b></p>
+   <p>❌ לא תאריך לידה · ❌ לא מספר טלפון · ❌ לא מספר תעודת זהות · ❌ לא השם שלנו · ❌ לא שם חיית המחמד</p></div>
+   <div class="row"><button class="btn" onclick="stepNext(2)">הבא ⬅</button></div></div>
+  <div class="pane" data-m="2"><div class="lead">
+   <p>סיסמאות שמכילות שמות של הורים וילדים, תאריכי יום הולדת או מילה מהמילון – קל לזכור, ובדרך כלל גם קל מאוד לפרוץ.</p>
+   <p>מצד שני, סיסמאות מורכבות מדי קשה לזכור – ואז מתחילים לשמור אותן בקובץ במחשב או להדביק פתק על המסך.</p>
+   <p><b>הטיפים הבאים יעזרו להוריד את הסיכון לדליפת מידע אישי ורגיש:</b></p>
+   <ul>
+    <li>ליצור סיסמה שקל לזכור אבל קשה לאחרים לנחש. סיסמה חזקה היא ארוכה (לפחות 8 תווים) ומשלבת אותיות גדולות וקטנות באנגלית, מספרים וסימנים.</li>
+    <li>לוודא שאף אחד לא מסתכל כשמקלידים את הסיסמה.</li>
+    <li>תמיד לזכור להתנתק מהחשבון בסיום.</li>
+    <li>לא להשאיר מחשב פתוח – תמיד לנעול אותו, גם אם משאירים אותו לכמה שניות.</li>
+    <li>לעולם לא למסור את הסיסמה לאף אחד – גם לא לחבר! (רק להורים)</li>
+    <li>כשהמחשב שואל אם \"לשמור את הסיסמה\" במחשב משותף – לבחור לא.</li>
+   </ul>
+   <p style="text-align:center"><b>אל תעשו להאקרים חיים קלים! שמרו על המידע האישי שלכם 🛡️</b></p></div>
+   <div class="row"><button class="btn" onclick="stepNext(2)">הבא ⬅</button></div></div>
+  <div class="pane" data-m="2">
+   <p class="lead" style="text-align:center"><b>אחרי שעברתם בקפידה על כל הלשוניות – ענו על 3 שאלות. אם תצליחו בכולן תקבלו נקודה ותעברו למשימה הבאה.</b></p>
+   <div id="quiz"></div>
+   <div class="row"><button class="btn o" onclick="m2Check()">שלח לבדיקה</button></div>
+   <div class="msg" id="m2msg" style="text-align:center"></div></div>
+ </div>
+</section>
+
+<!-- MISSION 3 -->
+<section class="view" id="v-m3">
+ <div class="card">
+  <div class="mhead"><span class="num">משימה 3</span><h2>הצפנות</h2></div>
+  <div class="lead">
+   <p>לאונרדו דה וינצ'י, הממציא והצייר האיטלקי, נהג לכתוב <b>בכתב ראי</b> (הפוך). אחת ההשערות היא שרצה להקשות על אחרים לקרוא את מה שכתב – זו הצפנה בסיסית! 🪞</p>
+   <p>גם בעולם המחשבים משתמשים הרבה בהצפנה, בין היתר כדי להקשות על אחרים לגשת למידע אישי. וואטסאפ ושאר הרשתות מצפינות את ההודעות שלנו – כדי שהמידע יישאר פרטי גם אם הוא מגיע לידיים הלא נכונות.</p>
+   <p style="text-align:center"><b>לפניכם 3 משפטים מוצפנים. פענחו אותם וכתבו את הפתרון בתיבות. אם תפענחו את שלושתם – תקבלו נקודה!</b></p></div>
+  <div class="ciph">
+   <div class="cc"><h3>🔐 הצפנה מסוג 1</h3><div class="code">הבר החמש</div><input class="txt" id="c1" placeholder="הפתרון..."><div class="msg" id="c1m"></div><button class="btn sm gh" onclick="hint(1)">💡 רמז</button><div class="hint" id="h1">קראו את המשפט <b>מהסוף להתחלה</b> – אות אחרי אות, כמו בכתב ראי 🪞</div></div>
+   <div class="cc"><h3>🔐 הצפנה מסוג 2</h3><div class="code ltr">2:10:2:1---70:10:3:5</div><input class="txt" id="c2" placeholder="הפתרון..."><div class="msg" id="c2m"></div><button class="btn sm gh" onclick="hint(2)">💡 רמז</button><div class="hint" id="h2"><b>גימטריה!</b> כל מספר הוא אות: א=1 ב=2 ג=3 ד=4 ה=5 ו=6 ז=7 ח=8 ט=9 י=10 כ=20 ל=30 מ=40 נ=50 ס=60 ע=70 פ=80 צ=90 ק=100 ר=200 ש=300 ת=400. שימו לב לכיוון הקריאה!</div></div>
+   <div class="cc"><h3>🔐 הצפנה מסוג 3</h3><div class="code ltr">pessach ba</div><input class="txt" id="c3" placeholder="הפתרון..."><div class="msg" id="c3m"></div><button class="btn sm gh" onclick="hint(3)">💡 רמז</button><div class="hint" id="h3">אלה מילים <b>בעברית</b> שכתובות באותיות באנגלית. קראו בקול – איך זה נשמע? 🗣️</div></div>
+  </div>
+  <div class="row"><button class="btn o" style="font-size:1.2rem" onclick="m3Check()">שלח לבדיקה</button></div>
+  <div class="msg" id="m3msg" style="text-align:center"></div>
+ </div>
+</section>
+
+<!-- MISSION 4 -->
+<section class="view" id="v-m4">
+ <div class="card">
+  <div class="mhead"><span class="num">משימה 4</span><h2>אחסון מידע רגיש</h2></div>
+  <div class="steps" data-m="4"><button>📖 אחסון מידע רגיש</button><button>📄 קובץ סיסמאות 2020</button><button>🙈 יש פתרון – הסתרת קבצים</button><button>✅ סיכום וקבלת ניקוד</button></div>
+  <div class="pane" data-m="4"><div class="lead">
+   <p>כשאנחנו רוצים לשמור מידע רגיש – אנחנו צריכים לשמור אותו במקום מאובטח מאוד. אחרת, מישהו עלול לגלות את הפרטים האישיים שלנו: סיסמאות או כל מידע אישי אחר.</p>
+   <p>לפני שעה ישב במשרדו בחור בשם <b>שמשון הגיבור</b> 💪. שמשון היה חייב לצאת לשיחה חשובה – <b>והשאיר את המחשב דלוק</b>. באותו רגע נכנס למשרד אדם זר, וגילה לתדהמתו על שולחן העבודה קובץ בשם <b>\"סיסמאות 2020\"</b>. כשהאדם הזר פתח את הקובץ, הוא נדהם לגלות את כל הסיסמאות של שמשון הגיבור! 😱</p>
+   <p>בלשונית הבאה תוכלו לראות את קובץ הסיסמאות של שמשון.</p></div>
+   <div class="row"><button class="btn" onclick="stepNext(4)">הבא ⬅</button></div></div>
+  <div class="pane" data-m="4">
+   <div class="np"><div class="bar"><span>— ☐ ✕</span><b>סיסמאות 2020.txt – פנקס רשימות</b></div><div class="menu">קובץ &nbsp; עריכה &nbsp; תצוגה</div>
+<pre>הסיסמאות הסודיות של שמשון הגיבור – לא לגעת!!!
+
+📧 המייל שלי:        שמשון123
+🎮 משחק המחשב:      דלילה4ever
+🏦 הבנק:            12345678
+💻 המחשב בעבודה:    shimshon
+📱 הטלפון:           0000
+
+(שמתי את הקובץ על שולחן העבודה כדי שיהיה לי נוח 😎)</pre></div>
+   <p class="lead" style="text-align:center">🤦 מה שמשון עשה לא נכון? כמה טעויות אתם מוצאים?</p>
+   <div class="row"><button class="btn" onclick="stepNext(4)">הבא ⬅</button></div></div>
+  <div class="pane" data-m="4">
+   <p class="lead"><b>יש פתרון!</b> אפשר <b>להסתיר</b> קבצים חשובים ואישיים. נסו בעצמכם על המחשב של שמשון:</p>
+   <div class="how">👆 <b>קליק ימני</b> על הקובץ \"סיסמאות 2020\" ⬅ <b>מאפיינים</b> ⬅ סימון ✔ על <b>מוסתר</b> ⬅ <b>אישור</b></div>
+   <div class="desk" id="desk">
+    <div class="ico" style="top:16px;right:16px"><div class="i">🗑️</div>סל המחזור</div>
+    <div class="ico" style="top:116px;right:16px"><div class="i">🌐</div>דפדפן</div>
+    <div class="ico" id="pfile" style="top:16px;right:126px"><div class="i">📄</div>סיסמאות 2020</div>
+    <div class="ico" style="top:116px;right:126px"><div class="i">📁</div>עבודה</div>
+    <div class="ctx" id="ctx"><div onclick="ctxAct('open')">📂 פתח</div><div onclick="ctxAct('copy')">📋 העתק</div><div onclick="ctxAct('del')">🗑️ מחק</div><hr><div onclick="ctxAct('props')"><b>⚙️ מאפיינים</b></div></div>
+    <div class="dlg" id="dlg"><div class="w">
+     <div class="tb"><b>מאפיינים: סיסמאות 2020</b><button onclick="dlgClose()">✕</button></div>
+     <div class="bd"><span class="tab">כללי</span><div class="box">
+      <div class="row2"><b>סוג הקובץ:</b>מסמך טקסט (.txt)</div>
+      <div class="row2"><b>מיקום:</b>שולחן העבודה</div>
+      <div class="row2"><b>גודל:</b>1 KB</div>
+      <div class="attrs"><b>תכונות:</b><label><input type="checkbox" id="atRO"> קריאה בלבד</label><label><input type="checkbox" id="atHid"> מוסתר</label></div>
+     </div></div>
+     <div class="ft"><button class="pri" onclick="dlgOk()">אישור</button><button onclick="dlgClose()">ביטול</button></div>
+    </div></div>
+    <div class="task"><span>🪟</span><span>🔍</span><span>📁</span><span style="margin-left:auto">12:30</span></div>
+   </div>
+   <div class="row"><label style="font-weight:700"><input type="checkbox" id="showHid" onchange="showHidden()"> 👁️ הצגת פריטים מוסתרים</label></div>
+   <div class="msg" id="m4sim" style="text-align:center"></div>
+   <div class="row"><button class="btn" onclick="stepNext(4)">הבא ⬅</button></div></div>
+  <div class="pane" data-m="4"><div class="lead" style="text-align:center">
+   <p>אחרי שהסתרתם את קובץ הסיסמאות – כדי לאמת זאת, כתבו בתיבה:</p>
+   <p><b>מהי האפשרות שנמצאת צמוד לאפשרות \"מוסתר\" במאפייני הקובץ?</b></p>
+   <div style="max-width:380px;margin:0 auto"><input class="txt" id="m4a" placeholder="כתבו כאן..." onkeydown="if(event.key==='Enter')m4Check()"></div>
+   <div class="row"><button class="btn o" onclick="m4Check()">שלח</button></div>
+   <div class="msg" id="m4msg"></div></div></div>
+ </div>
+</section>
+
+<!-- MISSION 5 -->
+<section class="view" id="v-m5">
+ <div class="card">
+  <div class="mhead"><span class="num">משימה 5</span><h2>שעת סיפור – עיקרון תכנות חשוב</h2></div>
+  <div class="steps" data-m="5"><button>📚 שעת סיפור</button><button>🎬 הסיפור</button><button>💡 העשרת ידע בתכנות</button><button>✅ סיכום וקבלת ניקוד</button></div>
+  <div class="pane" data-m="5"><div class="lead" style="text-align:center">
+   <p>במשימה הזאת תצפו בסיפור שמסביר <b>עיקרון חשוב מאוד בתכנות מחשבים</b>.</p>
+   <p>בסוף הצפייה תצטרכו לענות על שאלה. בהצלחה!</p>
+   <div class="avatar">🧀🌳📖</div></div>
+   <div class="row"><button class="btn" onclick="stepNext(5)">הבא ⬅</button></div></div>
+  <div class="pane" data-m="5"><p class="lead" style="text-align:center">צפו בסיפור, ולחצו על הכפתורים כשתתבקשו.</p><div id="sl-pm"></div></div>
+  <div class="pane" data-m="5"><div class="lead">
+   <h3>🔀 תנאים</h3>
+   <p>משמעות תנאי היא: ביצוע פעולה <b>אם ורק אם</b> מתקיים תנאי – ולפעמים ביצוע פעולה אחרת אם התנאי <b>לא</b> מתקיים. בשפות תכנות, פקודת תנאי נקראת בדרך כלל פקודת <b dir="ltr">if</b>.</p>
+   <p><b>דוגמה:</b> <b>אם</b> הלכתי הרבה ⬅ אהיה עייף. <b>אחרת</b> ⬅ לא אהיה עייף.</p>
+   <h3>🔁 לולאות</h3>
+   <p>לפעמים נרצה שהמחשב יבצע את אותה פעולה כמה פעמים. למשל – שהמחשב ידפיס \"שלום עולם\" 5 פעמים. איך נגרום לו לעשות את זה? בעזרת <b>לולאה</b>!</p>
+   <p><b>דוגמה:</b> המורה אומר לתלמיד לצאת מהכיתה למשך 15 דקות. התלמיד \"פועל בלולאה\": הפקודה שחוזרת על עצמה היא <b>להישאר בחוץ</b>, והתנאי לסיום הלולאה הוא <b>עברו 15 דקות</b>. כל עוד לא עברו 15 דקות – התלמיד ממשיך להישאר בחוץ. כשהן עוברות – הלולאה נגמרת והתלמיד חוזר לכיתה.</p></div>
+   <div class="row"><button class="btn" onclick="stepNext(5)">הבא ⬅</button></div></div>
+  <div class="pane" data-m="5"><div class="lead" style="text-align:center">
+   <p><b>אחרי שצפיתם בסיפור והחכמתם על שני נושאי תכנות חשובים – בואו נבדוק את הידע שלכם!</b></p>
+   <p>התאימו את הסיפור לנושא התכנות:</p>
+   <p><b>🎬 הסיפור \"פרמזן והעץ\" מסביר על...</b></p>
+   <div class="row"><button class="btn gh" id="m5a1" onclick="m5Pick(1)">🔁 לולאות</button><button class="btn gh" id="m5a2" onclick="m5Pick(2)">🔀 תנאים</button></div>
+   <div class="msg" id="m5msg"></div></div></div>
+ </div>
+</section>
+
+<!-- END -->
+<section class="view" id="v-end">
+ <div class="cert" id="cert"></div>
+ <div class="row" style="margin-top:16px"><button class="btn" onclick="go('stats')">🏆 לטבלת המתמודדים</button><button class="btn gh" onclick="print()">🖨️ הדפסת התעודה</button></div>
+</section>
+
+<!-- STATS -->
+<section class="view" id="v-stats">
+ <div class="card hero"><h1>🏆 טבלת המתמודדים</h1><p class="netst" id="netst">טוען...</p></div>
+ <div class="lb" id="board"></div>
+ <div class="row"><button class="btn gh" onclick="backFromStats()">⬅ חזרה למשימות</button></div>
+</section>
+
+</div>
+<button class="teacher" onclick="teacher()">🧑‍🏫</button>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const DB="https://gimels-d6098.firebaseio.com/teams/";
+const SK="hok-cyber-v1";let S=JSON.parse(localStorage.getItem(SK)||"null")||{team:"",done:{},unlock:false};
+function save(){localStorage.setItem(SK,JSON.stringify(S));hdr()}
+function toast(t){const e=$("#toast");e.innerHTML=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",3200)}
+function confetti(){const c=document.createElement("div");c.className="confetti";for(let i=0;i<34;i++){const e=document.createElement("i");e.textContent=["🎉","⭐","🔐","✨","🧀"][i%5];e.style.left=Math.random()*100+"%";e.style.animationDelay=Math.random()*.7+"s";c.appendChild(e)}document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}
+/* voice (ElevenLabs recordings in a/, browser voice as fallback) */
+let heVoice=null,VO=new Set(),curA=null;
+function loadV(){heVoice=speechSynthesis.getVoices().find(v=>/^(he|iw)/i.test(v.lang))||null}
+if("speechSynthesis" in window){speechSynthesis.onvoiceschanged=loadV;loadV()}
+fetch("a/index.json").then(r=>r.json()).then(a=>VO=new Set(a)).catch(()=>{});
+function h32(t){let h=2166136261;for(const ch of t){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return(h>>>0).toString(16)}
+function hush(){if(curA){curA.pause();curA=null}"speechSynthesis" in window&&speechSynthesis.cancel()}
+function speak(t){if(!t)return;hush();const k=h32(t);if(VO.has(k)){curA=new Audio("a/"+k+".mp3");curA.play().catch(()=>{});return}if(!heVoice)return;const u=new SpeechSynthesisUtterance(t);u.voice=heVoice;u.lang=heVoice.lang;u.rate=.95;speechSynthesis.speak(u)}
+/* helpers */
+const norm=s=>(s||"").replace(/[\s"'״׳.,!?\-–:]/g,"").replace(/ך/g,"כ").replace(/ם/g,"מ").replace(/ן/g,"נ").replace(/ף/g,"פ").replace(/ץ/g,"צ").toLowerCase();
+function setMsg(id,t,ok){const e=$("#"+id);e.textContent=t;e.className="msg "+(ok?"ok":"bad")}
+/* header */
+function hdr(){const n=Object.keys(S.done).length;$("#stick").textContent=(S.team?"👥 "+S.team+" · ":"")+"⭐ "+n+" מתוך 5";
+ $("#dots").innerHTML=[1,2,3,4,5].map(i=>`<button class="${S.done[i]?"ok":""} ${cur==="m"+i?"cur":""}" ${canGo(i)?"":"disabled"} onclick="go('m${i}')" title="משימה ${i}">${S.done[i]?"✓":i}</button>`).join("")+`<button title="טבלת המתמודדים" onclick="go('stats')">🏆</button>`}
+const canGo=i=>S.team&&(S.unlock||i===1||S.done[i-1]);
+let cur="reg";
+function go(v){hush();if(/^m\d$/.test(v)&&!canGo(+v[1])){toast("🔒 קודם מסיימים את המשימה הקודמת");return}
+ if(v!=="stats"&&v!=="reg"&&!S.team){v="reg"}
+ cur=v;$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));history.replaceState(null,"","#"+v);hdr();scrollTo(0,0);
+ if(v==="stats")boardStart();else boardStop();if(v==="end")certDraw()}
+/* steps (tabs) */
+function stepGo(m,i){const bs=$$(`.steps[data-m="${m}"] button`),ps=$$(`.pane[data-m="${m}"]`);bs.forEach((b,k)=>{b.classList.toggle("on",k===i);if(k===i)b.classList.add("seen")});ps.forEach((p,k)=>p.classList.toggle("on",k===i));hush();
+ if(m===2&&i===0)slShow("tz",0);if(m===5&&i===1)slShow("pm",0)}
+function stepNext(m){const bs=$$(`.steps[data-m="${m}"] button`);const i=bs.findIndex(b=>b.classList.contains("on"));stepGo(m,Math.min(bs.length-1,i+1));scrollTo({top:0,behavior:"smooth"})}
+/* network */
+const keyOf=n=>encodeURIComponent(n.replace(/[.$#\[\]\/]/g,""));
+async function dbGet(n){const r=await fetch(DB+keyOf(n)+".json");if(!r.ok)throw 0;return r.json()}
+async function dbSet(n,v){const r=await fetch(DB+keyOf(n)+".json",{method:"PUT",body:JSON.stringify(v)});if(!r.ok)throw 0}
+/* registration */
+async function register(){const n=$("#teamName").value.trim().replace(/\s+/g," ");
+ if(!n){setMsg("regMsg","כתבו שם קבוצה 🙂");return}
+ if(!/^[א-ת0-9 '׳"]+$/.test(n)){setMsg("regMsg","בעברית בלבד, בבקשה ✍️");return}
+ $("#regBtn").disabled=true;setMsg("regMsg","נרשמים...",true);
+ try{const ex=await dbGet(n);if(ex!==null&&ex!==undefined){setMsg("regMsg","השם \""+n+"\" כבר תפוס – בחרו שם אחר 🙂");$("#regBtn").disabled=false;return}await dbSet(n,0)}catch(e){toast("⚠️ אין חיבור לטבלת המתמודדים – ממשיכים בכל זאת. הנקודות יישמרו במחשב.")}
+ S.team=n;S.done={};save();setMsg("regMsg","ההרשמה הצליחה, בהצלחה ל־"+n+"! מיד תועברו לתחילת המשחק 🚀",true);setTimeout(()=>{$("#regBtn").disabled=false;go("m1")},2200)}
+/* points */
+async function point(m,next){if(S.done[m]){go(next);return}S.done[m]=1;save();confetti();const n=Object.keys(S.done).length;
+ try{await dbSet(S.team,n)}catch(e){}
+ toast(`🎉 כל הכבוד, קיבלתם נקודה!<br>קבוצה: ${S.team} · ניקוד: ${n}<br>בעוד כמה שניות תועברו ${next==="end"?"לסיום":"למשימה הבאה"}...`);setTimeout(()=>go(next),4200)}
+/* ===== M1 ===== */
+let m1tries=0;
+function m1Check(){const u=norm($("#m1u").value),p=$("#m1p").value.replace(/\D/g,"");
+ if(u===norm("פטה מופלטה")&&p==="23081989"){setMsg("m1msg","כל הכבוד, התחברתם לחשבון! המשיכו ללשונית הבאה ⬅",true);
+  $("#m1acc").innerHTML=`<p class="msg ok">ברוך הבא אדון פטה יקר, התחברת בהצלחה למערכת. להלן תדפיס חשבון עדכני:</p>
+  <table class="stmt"><thead><tr><th>תאריך</th><th>פעולה</th><th>סכום</th></tr></thead><tbody>
+  <tr><td>01/03</td><td>🥞 מופלטות של סבתא חנה</td><td class="neg">-450 ₪</td></tr><tr><td>05/03</td><td>🥞 מסיבת מופלטות לכל השכונה</td><td class="neg">-1,980 ₪</td></tr>
+  <tr><td>09/03</td><td>🍯 דבש וחמאה – ארגז ענק</td><td class="neg">-620 ₪</td></tr><tr><td>14/03</td><td>🍳 מחבת מופלטות זהב</td><td class="neg">-1,200 ₪</td></tr>
+  <tr><td>20/03</td><td>💰 משכורת</td><td>+1,500 ₪</td></tr></tbody><tfoot><tr><td colspan="2">יתרה</td><td class="neg">-2,750 ₪ 😬</td></tr></tfoot></table>
+  <p class="lead">לצערנו חשבון הבנק נמצא <b>במינוס</b>, ואין באפשרותכם להעביר כסף. 😅 תוכלו להתנחם בכך שלפחות קיבלתם נקודה!</p>
+  <p class="lead"><b>מוסר ההשכל בתרגיל: אין להשתמש בסיסמאות שקשורות אלינו בדרך כלשהי!</b></p>
+  <div class="row"><button class="btn g" style="font-size:1.3rem" onclick="point(1,'m2')">⭐ קבלו ניקוד</button></div>`;
+  setTimeout(()=>stepGo(1,3),1400)}
+ else{m1tries++;setMsg("m1msg",m1tries>=3?"נסו שוב 🤔 רמז: חזרו למכתב – מה אדון פטה סיפר על עצמו? (8 מספרים, בלי הסימן /)":"נסו שוב 🤔",false);$("#m1p").value=""}}
+/* ===== slides ===== */
+const SL={
+ tz:[{p:"🧀🎩",t:"הכירו את מר צפתית. הוא אוהב שלושה דברים: את הכלב שלו, ג'ינג'י, את קבוצת הכדורגל שלו, ואת יום ההולדת שלו – שנים־עשר במרץ."},
+     {p:"🏦🔑",t:"כשמר צפתית פתח חשבון בנק, הוא בחר סיסמה שקל לזכור: השם של הכלב ותאריך יום ההולדת שלו. ג'ינג'י, אחת־שתיים, אפס־שלוש."},
+     {p:"📱🐶🎂",t:"מר צפתית אהב לשתף ברשת: תמונה של ג'ינג'י, ופוסט: היום יום ההולדת שלי!"},
+     {p:"🕵️🧀",t:"אבל מישהו עקב אחרי כל הפוסטים שלו... ההאקר קשקבל! קשקבל אסף כל פרט: את שם הכלב, ואת תאריך יום ההולדת."},
+     {p:"💻💸",t:"קשקבל ניסה להיכנס לחשבון עם השם של הכלב ותאריך יום ההולדת – והצליח! תוך דקה הוא העביר לעצמו עשרים ושישה אלף שקלים."},
+     {p:"😢💔",t:"מר צפתית גילה את זה מאוחר מדי. עשרים ושישה אלף שקלים נעלמו. במה הוא טעה? עברו ללשונית הבאה."}],
+ pm:[{p:"🧀🌳",t:"הכירו את פרמזן. פרמזן הוא גבינה שאוהבת מאוד לטפס על עצים."},
+     {p:"🧗🌳",t:"יום אחד, פרמזן החליט לטפס על העץ הכי גבוה בפארק. הוא טיפס, ועוד טיפס, ועוד טיפס..."},
+     {p:"😨🌿",t:"פתאום – קרררק! הענף שמתחת לפרמזן התחיל להיסדק! מה פרמזן צריך לעשות? בחרו!",choice:1}],
+ pmDead:[{p:"🧗💥",t:"פרמזן המשיך לטפס... וקרררש! הענף נשבר, ופרמזן נפל לתוך שלולית של בוץ! הוא בסדר, רק מלא בוץ וקצת כואב לו."},
+     {p:"🤕🧀",t:"פרמזן לא בדק את התנאי. הוא היה צריך לחשוב: אם הענף נסדק – אז יורדים מיד! נסו שוב ובחרו אחרת.",retry:1}],
+ pmAlive:[{p:"🧀👏",t:"פרמזן ירד מיד, בזהירות. שנייה אחרי שהגיע לקרקע – קרררש! הענף נשבר. פרמזן ניצל!"},
+     {p:"💡🔀",t:"פרמזן בדק תנאי: אם הענף נסדק – אז יורדים. אחרת – אפשר להמשיך לטפס. גם מחשבים עושים בדיוק ככה: בודקים תנאי, ומחליטים מה לעשות!",end:1}]};
+const slState={};
+function slShow(id,i,set){const box=$("#sl-"+id),seq=SL[set||id];slState[id]={i,set:set||id};const s=seq[i];
+ let nav="";if(s.choice)nav=`<div class="choice"><button class="btn o" onclick="slBranch('pmDead')">!!!להמשיך לטפס 🧗</button><button class="btn g" onclick="slBranch('pmAlive')">!!!לרדת מיד ⬇️</button></div>`;
+ else if(s.retry)nav=`<div class="row"><button class="btn" onclick="slShow('pm',2)">↩️ חזרה לרגע ההחלטה</button></div>`;
+ else nav=`<div class="slnav"><button class="btn gh sm" ${i===0?"disabled":""} onclick="slShow('${id}',${i-1},'${set||id}')">➡ הקודם</button><span class="cnt">${i+1} מתוך ${seq.length}</span>${i<seq.length-1?`<button class="btn sm" onclick="slShow('${id}',${i+1},'${set||id}')">הבא ⬅</button>`:`<button class="btn g sm" onclick="stepNext(${id==="tz"?2:5})">סיימתי לצפות ⬅</button>`}</div>`;
+ box.innerHTML=`<div class="slide"><div class="pic">${s.p}</div><div class="tx">${s.t}</div><div><button class="say" onclick="speak(this.dataset.t)" data-t="${s.t}">🔊</button></div></div>${nav}`;speak(s.t)}
+function slBranch(set){slShow("pm",0,set)}
+/* ===== M2 ===== */
+const QZ=[{q:"האם כדאי שהסיסמה שלי תהיה בנויה מהשם שלי?",a:["לא קריטי... נראה לי שלא אמורה להיות בעיה","בוודאי! ככה יהיה לי קל לזכור","ממש לא, זה טרף קל להאקרים"],c:2},
+ {q:"גיליתי לחבר טוב שלי את הסיסמה שלי. האם זה בסדר?",a:["זה בסדר, הוא חבר טוב, הוא לא יגלה לאף אחד","אין לסמוך על אף אחד – דחוף להחליף סיסמה","לא כל כך בסדר, אבל אין מה לעשות... נקווה שלא יגלה"],c:1},
+ {q:"כמה כסף נגנב למר צפתית?",a:["17,000 ₪","26,000 ₪","13,000 ₪","24,000 ₪"],c:1}];
+$("#quiz").innerHTML=QZ.map((x,i)=>`<div class="q" id="q${i}"><div class="t">${i+1}. ${x.q}</div>${x.a.map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${j+1}: ${a}</label>`).join("")}</div>`).join("");
+function m2Check(){let ok=0;QZ.forEach((x,i)=>{const v=document.querySelector(`input[name=q${i}]:checked`);const r=v&&+v.value===x.c;if(r)ok++;$("#q"+i).className="q "+(r?"ok":"bad")});
+ setMsg("m2msg",`${ok} תשובות נכונות מתוך 3`+(ok<3?" – תקנו את השאלות האדומות":""),ok===3);if(ok===3)point(2,"m3")}
+/* ===== M3 ===== */
+const CI=["שמחה רבה","אביב הגיע","פסח בא"];
+function hint(i){$("#h"+i).style.display="block"}
+function m3Check(){let all=true,any=false;CI.forEach((a,k)=>{const v=$("#c"+(k+1)).value;if(!v.trim()){all=false;return}any=true;const r=norm(v)===norm(a);if(!r)all=false;setMsg("c"+(k+1)+"m",r?"כל הכבוד ✓":"נסו שוב ✗",r)});
+ if(!any){setMsg("m3msg","כתבו לפחות פתרון אחד 🙂");return}
+ if(all){setMsg("m3msg","פיצחתם את שלוש ההצפנות! 🔓",true);point(3,"m4")}else setMsg("m3msg","עוד לא כולם נכונים – המשיכו לפענח 💪")}
+/* ===== M4: hide-file simulation ===== */
+const desk=$("#desk"),pf=$("#pfile"),ctx=$("#ctx"),dlg=$("#dlg");let fileAttr={ro:false,hid:false};
+function deskPos(e){const r=desk.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+pf.addEventListener("click",e=>{e.stopPropagation();$$(".desk .ico").forEach(x=>x.classList.remove("sel"));pf.classList.add("sel");ctx.style.display="none"});
+pf.addEventListener("contextmenu",e=>{e.preventDefault();e.stopPropagation();pf.classList.add("sel");const[x,y]=deskPos(e);ctx.style.left=Math.min(x,desk.clientWidth-180)+"px";ctx.style.top=Math.min(y,desk.clientHeight-170)+"px";ctx.style.display="block"});
+desk.addEventListener("click",()=>{ctx.style.display="none";$$(".desk .ico").forEach(x=>x.classList.remove("sel"))});
+desk.addEventListener("contextmenu",e=>{if(e.target.closest("#pfile"))return;e.preventDefault();setMsg("m4sim","💡 לחצו קליק ימני בדיוק על הקובץ \"סיסמאות 2020\"",false)});
+function ctxAct(a){ctx.style.display="none";if(a==="props"){$("#atRO").checked=fileAttr.ro;$("#atHid").checked=fileAttr.hid;dlg.style.display="flex"}
+ else if(a==="open")stepGo(4,1);else if(a==="del")setMsg("m4sim","🤔 למחוק? שמשון צריך את הסיסמאות... בואו רק נסתיר אותו. בחרו \"מאפיינים\".",false);else setMsg("m4sim","📋 הועתק! אבל המשימה היא להסתיר – בחרו \"מאפיינים\".",false)}
+function dlgClose(){dlg.style.display="none"}
+function dlgOk(){fileAttr={ro:$("#atRO").checked,hid:$("#atHid").checked};dlg.style.display="none";applyHidden();
+ if(fileAttr.hid){setMsg("m4sim","🎉 הקובץ הוסתר! עכשיו אדם זר לא יראה אותו על שולחן העבודה. (שמתם לב מה כתוב ליד \"מוסתר\"?)",true)}else setMsg("m4sim","הקובץ עדיין גלוי 👀 – צריך לסמן ✔ ליד \"מוסתר\".",false)}
+function applyHidden(){const sh=$("#showHid").checked;pf.classList.toggle("gone",fileAttr.hid&&!sh);pf.classList.toggle("hid",fileAttr.hid&&sh)}
+function showHidden(){applyHidden();if($("#showHid").checked&&fileAttr.hid)toast("👁️ \"הצגת פריטים מוסתרים\" – הקובץ המוסתר מופיע שקוף. ככה מוצאים אותו שוב!")}
+function m4Check(){const v=norm($("#m4a").value);if(v===norm("קריאה בלבד")){setMsg("m4msg","נכון! ✓ \"קריאה בלבד\" נמצאת ליד \"מוסתר\"",true);point(4,"m5")}else setMsg("m4msg","נסו שנית 🤔 – פתחו שוב את המאפיינים ובדקו מה כתוב ליד \"מוסתר\"",false)}
+/* ===== M5 ===== */
+function m5Pick(k){$$("#m5a1,#m5a2").forEach(b=>b.className="btn gh");if(k===2){$("#m5a2").className="btn g";setMsg("m5msg","נכון! ✓ פרמזן בדק תנאי: אם הענף נסדק – אז יורדים",true);point(5,"end")}else{$("#m5a1").className="btn o";setMsg("m5msg","נסו שנית 🤔 – האם פרמזן עשה משהו שוב ושוב, או שהוא החליט לפי מה שקרה?",false)}}
+/* ===== END ===== */
+function certDraw(){const n=Object.keys(S.done).length;$("#cert").innerHTML=`<div class="big">🏅🕵️</div><h1>תעודת סוכן/ת סייבר</h1><p class="lead">קבוצת <b>${S.team}</b> סיימה את מבצע הסייבר של הטכנודע</p><h2>⭐ ${n} מתוך 5 נקודות</h2><p class="lead">🔑 סיסמה חזקה · 🔐 הצפנות · 🙈 הסתרת קבצים · 🔀 תנאים</p><p class="muted">Technoda&amp;Cyber</p>`;confetti()}
+/* ===== STATS ===== */
+let bt=null;
+async function boardLoad(){try{const r=await fetch(DB.replace(/\/$/,"")+".json");if(!r.ok)throw 0;const d=await r.json()||{};const rows=Object.entries(d).map(([k,v])=>[k,+v||0]).sort((a,b)=>b[1]-a[1]);
+ $("#board").innerHTML=rows.length?rows.map(([k,v],i)=>`<div class="r ${k===S.team?"me":""}"><span class="pl">${["🥇","🥈","🥉"][i]||i+1}</span><span class="nm">${k.replace(/[<>&]/g,"")}</span><span class="sc">${"⭐".repeat(Math.min(v,5))||"–"} ${v}</span></div>`).join(""):`<div class="r" style="justify-content:center">עוד אין קבוצות רשומות</div>`;
+ $("#netst").textContent="🟢 מתעדכן בזמן אמת · "+rows.length+" קבוצות"}catch(e){$("#netst").textContent="⚠️ אין חיבור לטבלת המתמודדים כרגע"}}
+function boardStart(){boardLoad();clearInterval(bt);bt=setInterval(boardLoad,3000)}
+function boardStop(){clearInterval(bt);bt=null}
+function backFromStats(){go(S.team?(Object.keys(S.done).length>=5?"end":"m"+Math.min(5,Object.keys(S.done).length+1)):"reg")}
+/* ===== TEACHER ===== */
+async function teacher(){const c=prompt("קוד מדריך/ה:");if(c!=="4242"){if(c)toast("קוד שגוי");return}
+ const a=prompt("1 – לפתוח את כל המשימות במחשב הזה\n2 – התחלה מחדש במחשב הזה (קבוצה חדשה)\n3 – לאפס את טבלת המתמודדים לכל הכיתה");
+ if(a==="1"){S.unlock=true;if(!S.team)S.team="מדריך";save();toast("🔓 כל המשימות פתוחות");go("m1")}
+ else if(a==="2"){localStorage.removeItem(SK);location.hash="";location.reload()}
+ else if(a==="3"&&confirm("למחוק את כל הקבוצות מהטבלה? (לתחילת שיעור חדש)")){try{await fetch(DB.replace(/\/$/,"")+".json",{method:"DELETE"});toast("🧹 הטבלה אופסה");boardLoad()}catch(e){toast("⚠️ לא הצלחתי לאפס")}}}
+/* every line the app can say */
+function voiceLines(){return[...SL.tz,...SL.pm,...SL.pmDead,...SL.pmAlive].map(s=>s.t)}
+/* start */
+$$(".steps").forEach(st=>{const m=+st.dataset.m;[...st.children].forEach((b,i)=>b.onclick=()=>stepGo(m,i));stepGo(m,0)});
+hdr();
+const fromHash=()=>{const h=location.hash.slice(1);if(h==="stats")go("stats");else if(/^m[1-5]$|^end$/.test(h)&&S.team)go(h);else if(S.team)go(h&&canGo(+h[1])?h:"m"+Math.min(5,Object.keys(S.done).length+1));};
+fromHash();
+</script>
+</body>
+</html>
