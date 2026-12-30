@@ -78,6 +78,22 @@ canvas{max-width:100%;display:block;margin:0 auto}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
 .confetti i{position:absolute;top:-30px;font-size:1.8rem;font-style:normal;animation:fall 2.2s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+.lgsteps{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:1.1rem;font-weight:900}
+.lgsteps span{background:#f1edff;border-radius:999px;padding:6px 12px}
+.ad{background:linear-gradient(135deg,#e7f5ff,#f3f0ff)}.ad h3{margin:0 0 8px}
+.adrow{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}
+.pictos{display:flex;gap:8px;align-items:center;font-size:2rem}.pictos span{background:#fff;border-radius:16px;padding:6px 10px;text-align:center;line-height:1.1}
+.pictos small{display:block;font-size:.8rem;font-weight:700;color:var(--muted)}
+.upl{display:inline-block;font-size:1.3rem;cursor:pointer;margin:4px 0 8px}
+.stage{position:relative}
+#lgC{max-width:100%;height:auto;touch-action:none;cursor:grab;border-radius:16px;background:repeating-conic-gradient(#fff 0 25%,#f1f3f5 0 50%) 0 0/24px 24px}
+.drophint{position:absolute;inset:12px;border:4px dashed var(--p);border-radius:16px;display:none;align-items:center;justify-content:center;font-size:4rem;background:rgba(241,237,255,.85);pointer-events:none}
+.stage.over .drophint{display:flex}
+.seltools{display:flex;gap:8px;justify-content:center;margin-top:8px;opacity:.35;pointer-events:none;transition:opacity .2s}
+.seltools.on{opacity:1;pointer-events:auto}
+.seltools button{font-size:1.6rem;width:56px;height:56px;border-radius:16px;border:0;background:#fff;box-shadow:0 4px 0 #d0d7ea}
+@media print{.top,.card:not(:has(#lgC)),.seltools,label.l,.chips,.pal,.btn{display:none!important}}
 </style>
 </head>
 <body>
@@ -104,20 +120,30 @@ canvas{max-width:100%;display:block;margin:0 auto}
 
 <!-- LOGO -->
 <section class="view" id="v-logo">
- <div class="card"><h2>🎨 הלוגו שלי <button class="say" onclick="speak('בחרו צורה, צבע וציור, וכתבו את שם העסק שלכם')">🔊</button></h2>
-  <p class="lead">איזה עסק הייתם פותחים? בחרו צורה, צבע וסמל, וכתבו את השם.</p></div>
+ <div class="card"><h2>🎨 סטודיו הלוגו <button class="say" onclick="speak('מציירים את הלוגו באוטו דרו, שומרים אותו, ומעלים אותו לכאן. אחר כך מוסיפים צורה, מדבקות ושם, ומפעילים אנימציה.')">🔊</button></h2>
+  <div class="lgsteps"><span>✏️ AutoDraw</span>⬅<span>⬇️ שמירה</span>⬅<span>📂 העלאה</span>⬅<span>✨ קישוט</span>⬅<span>💾</span></div></div>
+ <div class="card ad">
+  <h3>1️⃣ מציירים ב־AutoDraw <button class="say" onclick="speak('לוחצים על הכפתור הכחול. מציירים את הסמל עם העיפרון והכוכב, ובוחרים ציור מהשורה למעלה. כשמסיימים: לוחצים על שלושת הקווים, ואז על דאונלואד.')">🔊</button></h3>
+  <div class="adrow"><a class="btn" href="https://www.autodraw.com/" target="_blank" rel="noopener">✏️⭐ פותחים את AutoDraw</a>
+   <div class="pictos"><span>✏️⭐<small>מציירים</small></span>⬅<span>👆🖼️<small>בוחרים למעלה</small></span>⬅<span>☰<small>3 קווים</small></span>⬅<span>⬇️<small>Download</small></span></div></div>
+ </div>
  <div class="grid2">
   <div class="card">
-   <label class="l">1️⃣ שם העסק</label><input class="txt" id="lgName" maxlength="18" value="הגלידה של נועה">
-   <label class="l">2️⃣ צורה</label><div class="chips" id="lgShape"></div>
-   <label class="l">3️⃣ צבע רקע</label><div class="pal" id="lgBg"></div>
-   <label class="l">4️⃣ סמל</label><div class="chips" id="lgIcon"></div>
-   <label class="l">5️⃣ צבע הכתב</label><div class="pal" id="lgTx"></div>
+   <label class="l">2️⃣ 📂 מעלים את הציור <button class="say" onclick="speak('לוחצים על הכפתור הכתום, נכנסים לתיקיית ההורדות, ובוחרים את הציור מאוטו דרו. אפשר גם לגרור את הקובץ אל הלוח.')">🔊</button></label>
+   <label class="btn o upl"><input type="file" id="lgFile" accept="image/*" hidden>📂 העלאת הלוגו</label>
+   <div class="chips" id="lgImgT"></div>
+   <label class="l">3️⃣ 🔷 צורה וצבע מאחור <button class="say" onclick="speak('בוחרים צורה שתהיה מאחורי הציור, וצבע.')">🔊</button></label>
+   <div class="chips" id="lgShape"></div><div class="pal" id="lgBg"></div>
+   <label class="l">4️⃣ ✨ מדבקות <button class="say" onclick="speak('לוחצים על מדבקה והיא קופצת ללוח. גוררים אותה למקום, ומגדילים או מקטינים עם הפלוס והמינוס.')">🔊</button></label>
+   <div class="chips" id="lgStk"></div>
+   <label class="l">5️⃣ 🔤 שם העסק <button class="say" onclick="speak('כותבים את שם העסק. אפשר לבקש עזרה מהמדריך. בוחרים צבע לכתב.')">🔊</button></label>
+   <input class="txt" id="lgName" maxlength="20" placeholder="השם של העסק"><div class="pal" id="lgTx"></div>
   </div>
   <div class="card">
-   <div class="stage"><canvas id="lgC" width="420" height="420"></canvas></div>
-   <label class="l" style="margin-top:12px">6️⃣ אנימציה ללוגו</label><div class="chips" id="lgAnim"></div>
-   <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px"><button class="btn g" onclick="saveLogo()">💾 שמירת הלוגו</button><button class="btn gh" onclick="window.print()">🖨️ הדפסה</button></div>
+   <div class="stage" id="lgStage"><canvas id="lgC" width="480" height="480"></canvas><div class="drophint" id="lgDrop">📂⬇️</div></div>
+   <div class="seltools" id="lgSel"><button onclick="lgAct('big')" title="גדול">➕</button><button onclick="lgAct('small')" title="קטן">➖</button><button onclick="lgAct('rot')" title="סיבוב">🔄</button><button onclick="lgAct('front')" title="קדימה">⬆️</button><button onclick="lgAct('del')" title="מחיקה">🗑️</button></div>
+   <label class="l" style="margin-top:10px">6️⃣ 💫 אנימציה <button class="say" onclick="speak('בוחרים איך הלוגו זז: קפיצה, סיבוב, דופק או ריקוד.')">🔊</button></label><div class="chips" id="lgAnim"></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px"><button class="btn g" onclick="saveLogo()">💾 שמירת הלוגו</button><button class="btn gh" onclick="window.print()">🖨️ הדפסה</button><button class="btn gh" onclick="lgReset()">↺ מתחילים מחדש</button></div>
   </div>
  </div>
 </section>
@@ -197,36 +223,82 @@ function stickers(){const n=Object.keys(S.done).length;document.getElementById("
 function toast(t,ms){const e=document.getElementById("toast");e.innerHTML=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",ms||2400)}
 function party(){const c=document.getElementById("conf");for(let i=0;i<40;i++){const e=document.createElement("i");e.textContent=["🎉","⭐","🎈","✨","🍬"][i%5];e.style.left=Math.random()*100+"vw";e.style.animationDelay=Math.random()*.6+"s";c.appendChild(e);setTimeout(()=>e.remove(),3000)}}
 function go(v){document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));history.replaceState(null,"","#"+v);scrollTo(0,0)}
-let heVoice=null;function loadV(){heVoice=speechSynthesis.getVoices().find(v=>/he|iw/i.test(v.lang))||null;document.querySelectorAll(".say").forEach(b=>b.style.display=heVoice?"":"none")}
-if("speechSynthesis" in window){speechSynthesis.onvoiceschanged=loadV;loadV()}
-function speak(t){if(!heVoice)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=heVoice;u.lang=heVoice.lang;u.rate=.92;speechSynthesis.speak(u)}
+let heVoice=null,VO=new Set(),curA=null;
+function showSay(){document.querySelectorAll(".say").forEach(b=>b.style.display=(heVoice||VO.size)?"":"none")}
+function loadV(){heVoice=speechSynthesis.getVoices().find(v=>/he|iw/i.test(v.lang))||null;showSay()}
+if("speechSynthesis" in window){speechSynthesis.onvoiceschanged=loadV;loadV()}else showSay();
+fetch("a/index.json").then(r=>r.json()).then(a=>{VO=new Set(a);showSay()}).catch(()=>{});
+function h32(t){let h=2166136261;for(const ch of t){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return(h>>>0).toString(16)}
+function speak(t){if(!t)return;if(curA){curA.pause();curA=null}"speechSynthesis" in window&&speechSynthesis.cancel();const k=h32(t);if(VO.has(k)){curA=new Audio("a/"+k+".mp3");curA.play().catch(()=>{});return}if(!heVoice)return;const u=new SpeechSynthesisUtterance(t);u.voice=heVoice;u.lang=heVoice.lang;u.rate=.92;speechSynthesis.speak(u)}
+function voiceLines(){const L=new Set(),src=document.documentElement.outerHTML;for(const m of src.matchAll(/speak\((['"])([^'"]*[\u0590-\u05FF][^'"]*)\1\)/g))L.add(m[2]);return[...L]}
 const COLORS=["#ff6b6b","#ffa94d","#ffd43b","#69db7c","#4dabf7","#9775fa","#f783ac","#ffffff","#212529","#8d6e63"];
 function palette(id,cur,cb){const el=document.getElementById(id);el.innerHTML=COLORS.map(c=>`<span class="sw ${c===cur?"on":""}" style="background:${c}" data-c="${c}"></span>`).join("");el.onclick=e=>{const s=e.target.closest(".sw");if(!s)return;el.querySelectorAll(".sw").forEach(x=>x.classList.toggle("on",x===s));cb(s.dataset.c)}}
 function chips(id,items,cur,cb,txt){const el=document.getElementById(id);el.innerHTML=items.map(([k,v])=>`<span class="chip ${txt?"t":""} ${k===cur?"on":""}" data-k="${k}">${v}</span>`).join("");el.onclick=e=>{const s=e.target.closest(".chip");if(!s)return;el.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===s));cb(s.dataset.k)}}
 
-/* ---------- LOGO ---------- */
-const LG=Object.assign({shape:"circle",bg:"#ffa94d",icon:"🍦",tx:"#212529",anim:"none"},S.logo||{});
-chips("lgShape",[["circle","⚪ עיגול"],["square","🟦 ריבוע"],["star","⭐ כוכב"],["shield","🛡️ מגן"],["heart","💗 לב"]],LG.shape,k=>{LG.shape=k;drawLogo()},true);
+/* ---------- LOGO STUDIO ---------- */
+const LG=Object.assign({shape:"circle",bg:"#ffd43b",tx:"#212529",anim:"none",name:"",img:null,white:true,items:[]},S.logo2||{});
+LG.items=LG.items||[];
+const lgC=document.getElementById("lgC"),lgX=lgC.getContext("2d");let lgImg=null,lgSel=-1;
+const STK=["⭐","✨","💖","👑","🌈","☀️","🌙","⚡","🔥","🎈","🎀","🌸","🍀","🦋","💎","🎵","❤️","🐾","🍭","🚀","⚽","🎮","🍦","🐶","🐱","🦄","🎨","📚","🎂","🏆"];
+chips("lgShape",[["none","🚫"],["circle","⚪"],["square","🟦"],["star","⭐"],["shield","🛡️"],["heart","💗"]],LG.shape,k=>{LG.shape=k;drawLogo()});
 palette("lgBg",LG.bg,c=>{LG.bg=c;drawLogo()});palette("lgTx",LG.tx,c=>{LG.tx=c;drawLogo()});
-chips("lgIcon",["🍦","🍕","⚽","🎮","🐶","🎨","📚","🚀","🎂","🌸","🎵","🦄","🍔","🚗","🏰","🦖","💎","🌈","👗","🎬"].map(x=>[x,x]),LG.icon,k=>{LG.icon=k;drawLogo()});
-chips("lgAnim",[["none","🚫 בלי"],["a-bounce","⬆️ קפיצה"],["a-spin","🔄 סיבוב"],["a-pulse","💓 דופק"],["a-wiggle","〰️ ריקוד"]],LG.anim,k=>{LG.anim=k;drawLogo();done("logo")},true);
-document.getElementById("lgName").oninput=drawLogo;
+chips("lgStk",STK.map(x=>[x,x]),null,k=>{LG.items.push({v:k,x:240+(Math.random()*120-60),y:240+(Math.random()*120-60),s:70,r:0});lgSel=LG.items.length;speak('מדבקה חדשה! גררו אותה למקום.');drawLogo();document.querySelectorAll("#lgStk .chip").forEach(x=>x.classList.remove("on"))});
+chips("lgAnim",[["none","🚫"],["a-bounce","⬆️"],["a-spin","🔄"],["a-pulse","💓"],["a-wiggle","〰️"]],LG.anim,k=>{LG.anim=k;drawLogo()});
+function imgTools(){chips("lgImgT",[["white","🪄 בלי רקע לבן"],["keep","⬜ עם רקע לבן"]],LG.white?"white":"keep",k=>{LG.white=k==="white";loadLgImg(LG.img&&LG.img.src)},true);document.getElementById("lgImgT").style.display=LG.img?"":"none"}
+const nm=document.getElementById("lgName");nm.value=LG.name;nm.oninput=()=>{LG.name=nm.value;drawLogo()};
+/* items: index 0 = the uploaded image, 1..n = stickers, n+1 = the name */
 function shapePath(x,ctx,cx,cy,r){ctx.beginPath();
  if(x==="circle")ctx.arc(cx,cy,r,0,7);
- else if(x==="square"){const s=r*1.75,rr=40;ctx.roundRect(cx-s/2,cy-s/2,s,s,rr)}
+ else if(x==="square"){const s=r*1.75;ctx.roundRect(cx-s/2,cy-s/2,s,s,40)}
  else if(x==="star"){for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.55:r*1.05;ctx.lineTo(cx+q*Math.cos(a),cy+q*Math.sin(a))}ctx.closePath()}
  else if(x==="shield"){ctx.moveTo(cx-r,cy-r*.9);ctx.lineTo(cx+r,cy-r*.9);ctx.lineTo(cx+r,cy);ctx.quadraticCurveTo(cx+r,cy+r*.7,cx,cy+r*1.05);ctx.quadraticCurveTo(cx-r,cy+r*.7,cx-r,cy);ctx.closePath()}
- else if(x==="heart"){ctx.moveTo(cx,cy+r);ctx.bezierCurveTo(cx-r*1.6,cy-r*.1,cx-r*.7,cy-r*1.3,cx,cy-r*.45);ctx.bezierCurveTo(cx+r*.7,cy-r*1.3,cx+r*1.6,cy-r*.1,cx,cy+r)}
-}
-function drawLogo(){
- const c=document.getElementById("lgC"),x=c.getContext("2d");x.clearRect(0,0,420,420);
- x.save();x.shadowColor="rgba(0,0,0,.2)";x.shadowBlur=18;x.shadowOffsetY=8;shapePath(LG.shape,x,210,185,150);x.fillStyle=LG.bg;x.fill();x.restore();
- shapePath(LG.shape,x,210,185,150);x.lineWidth=8;x.strokeStyle="rgba(255,255,255,.8)";x.stroke();
- x.font="130px serif";x.textAlign="center";x.textBaseline="middle";x.fillText(LG.icon,210,175);
- const n=document.getElementById("lgName").value;x.direction="rtl";x.font="900 40px Rubik, Arial";x.lineWidth=8;x.strokeStyle=LG.tx==="#ffffff"?"#212529":"#fff";x.strokeText(n,210,375);x.fillStyle=LG.tx;x.fillText(n,210,375);
- c.className=LG.anim==="none"?"":LG.anim;S.logo=LG;save();
-}
-function saveLogo(){const a=document.createElement("a");a.download="הלוגו שלי.png";a.href=document.getElementById("lgC").toDataURL();a.click();done("logo");toast("💾 הלוגו נשמר בתיקיית ההורדות")}
+ else if(x==="heart"){ctx.moveTo(cx,cy+r);ctx.bezierCurveTo(cx-r*1.6,cy-r*.1,cx-r*.7,cy-r*1.3,cx,cy-r*.45);ctx.bezierCurveTo(cx+r*.7,cy-r*1.3,cx+r*1.6,cy-r*.1,cx,cy+r)}}
+function nameObj(){LG.nameP=LG.nameP||{x:240,y:425,s:44,r:0};return LG.nameP}
+function boxOf(i){ // returns {x,y,w,h} centered box for hit-test
+ if(i===0&&LG.img&&lgImg){const s=LG.img.s/Math.max(lgImg.width,lgImg.height);return{x:LG.img.x,y:LG.img.y,w:lgImg.width*s,h:lgImg.height*s}}
+ if(i>0&&i<=LG.items.length){const t=LG.items[i-1];return{x:t.x,y:t.y,w:t.s*1.1,h:t.s*1.1}}
+ if(i===LG.items.length+1&&LG.name){const n=nameObj();lgX.font=`900 ${n.s}px Rubik, Arial`;return{x:n.x,y:n.y,w:lgX.measureText(LG.name).width+16,h:n.s*1.2}}
+ return null}
+function objOf(i){return i===0?LG.img:(i<=LG.items.length?LG.items[i-1]:nameObj())}
+function drawLogo(){const x=lgX;x.clearRect(0,0,480,480);
+ if(LG.shape!=="none"){x.save();x.shadowColor="rgba(0,0,0,.2)";x.shadowBlur=18;x.shadowOffsetY=8;shapePath(LG.shape,x,240,215,170);x.fillStyle=LG.bg;x.fill();x.restore();shapePath(LG.shape,x,240,215,170);x.lineWidth=8;x.strokeStyle="rgba(255,255,255,.85)";x.stroke()}
+ if(LG.img&&lgImg){const b=boxOf(0);x.save();x.translate(b.x,b.y);x.rotate((LG.img.r||0)*Math.PI/180);x.drawImage(lgImg,-b.w/2,-b.h/2,b.w,b.h);x.restore()}
+ x.textAlign="center";x.textBaseline="middle";
+ LG.items.forEach(t=>{x.save();x.translate(t.x,t.y);x.rotate(t.r*Math.PI/180);x.font=`${t.s}px "Segoe UI Emoji","Apple Color Emoji",serif`;x.fillText(t.v,0,0);x.restore()});
+ if(LG.name){const n=nameObj();x.save();x.translate(n.x,n.y);x.rotate(n.r*Math.PI/180);x.direction="rtl";x.font=`900 ${n.s}px Rubik, Arial`;x.lineWidth=9;x.lineJoin="round";x.strokeStyle=LG.tx==="#ffffff"?"#212529":"#fff";x.strokeText(LG.name,0,0);x.fillStyle=LG.tx;x.fillText(LG.name,0,0);x.restore()}
+ const b=lgSel>=0&&boxOf(lgSel);if(b){x.save();x.setLineDash([8,6]);x.lineWidth=3;x.strokeStyle="#7c5cff";x.strokeRect(b.x-b.w/2-6,b.y-b.h/2-6,b.w+12,b.h+12);x.restore()}
+ document.getElementById("lgSel").classList.toggle("on",!!b);
+ lgC.className=LG.anim==="none"?"":LG.anim;S.logo2=LG;try{save()}catch(e){}}
+function loadLgImg(src){if(!src){lgImg=null;imgTools();drawLogo();return}
+ const im=new Image();im.onload=()=>{const M=360,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const cx=c.getContext("2d");cx.drawImage(im,0,0,c.width,c.height);
+  if(LG.white){const d=cx.getImageData(0,0,c.width,c.height),p=d.data;for(let i=0;i<p.length;i+=4){const m=Math.min(p[i],p[i+1],p[i+2]);if(m>238)p[i+3]=0;else if(m>215)p[i+3]=Math.round(p[i+3]*(238-m)/23)}cx.putImageData(d,0,0)}
+  // trim empty borders so the drawing fills its box
+  const d=cx.getImageData(0,0,c.width,c.height).data;let x0=c.width,y0=c.height,x1=0,y1=0;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  const t=document.createElement("canvas");if(x1>x0&&y1>y0){t.width=x1-x0+1;t.height=y1-y0+1;t.getContext("2d").drawImage(c,x0,y0,t.width,t.height,0,0,t.width,t.height)}else{t.width=c.width;t.height=c.height;t.getContext("2d").drawImage(c,0,0)}
+  lgImg=t;imgTools();drawLogo()};im.src=src}
+function setUpload(file){if(!file||!/^image\//.test(file.type)){toast("🖼️ צריך לבחור תמונה");return}
+ const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+  LG.img={src:c.toDataURL("image/png"),x:240,y:215,s:260,r:0};lgSel=0;loadLgImg(LG.img.src);speak('יש! הלוגו עלה. עכשיו מקשטים אותו.');party()};im.src=r.result};r.readAsDataURL(file)}
+document.getElementById("lgFile").onchange=e=>{setUpload(e.target.files[0]);e.target.value=""};
+const stg=document.getElementById("lgStage");
+stg.addEventListener("dragover",e=>{e.preventDefault();stg.classList.add("over")});stg.addEventListener("dragleave",()=>stg.classList.remove("over"));
+stg.addEventListener("drop",e=>{e.preventDefault();stg.classList.remove("over");setUpload(e.dataTransfer.files[0])});
+addEventListener("paste",e=>{if(!document.getElementById("v-logo").classList.contains("on"))return;const f=[...(e.clipboardData||{}).files||[]][0];if(f)setUpload(f)});
+function cpos(e){const r=lgC.getBoundingClientRect();return[(e.clientX-r.left)*480/r.width,(e.clientY-r.top)*480/r.height]}
+function hit(px,py){const n=LG.items.length;for(let i=n+1;i>=0;i--){const b=boxOf(i);if(b&&Math.abs(px-b.x)<=b.w/2+6&&Math.abs(py-b.y)<=b.h/2+6)return i}return -1}
+let lgDrag=null;
+lgC.addEventListener("pointerdown",e=>{const[px,py]=cpos(e);lgSel=hit(px,py);if(lgSel>=0){const o=objOf(lgSel);lgDrag={dx:px-o.x,dy:py-o.y};lgC.setPointerCapture(e.pointerId);lgC.style.cursor="grabbing"}drawLogo()});
+lgC.addEventListener("pointermove",e=>{if(!lgDrag)return;const[px,py]=cpos(e),o=objOf(lgSel);o.x=Math.max(0,Math.min(480,px-lgDrag.dx));o.y=Math.max(0,Math.min(480,py-lgDrag.dy));drawLogo()});
+lgC.addEventListener("pointerup",()=>{lgDrag=null;lgC.style.cursor=""});
+function lgAct(a){if(lgSel<0)return;const n=LG.items.length,o=objOf(lgSel);
+ if(a==="big"||a==="small"){const k=a==="big"?1.15:1/1.15,mx=lgSel===0?520:(lgSel===n+1?80:200),mn=lgSel===0?60:(lgSel===n+1?18:24);o.s=Math.max(mn,Math.min(mx,o.s*k))}
+ if(a==="rot")o.r=((o.r||0)+15)%360;
+ if(a==="front"&&lgSel>0&&lgSel<=n){const [t]=LG.items.splice(lgSel-1,1);LG.items.push(t);lgSel=LG.items.length}
+ if(a==="del"){if(lgSel===0){LG.img=null;lgImg=null;imgTools()}else if(lgSel<=n)LG.items.splice(lgSel-1,1);else{LG.name="";nm.value=""}lgSel=-1}
+ drawLogo()}
+function lgReset(){if(!confirm("למחוק את הלוגו ולהתחיל מחדש?"))return;Object.assign(LG,{shape:"circle",bg:"#ffd43b",tx:"#212529",anim:"none",name:"",img:null,white:true,items:[],nameP:null});nm.value="";lgSel=-1;lgImg=null;imgTools();drawLogo()}
+function saveLogo(){const k=lgSel;lgSel=-1;drawLogo();const a=document.createElement("a");a.download="הלוגו שלי.png";a.href=lgC.toDataURL("image/png");a.click();lgSel=k;drawLogo();done("logo");toast("💾 הלוגו נשמר בתיקיית ההורדות");speak('הלוגו נשמר! כל הכבוד, מעצבים!')}
+imgTools();if(LG.img)loadLgImg(LG.img.src);else drawLogo();
 
 /* ---------- ROBOT ---------- */
 // features: [red, yellow, green, brown, round, soft, grows, factory, plays]
